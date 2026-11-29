@@ -9,7 +9,17 @@ import { onceInView } from '../../lib/inview.js'
  */
 export default function Reveal({ children, as: Tag = 'div', type = 'up', delay = 0, duration = 0.9, amount = 0.25, className = '', style, ...rest }) {
   const ref = useRef(null)
-  useEffect(() => onceInView(ref.current, () => ref.current?.classList.add('is-in'), amount), [amount])
+  const inner = useRef(null)
+  useEffect(() => onceInView(ref.current, () => (inner.current || ref.current)?.classList.add('is-in'), amount), [amount])
+  // A fully clipped element never reports as visible, so for the clip style the
+  // observer watches an unclipped outer wrapper and the wipe happens inside it.
+  if (type === 'clip') {
+    return (
+      <Tag ref={ref} className={className} style={style} {...rest}>
+        <div ref={inner} data-reveal="clip" style={{ '--rd': `${duration}s`, '--rdl': `${delay}s` }}>{children}</div>
+      </Tag>
+    )
+  }
   return (
     <Tag ref={ref} data-reveal={type} className={className}
       style={{ '--rd': `${duration}s`, '--rdl': `${delay}s`, ...style }} {...rest}>
