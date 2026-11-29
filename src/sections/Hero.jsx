@@ -48,7 +48,7 @@ export default function Hero({ ready }) {
             <motion.div {...fade(ready, 0.75)} className="mt-9 flex flex-col gap-3 text-sm">
               {[audiences.saas, audiences.performance].map((a) => (
                 <a key={a.id} href="#paths" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('paths:select', { detail: a.id })); scrollToId('paths') }}
-                  className="group inline-flex items-center gap-3 text-white/55 transition hover:text-bone">
+                  className="group -my-2 inline-flex items-center gap-3 py-2 text-white/55 transition hover:text-bone">
                   <span className="h-px w-6 bg-gold transition-all duration-300 group-hover:w-10" />{a.cardTitle}
                 </a>
               ))}

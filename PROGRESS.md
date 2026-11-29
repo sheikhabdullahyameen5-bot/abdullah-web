@@ -55,5 +55,14 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
 - Glass blur removed ONLY where measured invisible (owner-approved): sidebar, Process cards, testimonial cards + carousel buttons, Paid Pilot card, contact form, showreel frame (`.glass-flat`). Visible glass blur unchanged.
 - Glass Ribbons canvas version measured slower → kept SVG.
 
+## Published
+- redesign-v2 approved and fast-forward merged into main; GitHub Pages deploys main automatically (.github/workflows/deploy.yml).
+- Live: https://sheikhabdullahyameen5-bot.github.io/abdullah-web/
+
+## Workflow for future changes
+1. Branch from main (e.g. `feature/<name>`), never commit straight to main.
+2. Build a review preview (`VITE_SHOW_PLACEHOLDERS=true npm run build`) and test at 1920/1440/1024/768/390/375.
+3. Merge into main only after owner approval — the push to main redeploys the live site.
+
 ## Next task
-Owner review (test on GPU Chrome). On approval: merge redesign-v2 into main.
+Real content: form destination (contact.formEndpoint or contact.email in src/data/brand.js), WhatsApp/LinkedIn, portfolio media, clients, testimonials.

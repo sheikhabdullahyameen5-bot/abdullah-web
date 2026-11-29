@@ -31,7 +31,7 @@ export default function Footer() {
               <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-white/35">Follow</p>
               <ul className="space-y-2.5 text-sm">{links.map((s) => <li key={s.label}><a href={s.url} target="_blank" rel="noreferrer" className="text-white/60 transition hover:text-gold">{s.label}</a></li>)}</ul>
             </>)}
-            <button onClick={() => scrollToId('top')} className="focus-ring mt-6 text-sm text-white/50 transition hover:text-gold">Back to top ↑</button>
+            <button onClick={() => scrollToId('top')} className="focus-ring -my-2 mt-4 py-2 text-sm text-white/50 transition hover:text-gold">Back to top ↑</button>
           </div>
         </div>
       </div>
