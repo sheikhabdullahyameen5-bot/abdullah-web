@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useMedia } from '../../lib/hooks.js'
 import Icon from '../ui/Icon.jsx'
+import useInViewPause from '../bg/useInViewPause.js'
 
 /**
  * Warp Carousel — cards travel through 3D space: the active card faces you,
@@ -11,21 +12,24 @@ import Icon from '../ui/Icon.jsx'
 export default function WarpCarousel({ items, renderItem, label = 'Carousel', autoplay = 7000 }) {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [viewRef, offscreen] = useInViewPause()
   const reduce = useReducedMotion()
   const narrow = useMedia('(max-width: 640px)')
   const n = items.length
   const go = useCallback((d) => setActive((a) => (a + d + n) % n), [n])
 
   useEffect(() => {
-    if (!autoplay || paused || reduce || n < 2) return
-    const t = setInterval(() => go(1), autoplay)
-    return () => clearInterval(t)
-  }, [autoplay, paused, reduce, n, go])
+    // one-shot timer re-armed after every slide change, so a manual move always
+    // gets a full interval before the next auto-advance; idle while off-screen
+    if (!autoplay || paused || offscreen || reduce || n < 2) return
+    const t = setTimeout(() => go(1), autoplay)
+    return () => clearTimeout(t)
+  }, [autoplay, paused, offscreen, reduce, n, go, active])
 
   const offset = (i) => { let d = i - active; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d }
 
   return (
-    <div role="region" aria-roledescription="carousel" aria-label={label}
+    <div ref={viewRef} role="region" aria-roledescription="carousel" aria-label={label}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
       onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}>
       <motion.div className="relative mx-auto h-[440px] w-full touch-pan-y [perspective:1600px] sm:h-[420px]"

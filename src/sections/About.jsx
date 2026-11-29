@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { useScroll } from 'framer-motion'
 import { about } from '../data/about.js'
-import { gsap, prefersReducedMotion } from '../lib/scroll.js'
+import { prefersReducedMotion } from '../lib/scroll.js'
 import Reveal from '../components/ui/Reveal.jsx'
 import SpotlightCard from '../components/ui/SpotlightCard.jsx'
 import Aurora from '../components/bg/Aurora.jsx'
@@ -9,14 +10,25 @@ import { useHalftone } from '../lib/halftone.js'
 /** About — a statement that lights up word by word as you scroll, then principles. */
 export default function About() {
   const ref = useRef(null)
+  const statement = useRef(null)
+  // Same timing as the previous scrubbed stagger: each word fades 0.15 → 1 over
+  // 0.5 units, starting 0.08 units after the previous one, between
+  // "statement top at 80% of viewport" and "statement bottom at 45%".
+  const { scrollYProgress } = useScroll({ target: statement, offset: ['start 0.8', 'end 0.45'] })
   useEffect(() => {
     if (prefersReducedMotion()) return
-    const ctx = gsap.context(() => {
-      gsap.fromTo('.about-word', { opacity: 0.15 }, { opacity: 1, stagger: 0.08, ease: 'none',
-        scrollTrigger: { trigger: '.about-statement', start: 'top 80%', end: 'bottom 45%', scrub: true } })
-    }, ref)
-    return () => ctx.revert()
-  }, [])
+    const words = statement.current.querySelectorAll('.about-word')
+    const total = 0.5 + (words.length - 1) * 0.08
+    let last = -1
+    const paint = (p) => {
+      const t = Math.max(0, Math.min(1, p)) * total
+      if (t === last) return
+      last = t
+      words.forEach((w, i) => { w.style.opacity = (0.15 + 0.85 * Math.max(0, Math.min(1, (t - i * 0.08) / 0.5))).toFixed(3) })
+    }
+    paint(scrollYProgress.get())
+    return scrollYProgress.on('change', paint)
+  }, [scrollYProgress])
 
   const ht = useHalftone(true)
   const words = about.statement.split(' ')
@@ -27,7 +39,7 @@ export default function About() {
       <Aurora className="edge-fade -z-10" />
       <div className="shell">
         <Reveal type="fade"><p className="eyebrow mb-10">{about.eyebrow}</p></Reveal>
-        <p className={`about-statement font-display text-[clamp(2rem,4.8vw,4.5rem)] font-medium leading-[1.05] tracking-tight ${ht.active ? 'ht' : ''}`} {...ht.props}>
+        <p ref={statement} className={`about-statement font-display text-[clamp(2rem,4.8vw,4.5rem)] font-medium leading-[1.05] tracking-tight ${ht.active ? 'ht' : ''}`} {...ht.props}>
           {ht.active && <span ref={ht.halo} className="ht-halo" aria-hidden="true" />}
           {words.map((w, i) => (
             <span key={i} className={`about-word inline-block pr-[0.25em] ${accentWords.has(w) ? 'accent' : ''}`}>{w}</span>

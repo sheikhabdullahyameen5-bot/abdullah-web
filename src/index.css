@@ -193,3 +193,6 @@ h1.ht, .ht.h-display { --ht-scale: 1.045; }
 
 /* Decorative animations pause while their element is off-screen (shared observer). */
 .anim-off, .anim-off * { animation-play-state: paused !important; }
+
+/* Off-screen sections skip rendering (see src/lib/contentVisibility.js). */
+.cv-on > .cv { content-visibility: auto; contain-intrinsic-size: auto var(--cis, 1000px); }
