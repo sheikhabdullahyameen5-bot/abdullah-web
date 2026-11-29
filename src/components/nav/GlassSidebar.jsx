@@ -17,9 +17,11 @@ export default function GlassSidebar({ ready }) {
   const active = useActiveSection(visibleNav.map((n) => n.id))
   const [nearEnd, setNearEnd] = useState(false)
   useEffect(() => {
-    const on = () => setNearEnd(window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 520)
+    let last = null, docH = document.documentElement.scrollHeight
+    const ro = new ResizeObserver(() => { docH = document.documentElement.scrollHeight }); ro.observe(document.body)
+    const on = () => { const v = window.innerHeight + window.scrollY > docH - 520; if (v !== last) { last = v; setNearEnd(v) } }
     on(); window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
+    return () => { window.removeEventListener('scroll', on); ro.disconnect() }
   }, [])
   return (
     <nav aria-label="Sections" className={`fixed left-4 top-1/2 z-50 hidden -translate-y-1/2 transition-opacity duration-500 lg:block ${nearEnd ? 'pointer-events-none opacity-0' : ''}`}>

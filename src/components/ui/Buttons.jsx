@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react'
 import { runCta } from '../../lib/scroll.js'
+import { pauseWhenHidden } from '../../lib/inview.js'
 import Icon from './Icon.jsx'
 
 function useAction(cta, onClick) {
@@ -41,11 +43,13 @@ export function LiquidGlassButton({ cta, onClick, children, className = '', size
 /** Shiny Button — solid gold with a travelling shimmer. The primary action style. */
 export function ShinyButton({ cta, onClick, children, className = '', size = 'md', arrow = true, type, disabled, ...rest }) {
   const Comp = type ? 'button' : 'a'
+  const shine = useRef(null)
+  useEffect(() => pauseWhenHidden(shine.current), [])
   const pad = size === 'lg' ? 'px-8 py-4 text-[15px]' : 'px-6 py-3 text-sm'
   return (
     <Comp href={type ? undefined : hrefOf(cta)} type={type} disabled={disabled} onClick={useAction(cta, onClick)} data-magnetic
       className={`focus-ring group relative isolate inline-flex select-none items-center justify-center gap-2 overflow-hidden rounded-full bg-gold font-semibold text-black shadow-[0_10px_40px_-10px_rgba(255,194,4,.55),inset_0_1px_0_rgba(255,255,255,.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_50px_-12px_rgba(255,194,4,.75),inset_0_1px_0_rgba(255,255,255,.6)] active:translate-y-0 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${pad} ${className}`} {...rest}>
-      <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-shimmer bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-80" />
+      <span ref={shine} className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-shimmer bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-80" />
       <span className="relative">{children || cta?.label}</span>
       {arrow && <Icon name="arrow" className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" stroke={2} />}
     </Comp>

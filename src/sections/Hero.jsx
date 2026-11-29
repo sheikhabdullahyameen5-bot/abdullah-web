@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { pauseWhenHidden } from '../lib/inview.js'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { hero, marquee } from '../data/hero.js'
 import { audiences } from '../data/services.js'
@@ -9,11 +10,15 @@ import { LiquidGlassButton, ShinyButton } from '../components/ui/Buttons.jsx'
 import MediaFrame from '../components/ui/MediaFrame.jsx'
 import VideoModal from '../components/ui/VideoModal.jsx'
 import Icon from '../components/ui/Icon.jsx'
+import useInViewPause from '../components/bg/useInViewPause.js'
 
 const fade = (play, d) => ({ initial: { opacity: 0, y: 24 }, animate: play ? { opacity: 1, y: 0 } : {}, transition: { duration: 1, delay: d, ease: [0.16, 1, 0.3, 1] } })
 
 export default function Hero({ ready }) {
   const [open, setOpen] = useState(false)
+  const [marqueeRef, marqueePaused] = useInViewPause()
+  const pingRef = useRef(null)
+  useEffect(() => pauseWhenHidden(pingRef.current), [])
   const { scrollY } = useScroll()
   const frameY = useTransform(scrollY, [0, 800], [0, -80])
   const fadeOut = useTransform(scrollY, [0, 600], [1, 0.25])
@@ -24,7 +29,7 @@ export default function Hero({ ready }) {
       <ChromeArcs />
       <motion.div style={{ opacity: fadeOut }} className="shell relative z-10 flex flex-1 flex-col">
         {hero.availability && (
-          <motion.div {...fade(ready, 0.05)} className="glass mb-8 inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-2">
+          <motion.div ref={pingRef} {...fade(ready, 0.05)} className="glass mb-8 inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-2">
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold/70" /><span className="relative h-2 w-2 rounded-full bg-gold" /></span>
             <span className="text-xs text-white/75">{hero.availability}</span>
           </motion.div>
@@ -69,7 +74,7 @@ export default function Hero({ ready }) {
         </div>
       </motion.div>
 
-      <motion.div {...fade(ready, 0.9)} className="relative z-10 overflow-hidden bg-[linear-gradient(to_bottom,transparent,rgba(0,0,0,.55)_30%,rgba(0,0,0,.55)_70%,transparent)] py-5" aria-hidden="true">
+      <motion.div ref={marqueeRef} data-paused={marqueePaused || undefined} {...fade(ready, 0.9)} className="bg-fx relative z-10 overflow-hidden bg-[linear-gradient(to_bottom,transparent,rgba(0,0,0,.55)_30%,rgba(0,0,0,.55)_70%,transparent)] py-5" aria-hidden="true">
         <div className="hairline absolute inset-x-0 top-0" /><div className="hairline absolute inset-x-0 bottom-0" />
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
           {[...marquee, ...marquee, ...marquee, ...marquee].map((w, i) => (

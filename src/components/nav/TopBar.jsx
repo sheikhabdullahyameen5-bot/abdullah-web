@@ -23,7 +23,8 @@ export default function TopBar({ ready }) {
   const [open, setOpen] = useState(false)
   const active = useActiveSection(visibleNav.map((n) => n.id))
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 30)
+    let last = null
+    const on = () => { const v = window.scrollY > 30; if (v !== last) { last = v; setScrolled(v) } }
     on(); window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
   }, [])
