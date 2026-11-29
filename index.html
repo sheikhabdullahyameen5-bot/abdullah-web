@@ -3,13 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abdullah — Video Editor & Motion Designer for Brands & Creators</title>
-    <meta name="description" content="Professional video editor and motion designer for international brands, creators and agencies. Short-form, YouTube, motion graphics, real estate, UGC and commercial ads — available for monthly retainers." />
+    <title>%SEO_TITLE%</title>
+    <meta name="description" content="%SEO_DESCRIPTION%" />
+    <link rel="canonical" href="%SEO_URL%" />
     <meta name="theme-color" content="#07070a" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Abdullah — Video Editor & Motion Designer" />
-    <meta property="og:description" content="Retainer-based video editing and motion design for brands, creators and agencies worldwide." />
+    <meta property="og:title" content="%SEO_TITLE%" />
+    <meta property="og:url" content="%SEO_URL%" />
+    <meta property="og:site_name" content="%SITE_NAME%" />
+    <meta property="og:description" content="%SEO_DESCRIPTION%" />
+    <!--%OG_IMAGE%-->
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,10 +22,16 @@
       {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
-        "name": "Abdullah — Video Editing & Motion Design",
-        "description": "Video editing and motion design for brands, creators and agencies worldwide.",
-        "serviceType": ["Video Editing", "Motion Graphics", "YouTube Editing", "Short-form Video"],
-        "areaServed": "Worldwide"
+        "name": "%SITE_NAME%",
+        "description": "Video production and motion design for SaaS and product companies, performance agencies and e-commerce brands.",
+        "serviceType": ["SaaS product videos", "Product animation", "UI motion design", "Software explainer videos", "UGC ad editing", "E-commerce video ads", "Direct-response video editing", "Short-form video production"],
+        "areaServed": "Worldwide",
+        "makesOffer": [
+          { "@type": "Offer", "name": "Paid Pilot", "price": "500", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Starter monthly plan", "price": "1000", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Core monthly plan", "price": "2000", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Growth monthly plan", "price": "3000", "priceCurrency": "USD" }
+        ]
       }
     </script>
   </head>
