@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { navLinks, site } from '../data/site.js'
-import { scrollToHash } from '../hooks.js'
+import { scrollToHash, openContact } from '../hooks.js'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -26,9 +26,9 @@ export default function Navbar() {
             <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-ink-950">
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 translate-x-px" fill="currentColor"><path d="M7 4l13 8-13 8z" /></svg>
             </span>
-            {site.name}
+            <span className="hidden sm:inline">{site.name}</span><span className="sm:hidden">{site.name.split(' ')[0]}</span>
           </a>
-          <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-7 lg:flex xl:gap-9" aria-label="Primary">
             {navLinks.map((l) => (
               <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)} className="group relative text-sm text-white/65 transition hover:text-bone">
                 {l.label}
@@ -37,7 +37,7 @@ export default function Navbar() {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <a href="#contact" onClick={(e) => go(e, '#contact')} className="btn btn-primary hidden !py-2.5 sm:inline-flex">Let’s talk</a>
+            <a href="#contact" onClick={(e) => { e.preventDefault(); openContact({}) }} className="btn btn-primary hidden !py-2.5 sm:inline-flex">Discuss your project</a>
             <button onClick={() => setOpen(!open)} className="relative grid h-11 w-11 place-items-center rounded-full border border-white/15 lg:hidden" aria-label="Toggle menu" aria-expanded={open}>
               <span className={`absolute h-px w-5 bg-bone transition ${open ? 'rotate-45' : '-translate-y-1.5'}`} />
               <span className={`absolute h-px w-5 bg-bone transition ${open ? 'opacity-0' : ''}`} />

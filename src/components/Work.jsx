@@ -9,12 +9,13 @@ import Reveal from './Reveal.jsx'
 export default function Work() {
   const [active, setActive] = useState('All')
   const [open, setOpen] = useState(null)
-  const visible = useMemo(() => (active === 'All' ? projects : projects.filter((p) => p.category === active)), [active])
+  const sorted = useMemo(() => [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured)), [])
+  const visible = useMemo(() => (active === 'All' ? sorted : sorted.filter((p) => p.category === active)), [active, sorted])
 
   return (
     <section id="work" className="section">
       <div className="container-x">
-        <SectionHeading eyebrow="01 — Selected work" title="Work that" italic="performs." intro="A selection across formats. Hover a project to preview, click to watch." />
+        <SectionHeading eyebrow="Selected work" title="Product stories &" italic="ad creatives." intro="Filter by the kind of work you need. Hover to preview, click to watch." />
 
         <Reveal className="-mx-5 mb-12 overflow-x-auto px-5 sm:mx-0 sm:px-0 [scrollbar-width:none]">
           <div role="tablist" aria-label="Filter projects" className="flex w-max gap-2 sm:w-auto sm:flex-wrap">

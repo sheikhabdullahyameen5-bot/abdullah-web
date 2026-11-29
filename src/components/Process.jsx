@@ -18,7 +18,7 @@ export default function Process() {
   return (
     <section id="process" ref={root} className="section border-t border-white/5 bg-ink-900/40">
       <div className="container-x">
-        <SectionHeading eyebrow="04 — Process" title="A clear path from" italic="brief to final cut." />
+        <SectionHeading eyebrow="How it works" title="Organised, not" italic="complicated." intro="A simple, repeatable way of working — the same for a pilot as for a monthly plan." />
         <ol className="process-list relative ml-3 sm:ml-0 sm:max-w-4xl lg:ml-auto lg:mr-0">
           <span className="absolute left-0 top-2 h-[calc(100%-1rem)] w-px bg-white/10 sm:left-[2.15rem]" />
           <span className="process-line absolute left-0 top-2 h-[calc(100%-1rem)] w-px bg-accent sm:left-[2.15rem]" />

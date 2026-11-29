@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
-import { heroCopy, site } from '../data/site.js'
+import { hero, site, audiences } from '../data/site.js'
 import { scrollToHash } from '../hooks.js'
 import TimelineBackdrop from './TimelineBackdrop.jsx'
+import CtaButton from './CtaButton.jsx'
 
 export default function Hero() {
   const root = useRef(null)
@@ -11,7 +12,6 @@ export default function Hero() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from('.hero-line > span', { yPercent: 115, rotate: 3, duration: 1.3, ease: 'expo.out', stagger: 0.14, delay: 0.15 })
-      // gentle parallax of the backdrop while scrolling
       gsap.to('.hero-bg', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
     }, root)
     return () => ctx.revert()
@@ -37,23 +37,31 @@ export default function Hero() {
             <span className="text-xs text-white/70">{site.availability}</span>
           </motion.div>
         )}
-        <motion.p {...fade(0.2)} className="eyebrow mb-6">{heroCopy.eyebrow}</motion.p>
+        <motion.p {...fade(0.2)} className="eyebrow mb-6">{hero.eyebrow}</motion.p>
 
-        <h1 className="h-display text-[clamp(3.4rem,10.5vw,10rem)]">
-          {heroCopy.headline.map((line, i) => (
+        <h1 className="h-display text-[clamp(3rem,9.2vw,8.75rem)]">
+          {hero.headline.map((line, i) => (
             <span key={i} className="hero-line block overflow-hidden pb-[0.08em]">
-              <span className={`block ${i === heroCopy.italicWordIndex ? 'italic text-accent' : ''}`}>{line}</span>
+              <span className={`block ${hero.accentLines.includes(i) ? 'italic text-accent' : ''}`}>{line}</span>
             </span>
           ))}
         </h1>
 
         <div className="mt-10 grid items-end gap-10 lg:grid-cols-[1fr_auto]">
-          <motion.p {...fade(0.9)} className="max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl">{heroCopy.description}</motion.p>
-          <motion.div {...fade(1.05)} className="flex flex-wrap gap-3">
-            <a href="#work" onClick={(e) => { e.preventDefault(); scrollToHash('#work') }} className="btn btn-primary">View my work
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14m0 0l-6-6m6 6l6-6" /></svg>
-            </a>
-            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToHash('#contact') }} className="btn btn-ghost">Contact me</a>
+          <div>
+            <motion.p {...fade(0.9)} className="max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl">{hero.description}</motion.p>
+            <motion.div {...fade(1.0)} className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {[audiences.saas, audiences.performance].map((a) => (
+                <a key={a.id} href={`#${a.id}`} onClick={(e) => { e.preventDefault(); scrollToHash(`#${a.id}`) }}
+                  className="group inline-flex items-center gap-2 text-white/55 transition hover:text-bone">
+                  <span className="h-px w-5 bg-accent transition-all group-hover:w-8" />{a.cardTitle}
+                </a>
+              ))}
+            </motion.div>
+          </div>
+          <motion.div {...fade(1.1)} className="flex flex-wrap gap-3">
+            <CtaButton cta={hero.primaryCta} />
+            <CtaButton cta={hero.secondaryCta} variant="ghost" arrow={false} />
           </motion.div>
         </div>
       </div>

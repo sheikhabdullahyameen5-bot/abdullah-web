@@ -41,9 +41,19 @@ export default function VideoModal({ project, onClose }) {
               </div>
             )}
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <h3 className="mr-2 text-lg font-medium">{project.title}</h3>
-          {(project.tags || []).map((t) => <span key={t} className="rounded-full border border-white/10 px-3 py-1 text-xs text-white/60">{t}</span>)}
+        <div className="mt-5 max-h-[30vh] overflow-y-auto pr-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="mr-2 text-lg font-medium">{project.title}</h3>
+            <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-white/60">{project.category}</span>
+            {project.client && <span className="text-sm text-white/45">{project.client}{project.year ? ` · ${project.year}` : ''}</span>}
+          </div>
+          {project.description && <p className="mt-3 text-sm leading-relaxed text-white/65">{project.description}</p>}
+          {project.objective && <p className="mt-2 text-sm leading-relaxed text-white/65"><span className="text-white/40">Objective — </span>{project.objective}</p>}
+          {project.delivered?.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {project.delivered.map((d) => <span key={d} className="rounded-full bg-white/5 px-3 py-1 text-xs text-white/60">{d}</span>)}
+            </div>
+          )}
         </div>
       </motion.div>
     </motion.div>

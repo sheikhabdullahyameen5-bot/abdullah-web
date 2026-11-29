@@ -42,7 +42,7 @@ export default function ProjectCard({ project, index, onOpen }) {
         <div className="mt-4 flex items-start justify-between gap-4 px-1">
           <div>
             <h3 className="text-lg font-medium leading-snug transition group-hover:text-accent">{project.title}</h3>
-            <p className="mt-1 text-sm text-white/45">{[project.client, project.year].filter(Boolean).join(' · ')}</p>
+            <p className="mt-1 text-sm text-white/45">{[project.client, project.year].filter(Boolean).join(' · ') || project.category}</p>
           </div>
           <span className="mt-1 text-white/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent">↗</span>
         </div>

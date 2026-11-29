@@ -25,3 +25,12 @@ export function scrollToHash(hash) {
   if (window.__lenis) window.__lenis.scrollTo(el, { offset: -70 })
   else el.scrollIntoView({ behavior: 'smooth' })
 }
+
+/**
+ * Scroll to the inquiry form and pre-select fields, e.g.
+ * openContact({ projectType: 'SaaS / Product Video', engagement: 'Custom project' })
+ */
+export function openContact(prefill = {}) {
+  window.dispatchEvent(new CustomEvent('contact:prefill', { detail: prefill }))
+  scrollToHash('#contact')
+}
