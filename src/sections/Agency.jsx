@@ -4,6 +4,7 @@ import RiseText from '../components/ui/RiseText.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
 import { ShinyButton, LiquidGlassButton } from '../components/ui/Buttons.jsx'
 import Icon from '../components/ui/Icon.jsx'
+import AnimatedGradient from '../components/bg/AnimatedGradient.jsx'
 
 export default function Agency() {
   if (!settings.showAgencySection && !settings.showTeardownOffer) return null
@@ -34,7 +35,8 @@ export default function Agency() {
 
         {settings.showTeardownOffer && (
           <Reveal type="clip" duration={1.2} className={settings.showAgencySection ? 'mt-28' : ''}>
-            <div className="noise relative overflow-hidden rounded-[32px] border border-gold/25 bg-[linear-gradient(120deg,rgba(255,194,4,.14),#0a0a0a_45%,#0a0a0a)] p-8 sm:p-14">
+            <div className="noise relative isolate overflow-hidden rounded-[32px] border border-gold/25 bg-[linear-gradient(120deg,rgba(255,194,4,.14),#0a0a0a_45%,#0a0a0a)] p-8 sm:p-14">
+              <AnimatedGradient className="-z-10 mix-blend-screen" strength={0.9} speed={22} />
               <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
                 <div>
                   <p className="eyebrow mb-5">Free creative teardown</p>

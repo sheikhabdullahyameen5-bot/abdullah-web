@@ -2,6 +2,7 @@ import { brand, contact, socials } from '../data/brand.js'
 import { visibleNav } from '../components/nav/GlassSidebar.jsx'
 import { scrollToId } from '../lib/scroll.js'
 import RiseText from '../components/ui/RiseText.jsx'
+import Sparkles from '../components/bg/Sparkles.jsx'
 
 // First word plain, the rest in the gold serif accent. A one-word name stays plain.
 const wordmark = (name) => { const [first, ...rest] = name.trim().split(/\s+/); return rest.length ? `${first} *${rest.join(' ')}*` : first }
@@ -35,7 +36,10 @@ export default function Footer() {
         </div>
       </div>
       {/* Meadow-Rise wordmark */}
-      <div className="mt-20 select-none overflow-hidden px-4 text-center" aria-hidden="true">
+      <div className="relative isolate mt-20 select-none overflow-hidden px-4 text-center" aria-hidden="true">
+        <div className="pointer-events-none absolute inset-x-0 -top-10 bottom-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,#000_35%,#000_75%,transparent)]">
+          <Sparkles density={0.9} maxCount={90} />
+        </div>
         <RiseText as="p" lines={[wordmark(brand.name)]} stagger={0.045} amount={0.2}
           className="whitespace-nowrap font-display text-[clamp(2.75rem,12.4vw,13rem)] font-semibold leading-[0.85] tracking-tightest text-white/[0.92]" />
       </div>

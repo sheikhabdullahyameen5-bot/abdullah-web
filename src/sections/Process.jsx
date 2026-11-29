@@ -4,6 +4,7 @@ import { process } from '../data/process.js'
 import { useIsDesktop, useReducedMotion } from '../lib/hooks.js'
 import SectionHeader from '../components/ui/SectionHeader.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
+import AnimatedGradient from '../components/bg/AnimatedGradient.jsx'
 
 function StageCard({ s, i, total, active = true }) {
   return (
@@ -35,7 +36,8 @@ export default function Process() {
   if (desktop && !reduce) {
     return (
       <section id="process" ref={ref} className="relative border-y border-white/[0.06] bg-coal-950" style={{ height: `${process.length * 70}vh` }}>
-        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+        <div className="sticky top-0 isolate flex h-screen flex-col justify-center overflow-hidden">
+          <AnimatedGradient className="-z-10" speed={34} />
           <div className="shell">
             <SectionHeader eyebrow="How it works" title={['Organised,', '*not complicated.*']} className="!mb-12" />
           </div>
@@ -53,7 +55,8 @@ export default function Process() {
   }
 
   return (
-    <section id="process" className="section border-y border-white/[0.06] bg-coal-950">
+    <section id="process" className="section isolate overflow-hidden border-y border-white/[0.06] bg-coal-950">
+      <AnimatedGradient className="-z-10" speed={34} />
       <div className="shell">
         <SectionHeader eyebrow="How it works" title={['Organised,', '*not complicated.*']} />
         <div className="grid gap-4 sm:grid-cols-2">

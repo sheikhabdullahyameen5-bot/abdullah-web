@@ -8,6 +8,7 @@ import VideoModal from '../components/ui/VideoModal.jsx'
 import LiquidGlassTabBar from '../components/ui/LiquidGlassTabBar.jsx'
 import ArcCarousel from '../components/carousels/ArcCarousel.jsx'
 import Icon from '../components/ui/Icon.jsx'
+import OrbitalSphere from '../components/bg/OrbitalSphere.jsx'
 
 // Scattered About composition: slot positions (% of the stage) on desktop.
 const slots = [
@@ -21,6 +22,9 @@ function Scattered({ items, onOpen }) {
   return (
     <div ref={stage} className="relative mx-auto hidden h-[880px] max-w-[1320px] lg:block">
       {items.slice(0, slots.length).map((p, i) => <ScatterItem key={p.id} p={p} i={i} slot={slots[i]} progress={scrollYProgress} onOpen={onOpen} />)}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[760px] w-[760px] -translate-x-1/2 -translate-y-1/2 opacity-70">
+        <OrbitalSphere scale={0.34} />
+      </div>
       <div className="pointer-events-none absolute inset-0 grid place-items-center">
         <div className="text-center">
           <Reveal type="fade"><p className="eyebrow mb-6 justify-center">Selected work</p></Reveal>
@@ -67,7 +71,8 @@ export default function Work() {
       <Scattered items={sorted} onOpen={setOpen} />
 
       {/* Mobile / tablet composition */}
-      <div className="shell lg:hidden">
+      <div className="shell relative isolate lg:hidden">
+        <div className="pointer-events-none absolute -right-24 -top-16 -z-10 h-80 w-80 opacity-60 sm:right-0"><OrbitalSphere scale={0.32} /></div>
         <Reveal type="fade"><p className="eyebrow mb-6">Selected work</p></Reveal>
         <RiseText lines={['Product stories', '& *ad creatives.*']} className="h-section" />
         <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4">

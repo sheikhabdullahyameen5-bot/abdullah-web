@@ -8,6 +8,7 @@ import LiquidGlassTabBar from '../components/ui/LiquidGlassTabBar.jsx'
 import { ShinyButton, GhostButton } from '../components/ui/Buttons.jsx'
 import MediaFrame from '../components/ui/MediaFrame.jsx'
 import Icon from '../components/ui/Icon.jsx'
+import GlassRibbons from '../components/bg/GlassRibbons.jsx'
 
 /** Two buyer paths, switched with the Liquid Glass Tab Bar. */
 export default function Paths() {
@@ -21,7 +22,8 @@ export default function Paths() {
   const related = projects.filter((p) => (p.paths || []).includes(path)).slice(0, 3)
 
   return (
-    <section id="paths" className="section overflow-hidden">
+    <section id="paths" className="section isolate overflow-hidden">
+      <GlassRibbons className="-z-10" />
       <div className="shell">
         <SectionHeader eyebrow="Who it’s for" title={['Two kinds of teams.', '*One studio.*']} intro="Choose your path — the services, work and next step change with it." />
         <Reveal type="fade">

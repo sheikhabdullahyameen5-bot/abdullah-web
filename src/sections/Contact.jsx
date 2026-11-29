@@ -6,6 +6,7 @@ import Reveal from '../components/ui/Reveal.jsx'
 import { GlowEffect } from '../components/ui/Glow.jsx'
 import { ShinyButton } from '../components/ui/Buttons.jsx'
 import Icon from '../components/ui/Icon.jsx'
+import Accretion from '../components/bg/Accretion.jsx'
 
 const EMPTY = { name: '', email: '', company: '', website: '', projectType: '', engagement: 'Not sure yet', volume: '', budget: '', details: '' }
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
@@ -87,7 +88,10 @@ export default function Contact() {
   return (
     <section id="contact" className="section noise relative overflow-hidden lg:pb-28">
       <div className="shell relative">
-        <div className="mx-auto max-w-5xl text-center">
+        <div className="relative isolate mx-auto max-w-5xl text-center">
+          <div className="pointer-events-none absolute -inset-x-[40%] -bottom-32 -top-40 -z-10 opacity-60 [mask-image:radial-gradient(60%_60%_at_50%_50%,#000_45%,transparent_80%)] sm:-inset-x-[25%]">
+            <Accretion size={0.42} />
+          </div>
           <Reveal type="fade"><p className="eyebrow mb-8 justify-center">Start a conversation</p></Reveal>
           <RiseText lines={['Have a project', 'in *mind?*']} stagger={0.035} className="h-display text-[clamp(3.2rem,10vw,9rem)]" />
           <Reveal delay={0.35}><p className="lede mx-auto mt-8 max-w-xl">Tell me about your product, your content and how much you publish. I’ll reply with the engagement that fits — a pilot, a monthly plan or a custom quote.</p></Reveal>

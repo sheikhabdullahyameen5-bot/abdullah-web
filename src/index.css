@@ -49,3 +49,15 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Background effects (CSS-driven, transform/opacity only) ---------- */
+.bg-fx[data-paused] *, .bg-fx[data-paused] { animation-play-state: paused !important; }
+.aurora-band { will-change: transform; }
+@keyframes aurora-a { 0%,100% { transform: translate3d(0,0,0) rotate(-6deg) scale(1); } 50% { transform: translate3d(12%,6%,0) rotate(4deg) scale(1.08); } }
+@keyframes aurora-b { 0%,100% { transform: translate3d(0,0,0) rotate(8deg); } 50% { transform: translate3d(-14%,-4%,0) rotate(-3deg) scale(1.1); } }
+@keyframes aurora-c { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(18%,-10%,0) scale(1.15); } }
+@keyframes ribbon-a { 0%,100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(-40px,30px,0) rotate(-2deg); } }
+@keyframes ribbon-b { 0%,100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(50px,-25px,0) rotate(1.5deg); } }
+@keyframes ribbon-c { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(-30px,-20px,0) rotate(1deg); } }
+@keyframes grad-drift { 0% { transform: translate3d(-6%,-4%,0) rotate(0deg) scale(1); } 100% { transform: translate3d(6%,5%,0) rotate(8deg) scale(1.08); } }
+.ribbon { will-change: transform; }

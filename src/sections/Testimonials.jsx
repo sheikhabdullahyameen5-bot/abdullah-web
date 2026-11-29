@@ -2,6 +2,7 @@ import { visibleTestimonials } from '../lib/flags.js'
 import SectionHeader from '../components/ui/SectionHeader.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
 import WarpCarousel from '../components/carousels/WarpCarousel.jsx'
+import Sparkles from '../components/bg/Sparkles.jsx'
 
 const initials = (n = '') => n.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase()
 
@@ -10,7 +11,8 @@ export default function Testimonials() {
   if (!visibleTestimonials.length) return null
   const placeholder = visibleTestimonials[0]?.placeholder
   return (
-    <section id="testimonials" className="section overflow-hidden">
+    <section id="testimonials" className="section isolate overflow-hidden">
+      <Sparkles className="-z-10 opacity-70" density={0.5} maxCount={60} />
       <div className="shell">
         <SectionHeader align="center" eyebrow="Client feedback" title={['In their *own words.*']} />
         {placeholder && <Reveal type="fade"><p className="mx-auto -mt-8 mb-12 max-w-md rounded-2xl border border-dashed border-gold/40 px-4 py-3 text-center text-xs leading-relaxed text-gold/80">Review placeholder — hidden on the live site until approved testimonials are added in <code>src/data/testimonials.js</code>.</p></Reveal>}

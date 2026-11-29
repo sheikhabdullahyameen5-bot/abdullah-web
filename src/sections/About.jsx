@@ -3,6 +3,7 @@ import { about } from '../data/about.js'
 import { gsap, prefersReducedMotion } from '../lib/scroll.js'
 import Reveal from '../components/ui/Reveal.jsx'
 import SpotlightCard from '../components/ui/SpotlightCard.jsx'
+import Aurora from '../components/bg/Aurora.jsx'
 
 /** About — a statement that lights up word by word as you scroll, then principles. */
 export default function About() {
@@ -20,7 +21,8 @@ export default function About() {
   const accentWords = new Set(about.accent.join(' ').split(' '))
 
   return (
-    <section id="about" ref={ref} className="section">
+    <section id="about" ref={ref} className="section isolate overflow-hidden">
+      <Aurora className="-z-10" />
       <div className="shell">
         <Reveal type="fade"><p className="eyebrow mb-10">{about.eyebrow}</p></Reveal>
         <p className="about-statement font-display text-[clamp(2rem,4.8vw,4.5rem)] font-medium leading-[1.05] tracking-tight">
