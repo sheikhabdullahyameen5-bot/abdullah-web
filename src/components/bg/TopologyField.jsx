@@ -20,7 +20,7 @@ function noise2(seed) {
   }
 }
 
-export default function TopologyField({ className = '' }) {
+export default function TopologyField({ className = '', fade = false }) {
   const canvas = useRef(null)
   const [ref, paused] = useInViewPause()
   useEffect(() => {
@@ -58,11 +58,19 @@ export default function TopologyField({ className = '' }) {
         }
         ctx.stroke()
       }
+      // Bake the top/bottom fade into the pixels (was a CSS mask recomputed by the
+      // GPU every frame): transparent 0% → opaque 18% … 82% → transparent 100%.
+      if (fade) {
+        const g = ctx.createLinearGradient(0, 0, 0, h)
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.18, '#000'); g.addColorStop(0.82, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)')
+        ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = g; ctx.fillRect(0, 0, w, h)
+        ctx.globalCompositeOperation = 'source-over'
+      }
     }
     const ro = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(draw, 120) })
     ro.observe(c); draw()
     return () => { ro.disconnect(); clearTimeout(t) }
-  }, [])
+  }, [fade])
   return (
     <div ref={ref} aria-hidden="true" data-paused={paused || undefined} className={`bg-fx pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
       <canvas ref={canvas} className="absolute inset-0 h-full w-full" />

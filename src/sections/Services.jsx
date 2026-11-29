@@ -60,7 +60,7 @@ export default function Services() {
   return (
     <section id="services" className="section isolate overflow-x-clip">
       <div aria-hidden="true" className="fade-y-soft pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(70%_50%_at_50%_50%,#0a0a0a,transparent)]" />
-      <TopologyField className="fade-y -z-10 !-top-56 opacity-80" />
+      <TopologyField fade className="-z-10 !-top-56 opacity-80" />
       <div className="shell">
         <SectionHeader eyebrow="Services" title={['Organised around', 'what your *team needs.*']} intro="Two service groups, one standard of quality. The exact scope always comes from your plan or project agreement." />
         <Group a={audiences.saas} />

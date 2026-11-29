@@ -36,7 +36,7 @@ export default function About() {
 
   return (
     <section id="about" ref={ref} className="section isolate overflow-hidden">
-      <Aurora className="edge-fade -z-10" />
+      <Aurora className="-z-10" />
       <div className="shell">
         <Reveal type="fade"><p className="eyebrow mb-10">{about.eyebrow}</p></Reveal>
         <p ref={statement} className={`about-statement font-display text-[clamp(2rem,4.8vw,4.5rem)] font-medium leading-[1.05] tracking-tight ${ht.active ? 'ht' : ''}`} {...ht.props}>

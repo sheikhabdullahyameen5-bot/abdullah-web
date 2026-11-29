@@ -52,6 +52,22 @@ export default function ChromeArcs({ className = '' }) {
         ctx.strokeStyle = a.gold ? 'rgba(255,226,138,.35)' : 'rgba(255,255,255,.22)'; ctx.lineWidth = 0.8; ctx.globalAlpha = 1; ctx.stroke()
       }
       ctx.globalAlpha = 1
+      // Readability overlays, baked into the same canvas (previously three extra
+      // full-size layers composited over the canvas every frame):
+      // radial-gradient(75% 65% at 22% 45%, rgba(0,0,0,.94), rgba(0,0,0,.55) 55%, transparent 80%)
+      ctx.save(); ctx.translate(w * 0.22, h * 0.45); ctx.scale(w * 0.75, h * 0.65)
+      let g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1)
+      g.addColorStop(0, 'rgba(0,0,0,.94)'); g.addColorStop(0.55, 'rgba(0,0,0,.55)'); g.addColorStop(0.8, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0)')
+      ctx.fillStyle = g; ctx.fillRect(-0.8, -0.8, 1.6, 1.6); ctx.restore()
+      // left wash: from-black/80 via-black/30 to-transparent, full width (half from 1024px)
+      const lw = w >= 1024 ? w / 2 : w
+      g = ctx.createLinearGradient(0, 0, lw, 0)
+      g.addColorStop(0, 'rgba(0,0,0,.8)'); g.addColorStop(0.5, 'rgba(0,0,0,.3)'); g.addColorStop(1, 'rgba(0,0,0,0)')
+      ctx.fillStyle = g; ctx.fillRect(0, 0, lw, h)
+      // bottom fade: 160px, transparent → black
+      g = ctx.createLinearGradient(0, h - 160, 0, h)
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000')
+      ctx.fillStyle = g; ctx.fillRect(0, h - 160, w, 160)
     }
     // Only keep a frame scheduled while the hero is on screen and the tab is visible.
     const loop = (now) => { raf = 0; draw(now - t0); schedule() }
@@ -71,9 +87,6 @@ export default function ChromeArcs({ className = '' }) {
   return (
     <div className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden="true">
       <canvas ref={ref} className="h-full w-full" />
-      <div className="absolute inset-0 bg-[radial-gradient(75%_65%_at_22%_45%,rgba(0,0,0,.94),rgba(0,0,0,.55)_55%,transparent_80%)]" />
-      <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-black/80 via-black/30 to-transparent lg:w-1/2" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-black" />
     </div>
   )
 }

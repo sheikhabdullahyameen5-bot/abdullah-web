@@ -10,7 +10,12 @@ export function GlowEffect({ className = '', colors = ['#FFC204', '#C99700', '#3
   const gradient = `conic-gradient(from 0deg at 50% 50%, ${colors.join(', ')}, ${colors[0]})`
   return (
     <div ref={ref} aria-hidden="true" data-paused={paused || undefined} className={`bg-fx pointer-events-none absolute inset-0 rounded-[inherit] [animation:glow-pulse_6s_ease-in-out_infinite] ${className}`}>
-      <div className={`absolute inset-0 rounded-[inherit] will-change-transform [animation:glow-spin_18s_linear_infinite] ${blur}`} style={{ background: gradient, scale }} />
+      {/* The blur is painted once onto a static child; only the parent rotates on the
+          compositor. Blur is rotation-invariant, so this looks identical to blurring
+          a rotating layer — without re-running a 90px blur every frame. */}
+      <div className="absolute inset-0 rounded-[inherit] will-change-transform [animation:glow-spin_18s_linear_infinite]">
+        <div className={`absolute inset-0 rounded-[inherit] ${blur}`} style={{ background: gradient, scale }} />
+      </div>
     </div>
   )
 }

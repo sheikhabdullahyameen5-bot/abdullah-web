@@ -11,7 +11,7 @@ export default function Agency() {
   if (!settings.showAgencySection && !settings.showTeardownOffer) return null
   return (
     <section id="agencies" className="section isolate overflow-hidden">
-      {settings.showAgencySection && <FloatingPaths className="edge-fade -z-10 !bottom-auto h-[900px] opacity-90 [--edge:20%]" />}
+      {settings.showAgencySection && <FloatingPaths edge={0.2} className="-z-10 !bottom-auto h-[900px] opacity-90" />}
       <div className="shell">
         {settings.showAgencySection && (
           <div className="grid gap-14 lg:grid-cols-12">
