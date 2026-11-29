@@ -11,19 +11,17 @@ import { useHalftone } from '../../lib/halftone.js'
  * Implemented with CSS transitions (composited transform/opacity/filter) and a
  * shared IntersectionObserver — no per-character JS animation.
  *
- * `halftone` enables the premium hover (scale + glow + cursor-reactive halftone
- * inside the letters) on fine-pointer devices. Default appearance is unchanged.
+ * `halftone` enables the halftone-wordmark hover (see src/lib/halftone.js) on
+ * fine-pointer devices. Default appearance is unchanged.
  */
-function Words({ line, copy = false, start = 0, stagger = 0, delay = 0 }) {
+function Words({ line, start = 0, stagger = 0, delay = 0 }) {
   let i = start
   return parseAccents(line).map((seg, si) =>
     seg.text.split(/(\s+)/).map((word, wi) => {
       if (/^\s+$/.test(word)) return <span key={`${si}-${wi}`}>{word}</span>
       return (
         <span key={`${si}-${wi}`} className={`rise-w inline-block whitespace-nowrap pb-[0.12em] -mb-[0.12em] align-bottom ${seg.accent ? 'accent pr-[0.06em]' : ''}`}>
-          {[...word].map((ch, ci) => copy
-            ? <span key={ci} className="inline-block">{ch}</span>
-            : <span key={ci} className="rise-c" style={{ '--d': `${(delay + i++ * stagger).toFixed(3)}s` }}>{ch}</span>)}
+          {[...word].map((ch, ci) => <span key={ci} className="rise-c" style={{ '--d': `${(delay + i++ * stagger).toFixed(3)}s` }}>{ch}</span>)}
         </span>
       )
     })
@@ -55,18 +53,12 @@ export default function RiseText({ lines, as: Tag = 'h2', className = '', lineCl
   let start = 0
   return (
     <Tag ref={ref} className={`rise ${className} ${ht.active ? 'ht' : ''}`} aria-label={label} {...ht.props}>
-      {ht.active && <span ref={ht.halo} className="ht-halo" aria-hidden="true" />}
-      <span className="block" aria-hidden="true">
+      <span className="block" aria-hidden="true" data-ht-text>
         {lines.map((line, li) => {
           const s = start; start += countChars(line)
           return <span key={li} className={`block ${lineClassName}`}><Words line={line} start={s} stagger={stagger} delay={delay} /></span>
         })}
       </span>
-      {ht.armed && (
-        <span ref={ht.layer} className="ht-layer block" aria-hidden="true">
-          {lines.map((line, li) => <span key={li} className={`block ${lineClassName}`}><Words line={line} copy /></span>)}
-        </span>
-      )}
     </Tag>
   )
 }
