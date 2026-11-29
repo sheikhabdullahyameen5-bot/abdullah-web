@@ -15,7 +15,7 @@ export default function LiquidGlassTabBar({ tabs, value, onChange, label, classN
     const n = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
     onChange(tabs[n].value ?? tabs[n]); refs.current[n]?.focus()
   }
-  const pad = size === 'sm' ? 'px-4 py-2 text-[13px]' : 'px-5 py-2.5 text-sm sm:px-6'
+  const pad = size === 'sm' ? 'px-3.5 py-2 text-[13px] sm:px-4' : 'px-4 py-2.5 text-[13px] sm:px-6 sm:text-sm'
   return (
     <div role="tablist" aria-label={label} onKeyDown={onKey}
       className={`glass relative inline-flex max-w-full gap-1 overflow-x-auto rounded-full p-1.5 no-scrollbar ${className}`}>

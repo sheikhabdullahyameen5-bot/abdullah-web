@@ -23,7 +23,7 @@ export default function HelloIntro({ onDone }) {
     const fontWait = Promise.race([document.fonts?.ready || Promise.resolve(), new Promise((r) => setTimeout(r, 700))])
     fontWait.then(() => alive && setReady(true))
     const finish = () => { if (!alive) return; alive = false; markSeen(); setShow(false); onDone?.() }
-    const t = setTimeout(finish, 2600)
+    const t = setTimeout(finish, 2100)
     const skip = () => finish()
     const opts = { once: true, passive: true }
     ;['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, skip, opts))
@@ -34,7 +34,7 @@ export default function HelloIntro({ onDone }) {
     <AnimatePresence>
       {show && (
         <motion.div key="intro" aria-hidden="true" className="fixed inset-0 z-[100] grid place-items-center bg-black"
-          exit={{ clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] } }}>
+          exit={{ clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.75, ease: [0.76, 0, 0.24, 1] } }}>
           <div className="absolute h-[40vmin] w-[40vmin] rounded-full bg-gold/10 blur-[80px]" />
           {ready && (
             <svg viewBox="0 0 600 220" className="relative w-[min(78vw,640px)] overflow-visible">
@@ -42,7 +42,7 @@ export default function HelloIntro({ onDone }) {
                 fill="#FFFFFF" stroke="#FFC204" strokeWidth="1.6" strokeDasharray="900" strokeLinecap="round"
                 initial={{ strokeDashoffset: 900, fillOpacity: 0 }}
                 animate={{ strokeDashoffset: 0, fillOpacity: 1 }}
-                transition={{ strokeDashoffset: { duration: 1.5, ease: [0.65, 0, 0.35, 1] }, fillOpacity: { duration: 0.6, delay: 1.25, ease: 'easeOut' } }}>
+                transition={{ strokeDashoffset: { duration: 1.2, ease: [0.65, 0, 0.35, 1] }, fillOpacity: { duration: 0.5, delay: 0.95, ease: 'easeOut' } }}>
                 {brand.introWord}
               </motion.text>
             </svg>

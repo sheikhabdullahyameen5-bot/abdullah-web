@@ -1,24 +1,56 @@
-# Abdullah — Video Editing & Motion Design Portfolio
+# Abdullah Sheikh — Video & Motion Design Studio
 
-React + Vite + Tailwind CSS + Framer Motion + GSAP (+ Lenis smooth scroll).
+Premium single-page site: React 19 + Vite + Tailwind CSS 3 + Framer Motion + GSAP (ScrollTrigger) + Lenis.
+Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
-## Run
 ```bash
 npm install
-npm run dev      # local dev server
-npm run build    # production build in /dist
+npm run dev        # local dev — shows review placeholders + dev notes
+npm run build      # production build in /dist (placeholders hidden)
+VITE_SHOW_PLACEHOLDERS=true npm run build   # review build with placeholders visible
 ```
 
-## Make it yours
-All content lives in **`src/data/site.js`** — name, email, WhatsApp, LinkedIn,
-projects, services, process, testimonials. Everything marked as placeholder is
-labelled on the page until you replace it. Put videos/images in `public/media/`.
+## Edit content — no component code needed
+| File | Controls |
+|---|---|
+| `src/data/brand.js` | Brand name, logo, contact email, WhatsApp, form endpoint, socials, SEO, feature toggles (`settings`) |
+| `src/data/hero.js` | Headline (`*word*` = gold serif accent), description, CTAs, showreel |
+| `src/data/clients.js` | Client list (section hidden on the live site until non-empty) |
+| `src/data/about.js` | About statement, paragraphs, principles, portrait, tools |
+| `src/data/services.js` | The two buyer paths (SaaS & Product / Performance) and their services |
+| `src/data/projects.js` | Portfolio items and categories |
+| `src/data/process.js` | Process stages |
+| `src/data/testimonials.js` | Testimonials (section hidden on the live site until non-empty) |
+| `src/data/pricing.js` | Paid pilot, monthly plans, Growth vs Core, custom pricing, retainer terms |
+| `src/data/offers.js` | Agency partnership + free teardown |
+| `src/data/faq.js`, `src/data/contactForm.js` | FAQ and form options |
 
-- **Add a project:** add an object to `projects` (poster, hover `preview` MP4, and `video` — MP4 or YouTube/Vimeo link).
-- **Testimonials:** add real ones to `testimonials`; placeholder cards vanish automatically.
-- **Contact form:** paste a Formspree endpoint in `formEndpoint`; without it the form opens the visitor's email app.
-- **Hero video:** set `heroVideo` (optional).
+Media goes in `public/media/` — see `public/media/README.md`.
 
-## Deploy to GitHub Pages
-Push to `main`, then in the repo: **Settings → Pages → Source: GitHub Actions**.
-The included workflow (`.github/workflows/deploy.yml`) builds and publishes automatically.
+### Adding a portfolio project
+```js
+{ id: 'acme-launch', title: 'Launch film', category: 'SaaS & Product', paths: ['saas'],
+  client: 'Acme', year: '2026', description: 'One-line summary.',
+  poster: './media/portfolio/acme.jpg', preview: './media/portfolio/acme-preview.mp4',
+  video: 'https://youtu.be/XXXXXXXXXXX', aspect: 'wide', featured: true }
+```
+Remove `placeholder: true` once real media is set.
+
+### Connecting the inquiry form
+Create a free form at formspree.io and set `contact.formEndpoint` in `src/data/brand.js`.
+Until then the form is clearly marked as "opening soon" and never fakes a sent message.
+
+## Structure
+```
+src/
+  data/          all editable content
+  lib/           smooth scroll, CTA routing, placeholder flags, hooks
+  components/
+    ui/          Buttons (Liquid Glass, Shiny, Ghost), SpotlightCard, Glow (GlowEffect, GlowingShadow),
+                 LiquidGlassTabBar, RiseText (Meadow Rise), Reveal, MediaFrame, VideoModal, Icon
+    fx/          HelloIntro (Apple hello), ChromeArcs (hero), MagneticCursor
+    carousels/   WarpCarousel (testimonials), ArcCarousel (portfolio)
+    nav/         GlassSidebar (desktop), TopBar + mobile menu
+  sections/      Hero, Clients, About, Paths, Services, Work, Process, Testimonials,
+                 Pricing, Agency, FAQ, Contact, Footer
+```

@@ -7,6 +7,24 @@ import { GhostButton } from '../components/ui/Buttons.jsx'
 // Varied bento spans so the grid never reads as a row of identical cards.
 const spans = ['lg:col-span-4 lg:row-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-6']
 
+/** Decorative edit timeline in the glassy-dashboard language (no data, purely visual). */
+function Timeline() {
+  const tracks = [[[0, 22], [26, 30], [60, 18], [82, 18]], [[8, 34], [46, 24], [74, 20]], [[0, 14], [18, 40], [62, 30]]]
+  return (
+    <div aria-hidden="true" className="glass mt-8 hidden rounded-2xl p-4 lg:block">
+      <div className="mb-3 flex items-center justify-between font-mono text-[10px] text-white/35"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span></div>
+      <div className="relative space-y-2">
+        {tracks.map((t, r) => (
+          <div key={r} className="relative h-7 rounded-md bg-white/[0.03]">
+            {t.map(([l, w], k) => <span key={k} className={`absolute inset-y-0.5 rounded ${r === 1 ? 'bg-gold/70' : 'bg-white/[0.12]'} transition-all duration-700 group-hover/spot:brightness-125`} style={{ left: `${l}%`, width: `${w}%` }} />)}
+          </div>
+        ))}
+        <span className="absolute -inset-y-2 left-[38%] w-px bg-gold shadow-[0_0_12px_#FFC204] transition-all duration-[1500ms] ease-out group-hover/spot:left-[71%]" />
+      </div>
+    </div>
+  )
+}
+
 function Group({ a, flip }) {
   return (
     <div className="mt-20 first:mt-0">
@@ -25,7 +43,8 @@ function Group({ a, flip }) {
                 <span className="font-mono text-xs text-white/35">{String(i + 1).padStart(2, '0')}</span>
                 {i === 0 && <span className="chip border-gold/30 text-gold">Most requested</span>}
               </div>
-              <div className={i === 0 ? 'mt-16' : 'mt-10'}>
+              {i === 0 && <Timeline />}
+              <div className={i === 0 ? 'mt-10' : 'mt-10'}>
                 <h4 className={`font-display font-semibold tracking-tight ${i === 0 ? 'text-4xl sm:text-5xl' : 'text-2xl'}`}>{s.title}</h4>
                 <p className={`mt-3 leading-relaxed text-white/55 ${i === 0 ? 'max-w-md text-lg' : 'text-sm'}`}>{s.text}</p>
               </div>

@@ -46,7 +46,7 @@ export default function ChromeArcs({ className = '' }) {
         g.addColorStop(1, tone[4])
         ctx.beginPath(); ctx.arc(cx, cy, R, a.start, a.end)
         ctx.strokeStyle = g; ctx.lineWidth = a.width; ctx.lineCap = 'round'
-        ctx.globalAlpha = a.gold ? 0.75 : 0.55; ctx.stroke()
+        ctx.globalAlpha = a.gold ? 0.6 : 0.42; ctx.stroke()
         // thin specular edge
         ctx.beginPath(); ctx.arc(cx, cy, R - a.width / 2 + 0.75, a.start, a.end)
         ctx.strokeStyle = a.gold ? 'rgba(255,226,138,.35)' : 'rgba(255,255,255,.22)'; ctx.lineWidth = 0.8; ctx.globalAlpha = 1; ctx.stroke()
@@ -67,7 +67,8 @@ export default function ChromeArcs({ className = '' }) {
   return (
     <div className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden="true">
       <canvas ref={ref} className="h-full w-full" />
-      <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_25%_40%,rgba(0,0,0,.92),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(75%_65%_at_22%_45%,rgba(0,0,0,.94),rgba(0,0,0,.55)_55%,transparent_80%)]" />
+      <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-black/80 via-black/30 to-transparent lg:w-1/2" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-black" />
     </div>
   )

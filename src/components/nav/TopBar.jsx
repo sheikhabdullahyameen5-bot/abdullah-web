@@ -32,7 +32,7 @@ export default function TopBar({ ready }) {
 
   return (
     <>
-      <motion.header initial={{ y: -40, opacity: 0 }} animate={ready ? { y: 0, opacity: 1 } : {}} transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      <motion.header initial={{ y: -40, opacity: 0 }} animate={ready ? { y: 0, opacity: 1 } : {}} transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed inset-x-0 top-0 z-[60] transition-[background,padding,border] duration-500 ${scrolled ? 'border-b border-white/[0.06] bg-black/60 py-3 backdrop-blur-xl' : 'py-5'}`}>
         <div className="shell flex items-center justify-between">
           <Logo />

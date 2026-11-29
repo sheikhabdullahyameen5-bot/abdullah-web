@@ -19,8 +19,8 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
 - [x] Nav: GlassSidebar (desktop), TopBar + mobile glass menu + WhatsApp button
 - [x] Sections: Hero, Clients (Lumina list), About, Paths (tab bar), Services (spotlight), Work (scattered + arc), Process (glassy board), Testimonials (warp), Pricing (+GlowingShadow), Agency/Teardown, FAQ, Contact (GlowEffect + form), Footer (Meadow Rise)
 - [x] App.jsx wiring + first build passes
-- [ ] Browser QA at 1440/1024/768/390, fixes
-- [ ] Asset guide READMEs in public/media/*, project README update
+- [x] Browser QA at 1440/1024/768/390 + interaction, form, reduced-motion and live-build checks (all passing) at 1440/1024/768/390, fixes
+- [x] Asset guide (public/media/README.md) + project README
 
 ## Next task
-Browser QA of a review build (`VITE_SHOW_PLACEHOLDERS=true npx vite build`) at 1440/1024/768/390; fix visual issues; then asset READMEs + README.
+Awaiting owner review of screenshots / review build. On approval: merge `redesign-v2` into `main` (deploys automatically). Then: add real content (projects, clients, testimonials, contact, form endpoint).

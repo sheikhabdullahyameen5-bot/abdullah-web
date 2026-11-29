@@ -85,7 +85,7 @@ export default function Contact() {
   )
 
   return (
-    <section id="contact" className="section noise relative overflow-hidden">
+    <section id="contact" className="section noise relative overflow-hidden lg:pb-28">
       <div className="shell relative">
         <div className="mx-auto max-w-5xl text-center">
           <Reveal type="fade"><p className="eyebrow mb-8 justify-center">Start a conversation</p></Reveal>

@@ -20,27 +20,27 @@ export default function Hero({ ready }) {
   const reel = { title: 'Showreel', category: 'Showreel', aspect: 'wide', video: hero.showreel.video, poster: hero.showreel.poster, placeholder: !hero.showreel.video && !hero.showreel.poster }
 
   return (
-    <section id="top" className="noise relative flex min-h-[100svh] flex-col overflow-hidden pt-32 sm:pt-36">
+    <section id="top" className="noise relative flex min-h-[100svh] flex-col overflow-hidden pt-28 sm:pt-32">
       <ChromeArcs />
       <motion.div style={{ opacity: fadeOut }} className="shell relative z-10 flex flex-1 flex-col">
         {hero.availability && (
-          <motion.div {...fade(ready, 0.1)} className="glass mb-8 inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-2">
+          <motion.div {...fade(ready, 0.05)} className="glass mb-8 inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-2">
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold/70" /><span className="relative h-2 w-2 rounded-full bg-gold" /></span>
             <span className="text-xs text-white/75">{hero.availability}</span>
           </motion.div>
         )}
-        <motion.p {...fade(ready, 0.2)} className="eyebrow mb-7">{hero.eyebrow}</motion.p>
-        <RiseText as="h1" lines={hero.lines} play={ready} delay={0.25} stagger={0.028}
-          className="h-display text-[clamp(3.1rem,9.6vw,9.5rem)]" />
+        <motion.p {...fade(ready, 0.1)} className="eyebrow mb-7">{hero.eyebrow}</motion.p>
+        <RiseText as="h1" lines={hero.lines} play={ready} delay={0.12} stagger={0.017}
+          className="h-display text-[clamp(3rem,8.2vw,8.25rem)]" />
 
-        <div className="mt-12 grid flex-1 items-end gap-12 pb-16 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-10 grid flex-1 items-end gap-12 pb-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <motion.p {...fade(ready, 1.0)} className="lede max-w-md">{hero.description}</motion.p>
-            <motion.div {...fade(ready, 1.15)} className="mt-9 flex flex-wrap gap-3">
+            <motion.p {...fade(ready, 0.55)} className="lede max-w-md">{hero.description}</motion.p>
+            <motion.div {...fade(ready, 0.65)} className="mt-9 flex flex-wrap gap-3">
               <ShinyButton onClick={() => openContact({})} size="lg">{hero.primaryCta.label}</ShinyButton>
               <LiquidGlassButton cta={hero.secondaryCta} size="lg" />
             </motion.div>
-            <motion.div {...fade(ready, 1.3)} className="mt-9 flex flex-col gap-3 text-sm sm:flex-row sm:gap-8">
+            <motion.div {...fade(ready, 0.75)} className="mt-9 flex flex-col gap-3 text-sm">
               {[audiences.saas, audiences.performance].map((a) => (
                 <a key={a.id} href="#paths" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('paths:select', { detail: a.id })); scrollToId('paths') }}
                   className="group inline-flex items-center gap-3 text-white/55 transition hover:text-bone">
@@ -52,7 +52,7 @@ export default function Hero({ ready }) {
 
           <motion.div style={{ y: frameY }} className="lg:col-span-6 lg:col-start-7">
             <motion.button initial={{ opacity: 0, scale: 0.94, rotate: -2 }} animate={ready ? { opacity: 1, scale: 1, rotate: -1.5 } : {}}
-              transition={{ duration: 1.3, delay: 0.9, ease: [0.16, 1, 0.3, 1] }} whileHover={{ rotate: 0, scale: 1.015 }}
+              transition={{ duration: 1.2, delay: 0.45, ease: [0.16, 1, 0.3, 1] }} whileHover={{ rotate: 0, scale: 1.015 }}
               onClick={() => setOpen(true)} aria-label="Play showreel" data-magnetic
               className="focus-ring group relative block w-full rounded-[26px] p-2 glass">
               <MediaFrame project={reel} seed={3} rounded="rounded-[20px]" />
@@ -69,7 +69,7 @@ export default function Hero({ ready }) {
         </div>
       </motion.div>
 
-      <motion.div {...fade(ready, 1.5)} className="relative z-10 overflow-hidden border-y border-white/[0.07] bg-black/50 py-5 backdrop-blur" aria-hidden="true">
+      <motion.div {...fade(ready, 0.9)} className="relative z-10 overflow-hidden border-y border-white/[0.07] bg-black/50 py-5 backdrop-blur" aria-hidden="true">
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
           {[...marquee, ...marquee, ...marquee, ...marquee].map((w, i) => (
             <span key={i} className="flex items-center gap-10 font-display text-xl font-medium tracking-tight text-white/60 sm:text-2xl">

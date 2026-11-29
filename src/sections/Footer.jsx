@@ -32,9 +32,9 @@ export default function Footer() {
         </div>
       </div>
       {/* Meadow-Rise wordmark */}
-      <div className="mt-20 select-none px-4 text-center" aria-hidden="true">
+      <div className="mt-20 select-none overflow-hidden px-4 text-center" aria-hidden="true">
         <RiseText as="p" lines={[brand.name.split(' ')[0] + ' *' + (brand.name.split(' ').slice(1).join(' ') || 'Studio') + '*']} stagger={0.045} amount={0.2}
-          className="whitespace-nowrap font-display text-[clamp(3rem,15vw,15rem)] font-semibold leading-[0.85] tracking-tightest text-white/[0.92]" />
+          className="whitespace-nowrap font-display text-[clamp(2.75rem,12.4vw,13rem)] font-semibold leading-[0.85] tracking-tightest text-white/[0.92]" />
       </div>
       <div className="shell flex flex-col justify-between gap-3 border-t border-white/[0.07] py-8 text-xs text-white/35 sm:flex-row">
         <p>© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
