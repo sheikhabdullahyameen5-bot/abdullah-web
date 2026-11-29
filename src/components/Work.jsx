@@ -9,6 +9,14 @@ import Reveal from './Reveal.jsx'
 export default function Work() {
   const [active, setActive] = useState('All')
   const [open, setOpen] = useState(null)
+  // Tabs = 'All' + categories that actually have projects (in the order of
+  // `categories`), plus any new category used in projects. No empty tabs.
+  const tabs = useMemo(() => {
+    const used = new Set(projects.map((p) => p.category))
+    const ordered = categories.filter((c) => c !== 'All' && used.has(c))
+    const extra = [...used].filter((c) => c && !categories.includes(c))
+    return ['All', ...ordered, ...extra]
+  }, [])
   const sorted = useMemo(() => [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured)), [])
   const visible = useMemo(() => (active === 'All' ? sorted : sorted.filter((p) => p.category === active)), [active, sorted])
 
@@ -19,7 +27,7 @@ export default function Work() {
 
         <Reveal className="-mx-5 mb-12 overflow-x-auto px-5 sm:mx-0 sm:px-0 [scrollbar-width:none]">
           <div role="tablist" aria-label="Filter projects" className="flex w-max gap-2 sm:w-auto sm:flex-wrap">
-            {categories.map((c) => (
+            {tabs.map((c) => (
               <button key={c} role="tab" aria-selected={active === c} onClick={() => setActive(c)}
                 className={`whitespace-nowrap rounded-full border px-5 py-2.5 text-sm transition-all duration-300 ${active === c ? 'border-accent bg-accent text-ink-950' : 'border-white/12 text-white/60 hover:border-white/40 hover:text-bone'}`}>
                 {c}

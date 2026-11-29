@@ -14,6 +14,7 @@ import Testimonials from './components/Testimonials.jsx'
 import FAQ from './components/FAQ.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import FloatingActions from './components/FloatingActions.jsx'
 
 export default function App() {
   useSmoothScroll()
@@ -37,6 +38,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <FloatingActions />
     </>
   )
 }

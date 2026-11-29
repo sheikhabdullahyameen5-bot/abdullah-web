@@ -6,6 +6,7 @@ import { scrollToHash, openContact } from '../hooks.js'
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('')
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
@@ -13,6 +14,15 @@ export default function Navbar() {
     const on = () => setScrolled(window.scrollY > 40)
     on(); window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
+  }, [])
+  // Highlight the nav link of the section currently in view.
+  useEffect(() => {
+    const els = navLinks.map((l) => document.querySelector(l.href)).filter(Boolean)
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive('#' + e.target.id) })
+    }, { rootMargin: '-45% 0px -50% 0px' })
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
   }, [])
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; return () => { document.body.style.overflow = '' } }, [open])
 
@@ -23,16 +33,19 @@ export default function Navbar() {
       <header className={`fixed inset-x-0 top-0 z-[60] transition-all duration-500 ${scrolled ? 'bg-ink-950/75 backdrop-blur-xl border-b border-white/5 py-3' : 'py-6'}`}>
         <div className="container-x flex items-center justify-between">
           <a href="#top" onClick={(e) => go(e, '#top')} className="flex items-center gap-2.5 font-display text-2xl" aria-label="Home">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-ink-950">
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 translate-x-px" fill="currentColor"><path d="M7 4l13 8-13 8z" /></svg>
-            </span>
-            <span className="hidden sm:inline">{site.name}</span><span className="sm:hidden">{site.name.split(' ')[0]}</span>
+            {site.logo ? <img src={site.logo} alt="" className="h-8 w-auto" /> : (
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-ink-950">
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 translate-x-px" fill="currentColor"><path d="M7 4l13 8-13 8z" /></svg>
+              </span>
+            )}
+            <span className="hidden sm:inline">{site.name}</span><span className="sm:hidden">{site.shortName || site.name}</span>
           </a>
           <nav className="hidden items-center gap-7 lg:flex xl:gap-9" aria-label="Primary">
             {navLinks.map((l) => (
-              <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)} className="group relative text-sm text-white/65 transition hover:text-bone">
+              <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)} aria-current={active === l.href ? 'true' : undefined}
+                className={`group relative text-sm transition hover:text-bone ${active === l.href ? 'text-bone' : 'text-white/65'}`}>
                 {l.label}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover:w-full" />
+                <span className={`absolute -bottom-1 left-0 h-px bg-accent transition-all duration-300 group-hover:w-full ${active === l.href ? 'w-full' : 'w-0'}`} />
               </a>
             ))}
           </nav>

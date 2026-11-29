@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import PlaceholderArt from './PlaceholderArt.jsx'
+import { settings } from '../data/site.js'
 
 const ratio = { wide: 'aspect-video', tall: 'aspect-[9/14]', square: 'aspect-square' }
 
@@ -33,7 +34,7 @@ export default function ProjectCard({ project, index, onOpen }) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
 
           <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-black/40 px-3 py-1 font-mono text-[10px] uppercase tracking-widest backdrop-blur">{project.category}</span>
-          {project.placeholder && <span className="absolute right-4 top-4 rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-ink-950">Placeholder</span>}
+          {project.placeholder && <span className="absolute right-4 top-4 rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-ink-950">{import.meta.env.DEV ? 'Placeholder' : settings.placeholderLabel}</span>}
 
           <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 scale-75 place-items-center rounded-full bg-bone text-ink-950 opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100">
             <svg viewBox="0 0 24 24" className="h-6 w-6 translate-x-0.5" fill="currentColor"><path d="M7 4l13 8-13 8z" /></svg>
@@ -43,6 +44,7 @@ export default function ProjectCard({ project, index, onOpen }) {
           <div>
             <h3 className="text-lg font-medium leading-snug transition group-hover:text-accent">{project.title}</h3>
             <p className="mt-1 text-sm text-white/45">{[project.client, project.year].filter(Boolean).join(' · ') || project.category}</p>
+            {project.description && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/55">{project.description}</p>}
           </div>
           <span className="mt-1 text-white/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent">↗</span>
         </div>

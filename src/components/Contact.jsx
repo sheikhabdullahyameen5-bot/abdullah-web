@@ -109,6 +109,12 @@ export default function Contact() {
               </div>
             ) : (
               <>
+                {!configured && (
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/55" role="note">
+                    Online inquiries are being connected and will open shortly.
+                    {import.meta.env.DEV && <span className="mt-1 block text-accent">Dev note: set <code>formEndpoint</code> (Formspree) or <code>email</code> in src/data/site.js to enable sending.</span>}
+                  </div>
+                )}
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field label="Name" required error={errors.name} id="f-name"><input {...aria('name')} className={inputCls('name')} value={form.name} onChange={set('name')} placeholder="Your name" autoComplete="name" /></Field>
                   <Field label="Work email" required error={errors.email} id="f-email"><input {...aria('email')} type="email" className={inputCls('email')} value={form.email} onChange={set('email')} placeholder="you@company.com" autoComplete="email" /></Field>
@@ -149,12 +155,11 @@ export default function Contact() {
                 </Field>
 
                 <button type="submit" disabled={state === 'sending' || !configured} className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-50">
-                  {state === 'sending' ? 'Sending…' : 'Send inquiry'}
+                  {state === 'sending' ? 'Sending…' : configured ? 'Send inquiry' : 'Inquiries opening soon'}
                 </button>
                 <div role="status" aria-live="polite" className="min-h-5 text-center text-sm">
                   {state === 'mailto' && <p className="text-emerald-400">Your email app should open with the inquiry filled in — press send there to deliver it.</p>}
                   {state === 'error' && <p className="text-red-400">The inquiry couldn’t be sent. Please try again{site.email ? ` or email ${site.email}` : ''}.</p>}
-                  {!configured && <p className="text-white/45">Online inquiries are being set up. {import.meta.env.DEV && <span className="text-accent">(Dev note: set formEndpoint or email in src/data/site.js.)</span>}</p>}
                 </div>
               </>
             )}

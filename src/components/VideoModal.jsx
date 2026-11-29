@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { motion } from 'framer-motion'
+import { settings } from '../data/site.js'
 
 function embedUrl(url = '') {
   const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/)
@@ -34,9 +35,11 @@ export default function VideoModal({ project, onClose }) {
             : (
               <div className="absolute inset-0 grid place-items-center p-8 text-center">
                 <div>
-                  <p className="eyebrow mb-3">Placeholder</p>
-                  <p className="font-display text-3xl">Add your video here</p>
-                  <p className="mx-auto mt-3 max-w-sm text-sm text-white/50">Set <code className="font-mono text-accent">video</code> for this project in <code className="font-mono text-accent">src/data/site.js</code> — a direct MP4 or a YouTube / Vimeo link.</p>
+                  <p className="eyebrow mb-3">{settings.placeholderLabel}</p>
+                  <p className="font-display text-3xl">Project video coming soon</p>
+                  {import.meta.env.DEV
+                    ? <p className="mx-auto mt-3 max-w-sm text-sm text-white/50">Dev note: set <code className="font-mono text-accent">video</code> for this project in <code className="font-mono text-accent">src/data/site.js</code> — an MP4 path or a YouTube / Vimeo link.</p>
+                    : <p className="mx-auto mt-3 max-w-sm text-sm text-white/50">In the meantime, get in touch to see relevant examples.</p>}
                 </div>
               </div>
             )}

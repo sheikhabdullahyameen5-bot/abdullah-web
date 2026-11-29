@@ -17,13 +17,16 @@
 /* ------------------------------------------------------------------ */
 export const site = {
   name: 'Abdullah Sheikh', // EDIT: confirm final brand / studio name
-  shortName: 'Abdullah Sheikh',
+  shortName: 'Abdullah', // shown in the header on small phones
   tagline: 'Video & motion design studio',
+  logo: '', // optional image, e.g. './media/logo.svg' — replaces the round play icon
   // EDIT: leave '' until you have the real value. Empty channels are hidden.
   email: '', // e.g. 'hello@yourstudio.com'
   whatsapp: '', // digits only, international format, e.g. '923001234567'
   linkedin: '', // full URL
   instagram: '', // full URL (optional)
+  youtube: '', // full URL (optional)
+  x: '', // full URL (optional)
   /**
    * Inquiry form destination. Create a free form at https://formspree.io,
    * then paste its endpoint, e.g. 'https://formspree.io/f/abcdwxyz'.
@@ -37,12 +40,26 @@ export const site = {
   availability: 'Open to new monthly production partners', // set '' to hide
 }
 
+/* Search engines & link previews — injected into index.html at build time. */
+export const seo = {
+  title: 'Abdullah Sheikh — SaaS Product Videos, Motion Design & Performance Ad Creatives',
+  description:
+    'Video and motion design studio for SaaS and product teams, performance agencies and e-commerce brands. Product demos, UI animation, explainers, UGC ad editing and creative variations — on monthly production plans or a $500 paid pilot.',
+  ogImage: '', // optional share image, e.g. './media/og-image.jpg' (1200×630)
+  siteUrl: 'https://sheikhabdullahyameen5-bot.github.io/abdullah-web/', // EDIT if you add a custom domain
+}
+
 /* Toggle publicly visible policy details (confirm before publishing). */
 export const settings = {
   showRetainerTerms: true, // billing, initial term, notice period
   showQuarterlyBonus: true, // extra motion piece for quarterly prepayment
   showTeardownOffer: true, // free 60–90s Loom creative teardown lead-in
   showAgencySection: true, // white-label agency partnerships
+  showPilot: true, // $500 Paid Pilot card
+  showCustomProject: true, // SaaS & motion custom pricing card
+  showMobileCta: true, // sticky "Discuss your project" button on phones
+  // Wording visitors see on cards that don't have real media yet
+  placeholderLabel: 'Coming soon',
 }
 
 /* ------------------------------------------------------------------ */
@@ -167,16 +184,17 @@ export const categories = ['All', 'SaaS & Product', 'Performance Ads & UGC', 'Mo
  *  video       full video: MP4 path or YouTube / Vimeo URL
  *  aspect      'wide' | 'tall' | 'square'
  *  featured    true to pin near the top
- *  placeholder true until real media is added (shows a "Placeholder" label)
+ *  placeholder true until real media is added (shows settings.placeholderLabel).
+ *              Remove it once poster/video are set.
  */
 export const projects = [
-  { id: 'saas-1', title: 'SaaS product demo', category: 'SaaS & Product', paths: ['saas'], client: '', year: '', description: 'Placeholder — replace with a real product demo project.', delivered: ['Product demo'], aspect: 'wide', featured: true, placeholder: true, hue: 222 },
-  { id: 'perf-1', title: 'UGC ad creative', category: 'Performance Ads & UGC', paths: ['performance'], client: '', year: '', description: 'Placeholder — replace with a real UGC ad edit.', delivered: ['UGC ad', 'Hook variations'], aspect: 'tall', featured: true, placeholder: true, hue: 14 },
-  { id: 'saas-2', title: 'UI feature animation', category: 'Motion Design', paths: ['saas'], client: '', year: '', description: 'Placeholder — replace with a real UI / motion project.', delivered: ['UI animation'], aspect: 'square', featured: true, placeholder: true, hue: 190 },
-  { id: 'perf-2', title: 'E-commerce product ad', category: 'Performance Ads & UGC', paths: ['performance'], client: '', year: '', description: 'Placeholder — replace with a real e-commerce ad.', delivered: ['Product ad'], aspect: 'tall', featured: true, placeholder: true, hue: 330 },
-  { id: 'saas-3', title: 'Feature launch video', category: 'SaaS & Product', paths: ['saas'], client: '', year: '', description: 'Placeholder — replace with a real launch video.', delivered: ['Launch video'], aspect: 'wide', placeholder: true, hue: 262 },
-  { id: 'short-1', title: 'Short-form content', category: 'Short-Form', paths: [], client: '', year: '', description: 'Placeholder — replace with a real short-form edit.', aspect: 'tall', placeholder: true, hue: 40 },
-  { id: 'long-1', title: 'Long-form video', category: 'Long-Form', paths: [], client: '', year: '', description: 'Placeholder — replace with a real long-form edit.', aspect: 'wide', placeholder: true, hue: 150 },
+  { id: 'saas-1', title: 'SaaS product demo', category: 'SaaS & Product', paths: ['saas'], client: '', year: '', description: '', delivered: ['Product demo'], aspect: 'wide', featured: true, placeholder: true, hue: 222 },
+  { id: 'perf-1', title: 'UGC ad creative', category: 'Performance Ads & UGC', paths: ['performance'], client: '', year: '', description: '', delivered: ['UGC ad', 'Hook variations'], aspect: 'tall', featured: true, placeholder: true, hue: 14 },
+  { id: 'saas-2', title: 'UI feature animation', category: 'Motion Design', paths: ['saas'], client: '', year: '', description: '', delivered: ['UI animation'], aspect: 'square', featured: true, placeholder: true, hue: 190 },
+  { id: 'perf-2', title: 'E-commerce product ad', category: 'Performance Ads & UGC', paths: ['performance'], client: '', year: '', description: '', delivered: ['Product ad'], aspect: 'tall', featured: true, placeholder: true, hue: 330 },
+  { id: 'saas-3', title: 'Feature launch video', category: 'SaaS & Product', paths: ['saas'], client: '', year: '', description: '', delivered: ['Launch video'], aspect: 'wide', placeholder: true, hue: 262 },
+  { id: 'short-1', title: 'Short-form content', category: 'Short-Form', paths: [], client: '', year: '', description: '', aspect: 'tall', placeholder: true, hue: 40 },
+  { id: 'long-1', title: 'Long-form video', category: 'Long-Form', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true, hue: 150 },
 ]
 
 /* ------------------------------------------------------------------ */

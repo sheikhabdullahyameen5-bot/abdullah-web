@@ -26,9 +26,9 @@ function PlanCard({ plan, i }) {
 
         <ul className={`mt-6 space-y-3 border-t pt-6 text-sm ${f ? 'border-ink-950/15' : 'border-white/10'}`}>
           {plan.includesPrevious && <li className="flex gap-3 font-medium"><Check accent={f} />{plan.includesPrevious}</li>}
-          {plan.deliverables.map((d) => <li key={d} className="flex gap-3 leading-snug"><Check accent={f} />{d}</li>)}
+          {(plan.deliverables || []).map((d) => <li key={d} className="flex gap-3 leading-snug"><Check accent={f} />{d}</li>)}
         </ul>
-        {plan.notes.length > 0 && (
+        {plan.notes?.length > 0 && (
           <ul className={`mt-4 space-y-1.5 text-xs ${f ? 'text-ink-950/65' : 'text-white/40'}`}>
             {plan.notes.map((n) => <li key={n}>— {n}</li>)}
           </ul>
@@ -50,7 +50,7 @@ export default function Pricing() {
         <SectionHeading eyebrow="Pricing & engagement" title="Clear scope." italic="Clear pricing." intro="Start with a paid pilot, then move to a monthly production plan with defined deliverables. No surprise extras — and no vague “unlimited” promises." />
 
         {/* Paid pilot */}
-        <Reveal>
+        {settings.showPilot && pilot && <Reveal>
           <article className="card relative grid gap-8 overflow-hidden p-7 sm:p-10 lg:grid-cols-12">
             <div className="pointer-events-none absolute -left-20 -top-20 h-60 w-60 rounded-full bg-accent/15 blur-[90px]" />
             <div className="relative lg:col-span-5">
@@ -67,7 +67,7 @@ export default function Pricing() {
               <div>
                 <p className="mb-3 text-sm text-white/50">{pilot.formatsIntro}</p>
                 <ol className="space-y-2">
-                  {pilot.formats.map((f, i) => (
+                  {(pilot.formats || []).map((f, i) => (
                     <li key={f} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3 text-sm">
                       <span className="font-mono text-xs text-accent">{i === 0 ? '' : 'or '}0{i + 1}</span>{f}
                     </li>
@@ -75,7 +75,7 @@ export default function Pricing() {
                 </ol>
               </div>
               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
-                {pilot.terms.map((t) => <li key={t} className="flex gap-2"><Check />{t}</li>)}
+                {(pilot.terms || []).map((t) => <li key={t} className="flex gap-2"><Check />{t}</li>)}
               </ul>
               <p className="rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.06] px-4 py-3 text-sm leading-relaxed text-emerald-200/90">
                 <strong className="font-medium text-emerald-300">Credit toward your first month — </strong>{pilot.credit}
@@ -83,19 +83,19 @@ export default function Pricing() {
               <div className="lg:hidden"><CtaButton cta={pilot.cta} className="w-full" /></div>
             </div>
           </article>
-        </Reveal>
+        </Reveal>}
 
         {/* Monthly plans */}
         <div className="mb-6 mt-20 flex items-end justify-between gap-6">
           <Reveal><h3 className="h-display text-4xl sm:text-5xl">Monthly production</h3></Reveal>
           <Reveal><p className="hidden text-sm text-white/40 sm:block">Billed monthly in advance</p></Reveal>
         </div>
-        <div className="grid items-stretch gap-5 lg:grid-cols-3 lg:py-4">
+        <div className={`grid items-stretch gap-5 lg:py-4 ${plans.length === 2 ? 'md:grid-cols-2' : plans.length >= 4 ? 'md:grid-cols-2 xl:grid-cols-4' : 'lg:grid-cols-3'}`}>
           {plans.map((p, i) => <PlanCard key={p.id} plan={p} i={i} />)}
         </div>
 
         {/* Growth vs Core */}
-        <Reveal className="mt-10">
+        {growthDifference?.items?.length > 0 && <Reveal className="mt-10">
           <div className="rounded-3xl border border-white/10 p-7 sm:p-8">
             <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">{growthDifference.title}</p>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -108,10 +108,10 @@ export default function Pricing() {
               ))}
             </div>
           </div>
-        </Reveal>
+        </Reveal>}
 
         {/* Custom SaaS projects */}
-        <Reveal className="mt-5">
+        {settings.showCustomProject && customProject && <Reveal className="mt-5">
           <article className="card flex flex-col gap-6 p-7 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
               <h3 className="font-display text-3xl">{customProject.name}</h3>
@@ -123,7 +123,7 @@ export default function Pricing() {
             </div>
             <CtaButton cta={customProject.cta} variant="ghost" />
           </article>
-        </Reveal>
+        </Reveal>}
 
         {/* Terms */}
         {settings.showRetainerTerms && (
