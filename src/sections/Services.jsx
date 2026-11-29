@@ -1,0 +1,50 @@
+import { audiences } from '../data/services.js'
+import SectionHeader from '../components/ui/SectionHeader.jsx'
+import Reveal from '../components/ui/Reveal.jsx'
+import SpotlightCard from '../components/ui/SpotlightCard.jsx'
+import { GhostButton } from '../components/ui/Buttons.jsx'
+
+// Varied bento spans so the grid never reads as a row of identical cards.
+const spans = ['lg:col-span-4 lg:row-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-6']
+
+function Group({ a, flip }) {
+  return (
+    <div className="mt-20 first:mt-0">
+      <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-gold">{a.label}</p>
+          <h3 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">{a.eyebrow}</h3>
+        </div>
+        <GhostButton cta={a.primaryCta} />
+      </Reveal>
+      <div className={`grid gap-4 sm:grid-cols-2 lg:auto-rows-[minmax(190px,auto)] lg:grid-cols-6 ${flip ? '[direction:rtl]' : ''}`}>
+        {a.services.map((s, i) => (
+          <Reveal key={s.title} type={i === 0 ? 'scale' : 'up'} delay={(i % 3) * 0.07} className={`${spans[i] || ''} [direction:ltr]`}>
+            <SpotlightCard className={`flex h-full flex-col justify-between p-7 ${i === 0 ? 'lg:p-10' : ''}`}>
+              <div className="flex items-start justify-between gap-4">
+                <span className="font-mono text-xs text-white/35">{String(i + 1).padStart(2, '0')}</span>
+                {i === 0 && <span className="chip border-gold/30 text-gold">Most requested</span>}
+              </div>
+              <div className={i === 0 ? 'mt-16' : 'mt-10'}>
+                <h4 className={`font-display font-semibold tracking-tight ${i === 0 ? 'text-4xl sm:text-5xl' : 'text-2xl'}`}>{s.title}</h4>
+                <p className={`mt-3 leading-relaxed text-white/55 ${i === 0 ? 'max-w-md text-lg' : 'text-sm'}`}>{s.text}</p>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default function Services() {
+  return (
+    <section id="services" className="section border-t border-white/[0.06] bg-coal-950">
+      <div className="shell">
+        <SectionHeader eyebrow="Services" title={['Organised around', 'what your *team needs.*']} intro="Two service groups, one standard of quality. The exact scope always comes from your plan or project agreement." />
+        <Group a={audiences.saas} />
+        <Group a={audiences.performance} flip />
+      </div>
+    </section>
+  )
+}

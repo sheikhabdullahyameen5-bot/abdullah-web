@@ -1,0 +1,45 @@
+import { brand, contact, socials } from '../data/brand.js'
+import { visibleNav } from '../components/nav/GlassSidebar.jsx'
+import { scrollToId } from '../lib/scroll.js'
+import RiseText from '../components/ui/RiseText.jsx'
+
+export default function Footer() {
+  const links = socials.filter((s) => s.url)
+  return (
+    <footer className="relative overflow-hidden border-t border-white/[0.07] pt-20">
+      <div className="shell">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <p className="font-display text-2xl font-semibold tracking-tight">{brand.name}</p>
+            <p className="mt-2 text-white/50">{brand.tagline}</p>
+            {contact.email && <a href={`mailto:${contact.email}`} className="mt-6 inline-block text-lg text-gold underline-offset-4 hover:underline">{contact.email}</a>}
+          </div>
+          <nav aria-label="Footer" className="md:col-span-4">
+            <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-white/35">Explore</p>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+              {visibleNav.filter((n) => n.id !== 'top').map((n) => (
+                <li key={n.id}><a href={`#${n.id}`} onClick={(e) => { e.preventDefault(); scrollToId(n.id) }} className="text-white/60 transition hover:text-gold">{n.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <div className="md:col-span-3">
+            {links.length > 0 && (<>
+              <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-white/35">Follow</p>
+              <ul className="space-y-2.5 text-sm">{links.map((s) => <li key={s.label}><a href={s.url} target="_blank" rel="noreferrer" className="text-white/60 transition hover:text-gold">{s.label}</a></li>)}</ul>
+            </>)}
+            <button onClick={() => scrollToId('top')} className="focus-ring mt-6 text-sm text-white/50 transition hover:text-gold">Back to top ↑</button>
+          </div>
+        </div>
+      </div>
+      {/* Meadow-Rise wordmark */}
+      <div className="mt-20 select-none px-4 text-center" aria-hidden="true">
+        <RiseText as="p" lines={[brand.name.split(' ')[0] + ' *' + (brand.name.split(' ').slice(1).join(' ') || 'Studio') + '*']} stagger={0.045} amount={0.2}
+          className="whitespace-nowrap font-display text-[clamp(3rem,15vw,15rem)] font-semibold leading-[0.85] tracking-tightest text-white/[0.92]" />
+      </div>
+      <div className="shell flex flex-col justify-between gap-3 border-t border-white/[0.07] py-8 text-xs text-white/35 sm:flex-row">
+        <p>© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
+        <p>{brand.tagline}</p>
+      </div>
+    </footer>
+  )
+}

@@ -1,44 +1,48 @@
-import { useSmoothScroll } from './hooks.js'
-import { audiences } from './data/site.js'
-import Navbar from './components/Navbar.jsx'
-import Hero from './components/Hero.jsx'
-import Marquee from './components/Marquee.jsx'
-import Paths from './components/Paths.jsx'
-import Work from './components/Work.jsx'
-import AudienceSection from './components/AudienceSection.jsx'
-import About from './components/About.jsx'
-import Process from './components/Process.jsx'
-import Pricing from './components/Pricing.jsx'
-import Agency from './components/Agency.jsx'
-import Testimonials from './components/Testimonials.jsx'
-import FAQ from './components/FAQ.jsx'
-import Contact from './components/Contact.jsx'
-import Footer from './components/Footer.jsx'
-import FloatingActions from './components/FloatingActions.jsx'
+import { useState } from 'react'
+import { useSmoothScroll } from './lib/scroll.js'
+import HelloIntro from './components/fx/HelloIntro.jsx'
+import MagneticCursor from './components/fx/MagneticCursor.jsx'
+import GlassSidebar from './components/nav/GlassSidebar.jsx'
+import TopBar from './components/nav/TopBar.jsx'
+import Hero from './sections/Hero.jsx'
+import Clients from './sections/Clients.jsx'
+import About from './sections/About.jsx'
+import Paths from './sections/Paths.jsx'
+import Services from './sections/Services.jsx'
+import Work from './sections/Work.jsx'
+import Process from './sections/Process.jsx'
+import Testimonials from './sections/Testimonials.jsx'
+import Pricing from './sections/Pricing.jsx'
+import Agency from './sections/Agency.jsx'
+import FAQ from './sections/FAQ.jsx'
+import Contact from './sections/Contact.jsx'
+import Footer from './sections/Footer.jsx'
 
 export default function App() {
   useSmoothScroll()
+  const [ready, setReady] = useState(false)
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-ink-950">Skip to content</a>
-      <Navbar />
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-black">Skip to content</a>
+      <HelloIntro onDone={() => setReady(true)} />
+      <MagneticCursor />
+      <TopBar ready={ready} />
+      <GlassSidebar ready={ready} />
       <main id="main">
-        <Hero />
-        <Marquee />
-        <Paths />
-        <Work />
-        <AudienceSection data={audiences.saas} tone="sky" />
-        <AudienceSection data={audiences.performance} tone="accent" alt />
+        <Hero ready={ready} />
+        <Clients />
         <About />
+        <Paths />
+        <Services />
+        <Work />
         <Process />
+        <Testimonials />
         <Pricing />
         <Agency />
-        <Testimonials />
         <FAQ />
         <Contact />
       </main>
       <Footer />
-      <FloatingActions />
     </>
   )
 }

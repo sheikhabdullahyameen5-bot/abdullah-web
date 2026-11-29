@@ -1,0 +1,166 @@
+import { useEffect, useRef, useState } from 'react'
+import { contact, socials } from '../data/brand.js'
+import { contactForm } from '../data/contactForm.js'
+import RiseText from '../components/ui/RiseText.jsx'
+import Reveal from '../components/ui/Reveal.jsx'
+import { GlowEffect } from '../components/ui/Glow.jsx'
+import { ShinyButton } from '../components/ui/Buttons.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+const EMPTY = { name: '', email: '', company: '', website: '', projectType: '', engagement: 'Not sure yet', volume: '', budget: '', details: '' }
+const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+
+function Field({ id, label, required, error, children }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block text-xs font-medium text-white/55">{label}{required && <span className="text-gold"> *</span>}</label>
+      {children}
+      {error && <p id={`${id}-err`} className="mt-1.5 text-xs text-red-400">{error}</p>}
+    </div>
+  )
+}
+
+/** Final CTA + qualified inquiry form. Never claims "sent" without a real submission. */
+export default function Contact() {
+  const [form, setForm] = useState(EMPTY)
+  const [errors, setErrors] = useState({})
+  const [state, setState] = useState('idle') // idle | sending | sent | mailto | error
+  const [flash, setFlash] = useState(false)
+  const formRef = useRef(null)
+  const online = !!contact.formEndpoint
+  const mailto = !online && !!contact.email
+  const configured = online || mailto
+
+  useEffect(() => {
+    const on = (e) => {
+      const d = e.detail || {}
+      setForm((f) => ({ ...f, ...(d.projectType ? { projectType: d.projectType } : {}), ...(d.engagement ? { engagement: d.engagement } : {}) }))
+      setState('idle'); setFlash(true); setTimeout(() => setFlash(false), 1800)
+    }
+    window.addEventListener('contact:prefill', on)
+    return () => window.removeEventListener('contact:prefill', on)
+  }, [])
+
+  const set = (k) => (e) => { setForm({ ...form, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: undefined }) }
+  const validate = () => {
+    const er = {}
+    if (!form.name.trim()) er.name = 'Please add your name.'
+    if (!form.email.trim()) er.email = 'Please add your work email.'
+    else if (!emailOk(form.email)) er.email = 'That email doesn’t look right.'
+    if (!form.projectType) er.projectType = 'Please choose a project type.'
+    if (form.details.trim().length < 10) er.details = 'A sentence or two about the project helps a lot.'
+    setErrors(er)
+    const first = Object.keys(er)[0]
+    if (first) formRef.current?.querySelector(`[name="${first}"]`)?.focus()
+    return !first
+  }
+  const submit = async (e) => {
+    e.preventDefault()
+    if (!validate() || !configured) return
+    if (mailto) {
+      const lines = { Name: form.name, Email: form.email, Company: form.company, Website: form.website, 'Project type': form.projectType, 'Interested in': form.engagement, 'Monthly volume': form.volume, Budget: form.budget }
+      const body = Object.entries(lines).map(([k, v]) => `${k}: ${v || '—'}`).join('\n') + `\n\n${form.details}`
+      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`Project inquiry — ${form.company || form.name}`)}&body=${encodeURIComponent(body)}`
+      setState('mailto'); return
+    }
+    setState('sending')
+    try {
+      const r = await fetch(contact.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...form, _subject: `Project inquiry — ${form.company || form.name}` }) })
+      if (r.ok) { setState('sent'); setForm(EMPTY) } else setState('error')
+    } catch { setState('error') }
+  }
+
+  const channels = [
+    contact.email && { label: 'Email', value: contact.email, href: `mailto:${contact.email}`, icon: 'mail' },
+    contact.whatsapp && { label: 'WhatsApp', value: `+${contact.whatsapp}`, href: `https://wa.me/${contact.whatsapp}`, icon: 'whatsapp' },
+    ...socials.filter((s) => s.url && s.label === 'LinkedIn').map((s) => ({ label: s.label, value: 'Connect on LinkedIn', href: s.url, icon: 'linkedin' })),
+  ].filter(Boolean)
+  const fieldCls = (k) => `field ${errors[k] ? '!border-red-400/70' : ''}`
+  const aria = (k) => ({ id: `f-${k}`, name: k, 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `f-${k}-err` : undefined })
+  const Select = ({ k, options, placeholder }) => (
+    <select {...aria(k)} className={fieldCls(k)} value={form[k]} onChange={set(k)}>
+      {placeholder && <option value="" className="bg-coal-900">{placeholder}</option>}
+      {options.map((o) => <option key={o} className="bg-coal-900">{o}</option>)}
+    </select>
+  )
+
+  return (
+    <section id="contact" className="section noise relative overflow-hidden">
+      <div className="shell relative">
+        <div className="mx-auto max-w-5xl text-center">
+          <Reveal type="fade"><p className="eyebrow mb-8 justify-center">Start a conversation</p></Reveal>
+          <RiseText lines={['Have a project', 'in *mind?*']} stagger={0.035} className="h-display text-[clamp(3.2rem,10vw,9rem)]" />
+          <Reveal delay={0.35}><p className="lede mx-auto mt-8 max-w-xl">Tell me about your product, your content and how much you publish. I’ll reply with the engagement that fits — a pilot, a monthly plan or a custom quote.</p></Reveal>
+        </div>
+
+        <div className="mt-20 grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            {channels.length > 0 ? (
+              <div className="space-y-3">
+                {channels.map((c, i) => (
+                  <Reveal key={c.label} type="left" delay={i * 0.08}>
+                    <a href={c.href} target={c.label === 'Email' ? undefined : '_blank'} rel="noreferrer" data-magnetic className="focus-ring glass group flex items-center gap-4 rounded-2xl p-4 transition hover:border-gold/50">
+                      <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold/10 text-gold transition group-hover:bg-gold group-hover:text-black"><Icon name={c.icon} /></span>
+                      <span><span className="block text-xs text-white/45">{c.label}</span><span className="block text-sm">{c.value}</span></span>
+                      <Icon name="arrow" className="ml-auto h-4 w-4 text-white/30 transition group-hover:translate-x-1 group-hover:text-gold" />
+                    </a>
+                  </Reveal>
+                ))}
+              </div>
+            ) : (
+              <Reveal type="left" className="space-y-5 text-white/55">
+                <p className="text-lg leading-relaxed">Use the form to share your project. Every inquiry is read personally.</p>
+                <ul className="space-y-3 text-sm">
+                  {['Monthly production plans', 'A $500 paid pilot', 'Custom SaaS & motion projects', 'Agency partnerships'].map((x) => <li key={x} className="flex gap-3"><Icon name="check" className="h-4 w-4 text-gold" stroke={2.4} />{x}</li>)}
+                </ul>
+              </Reveal>
+            )}
+          </div>
+
+          <Reveal type="up" delay={0.1} className="relative lg:col-span-8">
+            <div className="absolute -inset-6 rounded-[44px] opacity-40 sm:-inset-10"><GlowEffect blur="blur-[90px]" /></div>
+            <form ref={formRef} onSubmit={submit} noValidate
+              className={`relative space-y-5 rounded-[32px] border bg-coal-900/95 p-6 backdrop-blur-xl transition-all duration-700 sm:p-10 ${flash ? 'border-gold shadow-[0_0_0_1px_#FFC204,0_0_80px_-10px_rgba(255,194,4,.6)]' : 'border-white/10'}`}>
+              {state === 'sent' ? (
+                <div className="py-20 text-center" role="status">
+                  <p className="font-display text-5xl font-semibold tracking-tight">Thank you.</p>
+                  <p className="mx-auto mt-4 max-w-sm text-white/60">Your inquiry has been received. I’ll review it and reply by email.</p>
+                  <button type="button" onClick={() => setState('idle')} className="focus-ring mt-8 text-sm text-gold underline-offset-4 hover:underline">Send another inquiry</button>
+                </div>
+              ) : (
+                <>
+                  {!configured && (
+                    <div role="note" className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/55">
+                      Online inquiries are being connected and will open shortly.
+                      {import.meta.env.DEV && <span className="mt-1 block text-gold">Dev note: set <code>formEndpoint</code> (Formspree) or <code>email</code> in src/data/brand.js.</span>}
+                    </div>
+                  )}
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <Field id="f-name" label="Name" required error={errors.name}><input {...aria('name')} className={fieldCls('name')} value={form.name} onChange={set('name')} placeholder="Your name" autoComplete="name" /></Field>
+                    <Field id="f-email" label="Work email" required error={errors.email}><input {...aria('email')} type="email" className={fieldCls('email')} value={form.email} onChange={set('email')} placeholder="you@company.com" autoComplete="email" /></Field>
+                    <Field id="f-company" label="Company or brand"><input {...aria('company')} className="field" value={form.company} onChange={set('company')} placeholder="Company name" autoComplete="organization" /></Field>
+                    <Field id="f-website" label="Website or social profile"><input {...aria('website')} className="field" value={form.website} onChange={set('website')} placeholder="https://" inputMode="url" /></Field>
+                    <Field id="f-projectType" label="Type of project" required error={errors.projectType}><Select k="projectType" options={contactForm.projectTypes} placeholder="Choose one…" /></Field>
+                    <Field id="f-engagement" label="Interested in"><Select k="engagement" options={contactForm.engagements} /></Field>
+                    <Field id="f-volume" label="Monthly content needs"><Select k="volume" options={contactForm.volumes} placeholder="Select…" /></Field>
+                    <Field id="f-budget" label="Estimated budget"><Select k="budget" options={contactForm.budgets} placeholder="Select…" /></Field>
+                  </div>
+                  <Field id="f-details" label="Project details" required error={errors.details}>
+                    <textarea {...aria('details')} rows={5} className={`${fieldCls('details')} resize-none`} value={form.details} onChange={set('details')} placeholder="What do you need, which platforms, links to your current videos…" />
+                  </Field>
+                  <ShinyButton type="submit" disabled={state === 'sending' || !configured} className="w-full" size="lg">
+                    {state === 'sending' ? 'Sending…' : configured ? 'Send inquiry' : 'Inquiries opening soon'}
+                  </ShinyButton>
+                  <div role="status" aria-live="polite" className="min-h-5 text-center text-sm">
+                    {state === 'mailto' && <p className="text-emerald-400">Your email app should open with the inquiry filled in — press send there to deliver it.</p>}
+                    {state === 'error' && <p className="text-red-400">The inquiry couldn’t be sent. Please try again{contact.email ? ` or email ${contact.email}` : ''}.</p>}
+                  </div>
+                </>
+              )}
+            </form>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  )
+}

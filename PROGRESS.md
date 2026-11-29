@@ -17,9 +17,10 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
 - [x] FX: HelloIntro (Apple hello), ChromeArcs (canvas), MagneticCursor
 - [x] Carousels: WarpCarousel, ArcCarousel
 - [x] Nav: GlassSidebar (desktop), TopBar + mobile glass menu + WhatsApp button
-- [ ] Sections: Hero, Clients (Lumina list), About, Paths (tab bar), Services (spotlight), Work (scattered + arc), Process (glassy board), Testimonials (warp), Pricing (+GlowingShadow), Agency/Teardown, FAQ, Contact (GlowEffect + form), Footer (Meadow Rise)
-- [ ] App.jsx wiring, build, browser QA at 1440/1024/768/390, fixes
+- [x] Sections: Hero, Clients (Lumina list), About, Paths (tab bar), Services (spotlight), Work (scattered + arc), Process (glassy board), Testimonials (warp), Pricing (+GlowingShadow), Agency/Teardown, FAQ, Contact (GlowEffect + form), Footer (Meadow Rise)
+- [x] App.jsx wiring + first build passes
+- [ ] Browser QA at 1440/1024/768/390, fixes
 - [ ] Asset guide READMEs in public/media/*, project README update
 
 ## Next task
-Write `src/sections/*` starting with Hero.jsx, then wire `src/App.jsx` (old App still imports deleted components — build is expected to fail until then).
+Browser QA of a review build (`VITE_SHOW_PLACEHOLDERS=true npx vite build`) at 1440/1024/768/390; fix visual issues; then asset READMEs + README.
