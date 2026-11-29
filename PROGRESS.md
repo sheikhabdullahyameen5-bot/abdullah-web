@@ -30,5 +30,10 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
 - [x] Browser QA at 1440/1024/768/390 + interaction, form, reduced-motion and live-build checks (all passing) at 1440/1024/768/390, fixes
 - [x] Asset guide (public/media/README.md) + project README
 
+## Background effects (added)
+- `src/components/bg/`: Aurora (About), GlassRibbons (Paths), OrbitalSphere (Work), AnimatedGradient (Process + teardown band), Sparkles (Testimonials, Footer), Accretion (Contact headline). Hero keeps ChromeArcs.
+- Clean sections on purpose: Clients, Services, Pricing, FAQ.
+- Perf: shared canvas loop pauses off-screen / hidden tab, DPR cap 1.5, fewer particles on phones, still frame for reduced motion; CSS effects pause off-screen; no blur filters on animated layers.
+
 ## Next task
 Awaiting owner review of screenshots / review build. On approval: merge `redesign-v2` into `main` (deploys automatically). Then: add real content (projects, clients, testimonials, contact, form endpoint).

@@ -28,9 +28,9 @@ export default function OrbitalSphere({ className = '', scale = 0.3 }) {
         const x1 = x0 * cY + z0 * sY, z1 = -x0 * sY + z0 * cY
         const y2 = y0 * cX - z1 * sX, z2 = y0 * sX + z1 * cX
         const depth = (z2 + 1) / 2 // 0 back → 1 front
-        ctx.globalAlpha = 0.08 + depth * 0.7
+        ctx.globalAlpha = 0.12 + depth * 0.85
         ctx.fillStyle = depth > 0.55 ? '#FFC204' : '#FFFFFF'
-        const s = 0.5 + depth * 1.3
+        const s = 0.9 + depth * 1.8
         ctx.fillRect(cx + x1 * R - s / 2, cy + y2 * R - s / 2, s, s)
       }
       // orbit rings with beads
@@ -50,5 +50,5 @@ export default function OrbitalSphere({ className = '', scale = 0.3 }) {
       ctx.globalAlpha = 1
     }
   )
-  return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none absolute inset-0 h-full w-full ${className}`} />
+  return <canvas ref={ref} aria-hidden="true" className={`bg-canvas pointer-events-none absolute inset-0 h-full w-full ${className}`} />
 }

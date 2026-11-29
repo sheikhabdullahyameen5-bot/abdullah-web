@@ -31,7 +31,7 @@ export default function useCanvasLoop(setup, draw, { maxDpr = 1.5 } = {}) {
     const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0 }
 
     const ro = new ResizeObserver(resize); ro.observe(canvas)
-    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; onScreen ? schedule() : stop() }, { rootMargin: '100px' })
+    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; onScreen ? schedule() : stop() }, { rootMargin: '40px' })
     io.observe(canvas)
     const vis = () => (document.hidden ? stop() : schedule())
     document.addEventListener('visibilitychange', vis)

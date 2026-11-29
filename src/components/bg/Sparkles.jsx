@@ -27,5 +27,5 @@ export default function Sparkles({ className = '', density = 1, maxCount = 110 }
       ctx.globalAlpha = 1
     }
   )
-  return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none absolute inset-0 h-full w-full ${className}`} />
+  return <canvas ref={ref} aria-hidden="true" className={`bg-canvas pointer-events-none absolute inset-0 h-full w-full ${className}`} />
 }

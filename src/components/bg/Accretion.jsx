@@ -8,10 +8,10 @@ import useCanvasLoop from './useCanvasLoop.js'
 export default function Accretion({ className = '', size = 0.42 }) {
   const ref = useCanvasLoop(
     (ctx, w, h, mobile) => {
-      const n = mobile ? 320 : 720
+      const n = mobile ? 380 : 900
       return Array.from({ length: n }, () => {
         const u = Math.random()
-        return { r: 0.22 + Math.pow(u, 1.8) * 0.78, a: Math.random() * Math.PI * 2, j: (Math.random() - 0.5) * 0.04, s: 0.5 + Math.random() * 1.1 }
+        return { r: 0.22 + Math.pow(u, 1.8) * 0.78, a: Math.random() * Math.PI * 2, j: (Math.random() - 0.5) * 0.04, s: 0.9 + Math.random() * 1.5 }
       })
     },
     (ctx, w, h, t, parts) => {
@@ -29,7 +29,7 @@ export default function Accretion({ className = '', size = 0.42 }) {
           const ex = Math.cos(ang) * p.r * R, ey = sinA * p.r * R * tilt + p.j * R
           const x = cx + ex * cr - ey * sr, y = cy + ex * sr + ey * cr
           const heat = 1 - p.r // inner = hotter/paler
-          ctx.globalAlpha = 0.18 + heat * 0.55
+          ctx.globalAlpha = 0.3 + heat * 0.6
           ctx.fillStyle = heat > 0.6 ? '#FFF1C4' : heat > 0.3 ? '#FFC204' : '#B07F00'
           ctx.fillRect(x, y, p.s, p.s)
         }
@@ -49,5 +49,5 @@ export default function Accretion({ className = '', size = 0.42 }) {
       ctx.globalAlpha = 1
     }
   )
-  return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none absolute inset-0 h-full w-full ${className}`} />
+  return <canvas ref={ref} aria-hidden="true" className={`bg-canvas pointer-events-none absolute inset-0 h-full w-full ${className}`} />
 }

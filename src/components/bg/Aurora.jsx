@@ -1,21 +1,22 @@
 import useInViewPause from './useInViewPause.js'
 
 /**
- * Aurora — soft bands of golden light drifting slowly. Pure CSS: each band is
- * blurred once and then only moved with transforms, so it stays cheap.
+ * Aurora — soft bands of golden light drifting slowly.
+ * No CSS blur filter: each band is a stretched radial gradient whose falloff
+ * already looks blurred, so moving it is a cheap compositor-only transform.
  */
+const band = (rgb, a) => `radial-gradient(closest-side, rgba(${rgb},${a}), rgba(${rgb},${a * 0.45}) 40%, rgba(${rgb},${a * 0.12}) 70%, rgba(${rgb},0) 100%)`
+
 export default function Aurora({ className = '', intensity = 1 }) {
   const [ref, paused] = useInViewPause()
   return (
     <div ref={ref} aria-hidden="true" data-paused={paused || undefined}
       className={`bg-fx pointer-events-none absolute inset-0 overflow-hidden ${className}`} style={{ opacity: intensity }}>
-      <div className="aurora-band absolute left-[-20%] top-[-10%] h-[70%] w-[90%] rounded-[50%] opacity-[0.22] blur-[80px] [animation:aurora-a_26s_ease-in-out_infinite]"
-        style={{ background: 'linear-gradient(100deg, transparent 10%, #FFC204 35%, #8a5d00 55%, transparent 80%)' }} />
-      <div className="aurora-band absolute right-[-25%] top-[15%] h-[55%] w-[80%] rounded-[50%] opacity-[0.14] blur-[90px] [animation:aurora-b_32s_ease-in-out_infinite]"
-        style={{ background: 'linear-gradient(80deg, transparent 15%, #FFD54A 40%, #FFFFFF 50%, #C99700 62%, transparent 85%)' }} />
-      <div className="aurora-band absolute bottom-[-20%] left-[10%] h-[50%] w-[70%] rounded-[50%] opacity-[0.12] blur-[100px] [animation:aurora-c_38s_ease-in-out_infinite]"
-        style={{ background: 'radial-gradient(closest-side, #FFC204, transparent)' }} />
-      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_120%,transparent_40%,#000_85%)]" />
+      <div className="aurora-band absolute left-[-25%] top-[-5%] h-[45%] w-[110%] [animation:aurora-a_26s_ease-in-out_infinite]" style={{ background: band('255,194,4', 0.30) }} />
+      <div className="aurora-band absolute right-[-30%] top-[22%] h-[35%] w-[95%] [animation:aurora-b_32s_ease-in-out_infinite]" style={{ background: band('255,213,74', 0.18) }} />
+      <div className="aurora-band absolute right-[0%] top-[30%] h-[12%] w-[60%] [animation:aurora-b_32s_ease-in-out_infinite]" style={{ background: band('255,255,255', 0.06) }} />
+      <div className="aurora-band absolute bottom-[-15%] left-[5%] h-[50%] w-[75%] [animation:aurora-c_38s_ease-in-out_infinite]" style={{ background: band('201,151,0', 0.22) }} />
+      <div className="absolute inset-0 bg-[radial-gradient(130%_90%_at_50%_110%,transparent_45%,rgba(0,0,0,.85)_92%)]" />
     </div>
   )
 }

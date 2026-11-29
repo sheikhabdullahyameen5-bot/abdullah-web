@@ -11,7 +11,7 @@ export default function ChromeArcs({ className = '' }) {
     const canvas = ref.current
     const ctx = canvas.getContext('2d')
     const reduce = prefersReducedMotion()
-    let w = 0, h = 0, raf = 0, visible = true, t0 = performance.now()
+    let w = 0, h = 0, raf = 0, visible = false, t0 = performance.now()
     const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 }
 
     const resize = () => {
@@ -53,15 +53,19 @@ export default function ChromeArcs({ className = '' }) {
       }
       ctx.globalAlpha = 1
     }
-    const loop = (now) => { if (visible) draw(now - t0); raf = requestAnimationFrame(loop) }
+    // Only keep a frame scheduled while the hero is on screen and the tab is visible.
+    const loop = (now) => { raf = 0; draw(now - t0); schedule() }
+    const schedule = () => { if (!reduce && visible && !document.hidden && !raf) raf = requestAnimationFrame(loop) }
 
     resize()
     window.addEventListener('resize', resize)
     const onMove = (e) => { mouse.tx = e.clientX / window.innerWidth; mouse.ty = e.clientY / window.innerHeight }
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting })
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) schedule(); else if (raf) { cancelAnimationFrame(raf); raf = 0 } })
     io.observe(canvas)
-    if (!reduce) { window.addEventListener('pointermove', onMove, { passive: true }); raf = requestAnimationFrame(loop) }
-    return () => { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener('resize', resize); window.removeEventListener('pointermove', onMove) }
+    const onVis = () => (document.hidden ? (cancelAnimationFrame(raf), (raf = 0)) : schedule())
+    document.addEventListener('visibilitychange', onVis)
+    if (!reduce) window.addEventListener('pointermove', onMove, { passive: true })
+    return () => { cancelAnimationFrame(raf); io.disconnect(); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('resize', resize); window.removeEventListener('pointermove', onMove) }
   }, [])
 
   return (

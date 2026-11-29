@@ -89,7 +89,7 @@ export default function Contact() {
     <section id="contact" className="section noise relative overflow-hidden lg:pb-28">
       <div className="shell relative">
         <div className="relative isolate mx-auto max-w-5xl text-center">
-          <div className="pointer-events-none absolute -inset-x-[40%] -bottom-32 -top-40 -z-10 opacity-60 [mask-image:radial-gradient(60%_60%_at_50%_50%,#000_45%,transparent_80%)] sm:-inset-x-[25%]">
+          <div className="pointer-events-none absolute -inset-x-[40%] -bottom-32 -top-40 -z-10 opacity-75 [mask-image:radial-gradient(65%_65%_at_50%_50%,#000_55%,transparent_92%)] sm:-inset-x-[25%]">
             <Accretion size={0.42} />
           </div>
           <Reveal type="fade"><p className="eyebrow mb-8 justify-center">Start a conversation</p></Reveal>
