@@ -41,7 +41,6 @@ function Group({ a, flip }) {
             <SpotlightCard className={`flex h-full flex-col justify-between p-7 ${i === 0 ? 'lg:p-10' : ''}`}>
               <div className="flex items-start justify-between gap-4">
                 <span className="font-mono text-xs text-white/35">{String(i + 1).padStart(2, '0')}</span>
-                {i === 0 && <span className="chip border-gold/30 text-gold">Most requested</span>}
               </div>
               {i === 0 && <Timeline />}
               <div className={i === 0 ? 'mt-10' : 'mt-10'}>
