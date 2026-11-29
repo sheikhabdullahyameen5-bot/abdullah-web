@@ -37,7 +37,7 @@ export default function Footer() {
       </div>
       {/* Meadow-Rise wordmark */}
       <div className="relative isolate mt-20 select-none overflow-hidden px-4 text-center" aria-hidden="true">
-        <div className="pointer-events-none absolute inset-x-0 -top-10 bottom-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,#000_35%,#000_75%,transparent)]">
+        <div className="edge-fade pointer-events-none absolute inset-x-0 -top-10 bottom-0 -z-10 [--edge:35%]">
           <Sparkles density={1.4} maxCount={120} />
         </div>
         <RiseText as="p" halftone lines={[wordmark(brand.name)]} stagger={0.045} amount={0.2}

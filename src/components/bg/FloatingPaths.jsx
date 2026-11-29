@@ -1,25 +1,27 @@
 import useInViewPause from './useInViewPause.js'
 
 /**
- * Floating Paths — thin warm-gold curves that slowly flow along themselves.
- * 14 paths per side (7 on phones), each a short dash travelling its length.
+ * Floating Paths — two mirrored fans of fine warm-gold curves sweeping across
+ * the area. The fans are static vector art (painted once) that sway and breathe
+ * as compositor layers — no per-frame repaint. Paused off-screen.
  */
-const build = (pos) => Array.from({ length: 14 }, (_, i) => ({
-  d: `M-${380 - i * 5 * pos} -${189 + i * 6}C-${380 - i * 5 * pos} -${189 + i * 6} -${312 - i * 5 * pos} ${216 - i * 6} ${152 - i * 5 * pos} ${343 - i * 6}C${616 - i * 5 * pos} ${470 - i * 6} ${684 - i * 5 * pos} ${875 - i * 6} ${684 - i * 5 * pos} ${875 - i * 6}`,
-  w: 0.5 + i * 0.04, o: 0.08 + i * 0.022, dur: 18 + (i % 5) * 4, delay: -(i * 1.7),
+const fan = Array.from({ length: 16 }, (_, i) => ({
+  d: `M-220 ${980 - i * 16} C 260 ${940 - i * 18}, 460 ${430 + i * 6}, 820 ${380 + i * 9} S 1420 ${40 + i * 14}, 1700 ${-40 + i * 12}`,
+  w: 0.7 + i * 0.05, o: 0.1 + i * 0.028, dur: 16 + (i % 5) * 4, delay: -(i * 1.9),
 }))
-const sides = [build(1), build(-1)]
 
 export default function FloatingPaths({ className = '' }) {
   const [ref, paused] = useInViewPause()
   return (
     <div ref={ref} aria-hidden="true" data-paused={paused || undefined} className={`bg-fx pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
-      {sides.map((paths, s) => (
-        <svg key={s} viewBox="0 0 696 316" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" fill="none">
-          {paths.map((p, i) => (
-            <path key={i} d={p.d} pathLength="1" stroke={i % 4 === 0 ? '#FFFFFF' : '#FFC204'} strokeWidth={p.w} strokeOpacity={p.o}
-              strokeDasharray="0.35 0.65" className={i % 2 ? 'max-md:hidden' : ''}
-              style={{ animation: `path-flow ${p.dur}s linear ${p.delay}s infinite` }} />
+      {[false, true].map((mirror) => (
+        <svg key={String(mirror)} viewBox="0 0 1440 1080" preserveAspectRatio="xMidYMid slice"
+          className={`absolute inset-0 h-full w-full will-change-transform ${mirror ? '-scale-x-100 opacity-70' : ''}`} fill="none"
+          style={{ animation: `${mirror ? 'fan-b' : 'fan-a'} ${mirror ? 34 : 28}s ease-in-out infinite` }}>
+          {/* static fan: painted once */}
+          {fan.map((p, i) => (
+            <path key={i} d={p.d} stroke={i % 5 === 0 ? '#FFFFFF' : '#FFC204'} strokeWidth={p.w} strokeOpacity={p.o * 0.75}
+              vectorEffect="non-scaling-stroke" className={i % 2 ? 'max-md:hidden' : ''} />
           ))}
         </svg>
       ))}

@@ -42,7 +42,7 @@ export default function Pricing() {
   const terms = retainerTerms.filter((t) => !t.flag || settings[t.flag])
   return (
     <section id="pricing" className="section isolate overflow-hidden">
-      <HalftoneNebula className="fade-y -z-10 !bottom-auto h-[900px] opacity-90" />
+      <HalftoneNebula className="edge-fade -z-10 !bottom-auto h-[900px] opacity-90" />
       <div className="shell">
         <SectionHeader align="center" eyebrow="Pricing & engagement" title={['Clear scope.', '*Clear pricing.*']}
           intro="Start with a paid pilot, then move to a monthly production plan with defined deliverables. No hidden extras and no vague “unlimited” promises." />

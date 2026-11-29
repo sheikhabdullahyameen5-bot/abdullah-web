@@ -17,7 +17,7 @@ function Words({ line, renderChar }) {
     seg.text.split(/(\s+)/).map((word, wi) => {
       if (/^\s+$/.test(word)) return <span key={`${si}-${wi}`}>{word}</span>
       return (
-        <span key={`${si}-${wi}`} className={`inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom ${seg.accent ? 'accent pr-[0.06em]' : ''}`}>
+        <span key={`${si}-${wi}`} className={`inline-block overflow-hidden whitespace-nowrap pb-[0.12em] -mb-[0.12em] align-bottom ${seg.accent ? 'accent pr-[0.06em]' : ''}`}>
           {[...word].map((ch, ci) => renderChar(ch, `${si}-${wi}-${ci}`))}
         </span>
       )

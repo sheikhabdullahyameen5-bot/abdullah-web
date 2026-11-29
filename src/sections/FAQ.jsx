@@ -12,7 +12,7 @@ export default function FAQ() {
   return (
     <section id="faq" className="section">
       <div className="shell grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-4"><div className="lg:sticky lg:top-32"><SectionHeader eyebrow="FAQ" title={['Questions,', '*answered.*']} /></div></div>
+        <div className="lg:col-span-4"><div className="lg:sticky lg:top-32"><SectionHeader eyebrow="FAQ" title={['Questions,', '*answered.*']} titleClass="h-section lg:text-[clamp(2.5rem,4.4vw,4.75rem)]" /></div></div>
         <div className="lg:col-span-8">
           {faqs.map((f, i) => {
             const on = open === i

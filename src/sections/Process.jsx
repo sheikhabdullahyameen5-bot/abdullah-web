@@ -38,8 +38,10 @@ export default function Process() {
     return (
       <section id="process" ref={ref} className="relative" style={{ height: `${process.length * 70}vh` }}>
         <div className="sticky top-0 isolate flex h-screen flex-col justify-center overflow-hidden">
-          <AnimatedGradient className="fade-y -z-10" speed={34} />
-          <DataRain className="fade-y -z-10 opacity-60" />
+          <div className="edge-fade pointer-events-none absolute inset-0 -z-10 overflow-hidden [--edge:22%]">
+            <AnimatedGradient speed={34} />
+            <DataRain className="opacity-60" />
+          </div>
           <div className="shell">
             <SectionHeader eyebrow="How it works" title={['Organised,', '*not complicated.*']} className="!mb-12" />
           </div>
@@ -58,8 +60,10 @@ export default function Process() {
 
   return (
     <section id="process" className="section isolate overflow-hidden">
-      <AnimatedGradient className="fade-y -z-10" speed={34} />
-      <DataRain className="fade-y -z-10 opacity-50" />
+      <div className="edge-fade pointer-events-none absolute inset-0 -z-10 overflow-hidden [--edge:14%]">
+        <AnimatedGradient speed={34} />
+        <DataRain className="opacity-50" />
+      </div>
       <div className="shell">
         <SectionHeader eyebrow="How it works" title={['Organised,', '*not complicated.*']} />
         <div className="grid gap-4 sm:grid-cols-2">

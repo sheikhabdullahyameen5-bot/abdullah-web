@@ -23,7 +23,7 @@ export default function Paths() {
 
   return (
     <section id="paths" className="section isolate overflow-hidden">
-      <GlassRibbons className="fade-y -z-10" />
+      <GlassRibbons className="edge-fade -z-10" />
       <div className="shell">
         <SectionHeader eyebrow="Who it’s for" title={['Two kinds of teams.', '*One studio.*']} intro="Choose your path — the services, work and next step change with it." />
         <Reveal type="fade">

@@ -3,8 +3,7 @@ import useInViewPause from './useInViewPause.js'
 
 /**
  * Topology Field — contour lines of a smooth noise field (charcoal, a few gold).
- * Drawn ONCE to a canvas with marching squares (no frame loop); the canvas
- * then drifts with a compositor-only CSS transform.
+ * Drawn ONCE to a canvas with marching squares — fully static, zero per-frame cost.
  */
 function noise2(seed) {
   const p = Array.from({ length: 256 }, (_, i) => i)
@@ -66,7 +65,7 @@ export default function TopologyField({ className = '' }) {
   }, [])
   return (
     <div ref={ref} aria-hidden="true" data-paused={paused || undefined} className={`bg-fx pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
-      <canvas ref={canvas} className="absolute -inset-[6%] h-[112%] w-[112%] will-change-transform [animation:topo-drift_40s_ease-in-out_infinite_alternate]" />
+      <canvas ref={canvas} className="absolute inset-0 h-full w-full" />
     </div>
   )
 }

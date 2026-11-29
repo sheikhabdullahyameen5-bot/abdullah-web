@@ -12,7 +12,7 @@ export default function Testimonials() {
   const placeholder = visibleTestimonials[0]?.placeholder
   return (
     <section id="testimonials" className="section isolate overflow-hidden">
-      <PortalField className="fade-radial -z-10 opacity-60" />
+      <PortalField className="-z-10 opacity-60" />
       <div className="shell">
         <SectionHeader align="center" eyebrow="Client feedback" title={['In their *own words.*']} />
         {placeholder && <Reveal type="fade"><p className="mx-auto -mt-8 mb-12 max-w-md rounded-2xl border border-dashed border-gold/40 px-4 py-3 text-center text-xs leading-relaxed text-gold/80">Review placeholder — hidden on the live site until approved testimonials are added in <code>src/data/testimonials.js</code>.</p></Reveal>}

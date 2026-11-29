@@ -21,7 +21,7 @@ export default function ArcCarousel({ items, renderItem, onOpen, label = 'Carous
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label}
       onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}>
-      <motion.div className="relative h-[460px] touch-pan-y overflow-hidden sm:h-[520px]"
+      <motion.div className="arc-mask relative h-[460px] touch-pan-y overflow-hidden sm:h-[520px]"
         onPanEnd={(_, info) => { if (Math.abs(info.offset.x) > 40) go(info.offset.x < 0 ? Math.max(1, Math.round(-info.offset.x / 220)) : -Math.max(1, Math.round(info.offset.x / 220))) }}>
         {items.map((item, i) => {
           const d = i - active
@@ -39,8 +39,6 @@ export default function ArcCarousel({ items, renderItem, onOpen, label = 'Carous
             </motion.div>
           )
         })}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-black to-transparent sm:w-40" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-black to-transparent sm:w-40" />
       </motion.div>
       <div className="mt-2 flex items-center justify-center gap-5">
         <button onClick={() => go(-1)} disabled={active === 0} aria-label="Previous" data-magnetic className="focus-ring glass grid h-12 w-12 place-items-center rounded-full text-white/80 transition hover:text-gold disabled:opacity-30"><Icon name="chevL" /></button>

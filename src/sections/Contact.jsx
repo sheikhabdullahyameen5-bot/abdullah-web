@@ -86,11 +86,12 @@ export default function Contact() {
   )
 
   return (
-    <section id="contact" className="section noise relative overflow-hidden lg:pb-28">
+    <section id="contact" className="section noise relative overflow-x-clip lg:pb-28">
       <div className="shell relative">
         <div className="relative isolate mx-auto max-w-5xl text-center">
-          <div className="pointer-events-none absolute -inset-x-[40%] -bottom-32 -top-40 -z-10 opacity-75 [mask-image:radial-gradient(65%_65%_at_50%_50%,#000_55%,transparent_92%)] sm:-inset-x-[25%]">
+          <div className="pointer-events-none absolute -inset-x-[40%] -bottom-32 -top-40 -z-10 opacity-75 sm:-inset-x-[25%]">
             <Accretion size={0.42} />
+            <div className="absolute inset-0 bg-[radial-gradient(65%_65%_at_50%_50%,transparent_55%,#000_92%)]" />
           </div>
           <Reveal type="fade"><p className="eyebrow mb-8 justify-center">Start a conversation</p></Reveal>
           <RiseText halftone lines={['Have a project', 'in *mind?*']} stagger={0.035} className="h-display text-[clamp(3.2rem,10vw,9rem)]" />

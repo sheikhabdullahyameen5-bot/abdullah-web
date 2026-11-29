@@ -35,5 +35,11 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
 - Clean sections on purpose: Clients, Services, Pricing, FAQ.
 - Perf: shared canvas loop pauses off-screen / hidden tab, DPR cap 1.5, fewer particles on phones, still frame for reduced motion; CSS effects pause off-screen; no blur filters on animated layers.
 
+## Visual system v2 (backgrounds, seams, halftone)
+- New effects (src/components/bg/): TopologyField (Services, static), WaveBackground (Work, lower), DataRain (Process, secondary), PortalField (Testimonials), HalftoneNebula (Pricing header), FloatingPaths (Agency). Kept: ChromeArcs, Aurora, GlassRibbons, OrbitalSphere, AnimatedGradient, Sparkles (footer), Accretion.
+- Seams: removed flat coal blocks + border lines (Services, Process, Agency, Footer, hero marquee); edges dissolve via `.edge-fade` black gradients (cheap) — masks only where an effect bleeds into a neighbour (Services topology).
+- ArcCarousel side fades now a mask (no black panels). Contact glow no longer clipped.
+- Halftone hover: RiseText `halftone` prop (+ About statement); aria-hidden overlay copy, fine-pointer only, default look pixel-identical.
+
 ## Next task
 Awaiting owner review of screenshots / review build. On approval: merge `redesign-v2` into `main` (deploys automatically). Then: add real content (projects, clients, testimonials, contact, form endpoint).

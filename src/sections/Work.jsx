@@ -69,7 +69,7 @@ export default function Work() {
 
   return (
     <section id="work" className="section isolate overflow-hidden">
-      <WaveBackground className="fade-top -z-10 opacity-90" />
+      <WaveBackground className="edge-fade-top -z-10 opacity-90" />
       <Scattered items={sorted} onOpen={setOpen} />
 
       {/* Mobile / tablet composition */}

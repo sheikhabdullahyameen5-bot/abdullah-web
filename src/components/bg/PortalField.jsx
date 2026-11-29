@@ -18,6 +18,8 @@ export default function PortalField({ className = '' }) {
         </div>
       </div>
       <div className="absolute left-1/2 top-[55%] h-[40%] w-[60%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(255,194,4,.10),transparent)]" />
+      {/* vignette instead of a mask: rings dissolve into the black page */}
+      <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_50%,transparent_35%,#000_100%)]" />
     </div>
   )
 }

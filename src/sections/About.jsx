@@ -29,7 +29,7 @@ export default function About() {
 
   return (
     <section id="about" ref={ref} className="section isolate overflow-hidden">
-      <Aurora className="fade-y -z-10" />
+      <Aurora className="edge-fade -z-10" />
       <div className="shell">
         <Reveal type="fade"><p className="eyebrow mb-10">{about.eyebrow}</p></Reveal>
         <p className={`about-statement font-display text-[clamp(2rem,4.8vw,4.5rem)] font-medium leading-[1.05] tracking-tight ${fine ? 'ht' : ''}`} onPointerMove={fine ? onMove : undefined}>
