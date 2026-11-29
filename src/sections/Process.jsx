@@ -9,7 +9,7 @@ import DataRain from '../components/bg/DataRain.jsx'
 
 function StageCard({ s, i, total, active = true }) {
   return (
-    <div className={`glass relative flex h-full flex-col overflow-hidden rounded-[30px] p-7 transition-colors duration-500 sm:p-9 ${active ? '' : 'opacity-70'}`}>
+    <div className={`glass glass-flat relative flex h-full flex-col overflow-hidden rounded-[30px] p-7 transition-colors duration-500 sm:p-9 ${active ? '' : 'opacity-70'}`}>
       <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-gold/10 blur-3xl" />
       <div className="relative flex items-center justify-between">
         <span className="rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-gold">{s.tag}</span>

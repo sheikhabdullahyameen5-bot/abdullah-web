@@ -49,7 +49,7 @@ export default function Pricing() {
 
         {settings.showPilot && pilot && (
           <Reveal type="scale">
-            <article className="glass relative grid gap-10 overflow-hidden rounded-[32px] p-7 sm:p-10 lg:grid-cols-12 lg:p-12">
+            <article className="glass glass-flat relative grid gap-10 overflow-hidden rounded-[32px] p-7 sm:p-10 lg:grid-cols-12 lg:p-12">
               <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-gold/10 blur-[90px]" />
               <div className="relative lg:col-span-5">
                 <span className="rounded-full border border-gold/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">{pilot.badge}</span>

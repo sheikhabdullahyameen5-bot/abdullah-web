@@ -29,7 +29,7 @@ export default function GlassSidebar({ ready }) {
       onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onFocus={() => setOpen(true)} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
       >
       <motion.ul animate={{ width: open ? 196 : 56 }} transition={{ type: 'spring', stiffness: 300, damping: 32 }}
-        className="glass relative flex flex-col gap-1 overflow-hidden rounded-[26px] p-1.5">
+        className="glass glass-flat relative flex flex-col gap-1 overflow-hidden rounded-[26px] p-1.5">
         <span className="pointer-events-none absolute inset-x-2 top-1 h-10 rounded-full bg-gradient-to-b from-white/10 to-transparent" />
         {visibleNav.map((item) => {
           const on = active === item.id

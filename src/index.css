@@ -162,3 +162,8 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 @media (prefers-reduced-motion: reduce) {
   [data-reveal], [data-reveal]:not(.is-in), .rise-c { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
 }
+
+/* Glass panels whose blur was measured to make no visible difference (dark or
+   already-soft backdrop): same tint, border and highlights, no per-frame
+   backdrop re-blur. Approved by the owner; visible glass blur is unchanged. */
+.glass.glass-flat, .glass-flat { --tw-backdrop-blur: ; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }

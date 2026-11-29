@@ -20,7 +20,7 @@ export default function Testimonials() {
       <Reveal type="fade" duration={1.2}>
         <WarpCarousel items={visibleTestimonials} label="Client testimonials"
           renderItem={(t, active) => (
-            <figure className={`glass relative flex min-h-[340px] flex-col rounded-[30px] p-8 sm:p-10 ${active ? 'shadow-[0_40px_100px_-40px_rgba(255,194,4,.35)]' : ''}`}>
+            <figure className={`glass glass-flat relative flex min-h-[340px] flex-col rounded-[30px] p-8 sm:p-10 ${active ? 'shadow-[0_40px_100px_-40px_rgba(255,194,4,.35)]' : ''}`}>
               <span className="absolute right-8 top-4 font-serif text-[7rem] leading-none text-gold/25" aria-hidden="true">“</span>
               {t.placeholder && <span className="mb-4 w-fit rounded-full bg-gold px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-widest text-black">Placeholder</span>}
               <blockquote className={`relative flex-1 font-serif text-[1.65rem] leading-snug sm:text-3xl ${t.placeholder ? 'text-white/45' : 'text-bone'}`}>{t.quote}</blockquote>

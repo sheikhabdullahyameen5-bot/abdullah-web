@@ -46,25 +46,28 @@ export default function WarpCarousel({ items, renderItem, label = 'Carousel', au
               animate={{
                 x: `calc(-50% + ${d * (narrow ? 78 : 62)}%)`, y: '-50%',
                 rotateY: d * -38, z: -ad * 260, scale: 1 - ad * 0.1, skewY: d * -2,
-                opacity: hidden ? 0 : 1 - ad * 0.32, filter: `blur(${ad * 2.5}px)`,
+                opacity: hidden ? 0 : 1 - ad * 0.32,
               }}
               transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 130, damping: 22, mass: 0.9 }}
               onClick={() => d !== 0 && setActive(i)}>
-              {renderItem(item, d === 0, i)}
+              {/* depth blur painted into the card (not re-applied by the GPU every frame) */}
+              <div style={{ filter: ad ? `blur(${ad * 2.5}px)` : 'none', transition: reduce ? 'none' : 'filter .8s cubic-bezier(.16,1,.3,1)' }}>
+                {renderItem(item, d === 0, i)}
+              </div>
             </motion.div>
           )
         })}
       </motion.div>
 
       <div className="mt-10 flex items-center justify-center gap-6">
-        <button onClick={() => go(-1)} aria-label="Previous" data-magnetic className="focus-ring glass grid h-12 w-12 place-items-center rounded-full text-white/80 transition hover:text-gold"><Icon name="chevL" /></button>
+        <button onClick={() => go(-1)} aria-label="Previous" data-magnetic className="focus-ring glass glass-flat grid h-12 w-12 place-items-center rounded-full text-white/80 transition hover:text-gold"><Icon name="chevL" /></button>
         <div className="flex items-center gap-2" role="tablist" aria-label="Choose slide">
           {items.map((_, i) => (
             <button key={i} role="tab" aria-selected={i === active} aria-label={`Go to slide ${i + 1}`} onClick={() => setActive(i)}
               className={`focus-ring h-1.5 rounded-full transition-all duration-500 ${i === active ? 'w-8 bg-gold' : 'w-1.5 bg-white/25 hover:bg-white/50'}`} />
           ))}
         </div>
-        <button onClick={() => go(1)} aria-label="Next" data-magnetic className="focus-ring glass grid h-12 w-12 place-items-center rounded-full text-white/80 transition hover:text-gold"><Icon name="chevR" /></button>
+        <button onClick={() => go(1)} aria-label="Next" data-magnetic className="focus-ring glass glass-flat grid h-12 w-12 place-items-center rounded-full text-white/80 transition hover:text-gold"><Icon name="chevR" /></button>
       </div>
     </div>
   )

@@ -49,5 +49,11 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
 - Magnetic cursor without React state; off-screen pausing for glow, glowing border, marquee, shimmer, ping, warp autoplay.
 - Reduced motion: all content visible immediately.
 
+## Reference title animation + heavy-section rendering (complete, awaiting review)
+- Title hover is a port of the actual reference source (Kedhareswer/21stdev-my-components → halftone-wordmark-footer), see src/lib/halftone.js header for what is identical and the documented adaptations (solid text until hover, colours from the heading, gold/white glow on warmed dots, size-scaled dotGap/radius, no grain).
+- Rendering: Portal Field, Floating Paths, Aurora (¼-res) → single canvases; topology fade + hero overlays baked into canvases; contact glow blurred once; warp card depth blur painted into cards.
+- Glass blur removed ONLY where measured invisible (owner-approved): sidebar, Process cards, testimonial cards + carousel buttons, Paid Pilot card, contact form, showreel frame (`.glass-flat`). Visible glass blur unchanged.
+- Glass Ribbons canvas version measured slower → kept SVG.
+
 ## Next task
-Owner review of the preview. On approval: merge redesign-v2 into main (deploys). Then real content.
+Owner review (test on GPU Chrome). On approval: merge redesign-v2 into main.

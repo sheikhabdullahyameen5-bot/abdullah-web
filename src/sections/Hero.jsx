@@ -59,7 +59,7 @@ export default function Hero({ ready }) {
             <motion.button initial={{ opacity: 0, scale: 0.94, rotate: -2 }} animate={ready ? { opacity: 1, scale: 1, rotate: -1.5 } : {}}
               transition={{ duration: 1.2, delay: 0.45, ease: [0.16, 1, 0.3, 1] }} whileHover={{ rotate: 0, scale: 1.015 }}
               onClick={() => setOpen(true)} aria-label="Play showreel" data-magnetic
-              className="focus-ring group relative block w-full rounded-[26px] p-2 glass">
+              className="focus-ring group relative block w-full rounded-[26px] p-2 glass glass-flat">
               <MediaFrame project={reel} seed={3} rounded="rounded-[20px]" />
               <span className="absolute inset-0 grid place-items-center">
                 <span className="grid h-20 w-20 place-items-center rounded-full bg-gold text-black shadow-[0_0_60px_-6px_rgba(255,194,4,.8)] transition-transform duration-500 group-hover:scale-110">
