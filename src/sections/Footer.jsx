@@ -10,7 +10,7 @@ const wordmark = (name) => { const [first, ...rest] = name.trim().split(/\s+/); 
 export default function Footer() {
   const links = socials.filter((s) => s.url)
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.07] pt-20">
+    <footer className="relative overflow-hidden pt-20">
       <div className="shell">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -40,10 +40,11 @@ export default function Footer() {
         <div className="pointer-events-none absolute inset-x-0 -top-10 bottom-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,#000_35%,#000_75%,transparent)]">
           <Sparkles density={1.4} maxCount={120} />
         </div>
-        <RiseText as="p" lines={[wordmark(brand.name)]} stagger={0.045} amount={0.2}
+        <RiseText as="p" halftone lines={[wordmark(brand.name)]} stagger={0.045} amount={0.2}
           className="whitespace-nowrap font-display text-[clamp(2.75rem,12.4vw,13rem)] font-semibold leading-[0.85] tracking-tightest text-white/[0.92]" />
       </div>
-      <div className="shell flex flex-col justify-between gap-3 border-t border-white/[0.07] py-8 text-xs text-white/35 sm:flex-row">
+      <div className="hairline" />
+      <div className="shell flex flex-col justify-between gap-3 py-8 text-xs text-white/35 sm:flex-row">
         <p>© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
         <p>{brand.tagline}</p>
       </div>

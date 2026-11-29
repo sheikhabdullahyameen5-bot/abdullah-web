@@ -30,7 +30,7 @@ export default function Hero({ ready }) {
           </motion.div>
         )}
         <motion.p {...fade(ready, 0.1)} className="eyebrow mb-7">{hero.eyebrow}</motion.p>
-        <RiseText as="h1" lines={hero.lines} play={ready} delay={0.12} stagger={0.017}
+        <RiseText as="h1" halftone lines={hero.lines} play={ready} delay={0.12} stagger={0.017}
           className="h-display text-[clamp(3rem,8.2vw,8.25rem)]" />
 
         <div className="mt-10 grid flex-1 items-end gap-12 pb-14 lg:grid-cols-12 lg:gap-10">
@@ -69,7 +69,8 @@ export default function Hero({ ready }) {
         </div>
       </motion.div>
 
-      <motion.div {...fade(ready, 0.9)} className="relative z-10 overflow-hidden border-y border-white/[0.07] bg-black/50 py-5 backdrop-blur" aria-hidden="true">
+      <motion.div {...fade(ready, 0.9)} className="relative z-10 overflow-hidden bg-[linear-gradient(to_bottom,transparent,rgba(0,0,0,.55)_30%,rgba(0,0,0,.55)_70%,transparent)] py-5" aria-hidden="true">
+        <div className="hairline absolute inset-x-0 top-0" /><div className="hairline absolute inset-x-0 bottom-0" />
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
           {[...marquee, ...marquee, ...marquee, ...marquee].map((w, i) => (
             <span key={i} className="flex items-center gap-10 font-display text-xl font-medium tracking-tight text-white/60 sm:text-2xl">

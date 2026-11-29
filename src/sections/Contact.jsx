@@ -93,7 +93,7 @@ export default function Contact() {
             <Accretion size={0.42} />
           </div>
           <Reveal type="fade"><p className="eyebrow mb-8 justify-center">Start a conversation</p></Reveal>
-          <RiseText lines={['Have a project', 'in *mind?*']} stagger={0.035} className="h-display text-[clamp(3.2rem,10vw,9rem)]" />
+          <RiseText halftone lines={['Have a project', 'in *mind?*']} stagger={0.035} className="h-display text-[clamp(3.2rem,10vw,9rem)]" />
           <Reveal delay={0.35}><p className="lede mx-auto mt-8 max-w-xl">Tell me about your product, your content and how much you publish. I’ll reply with the engagement that fits — a pilot, a monthly plan or a custom quote.</p></Reveal>
         </div>
 

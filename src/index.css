@@ -61,3 +61,41 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 @keyframes ribbon-c { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(-30px,-20px,0) rotate(1deg); } }
 @keyframes grad-drift { 0% { transform: translate3d(-6%,-4%,0) rotate(0deg) scale(1); } 100% { transform: translate3d(6%,5%,0) rotate(8deg) scale(1.08); } }
 .ribbon { will-change: transform; }
+
+/* ---------- Seamless edges: every background layer dissolves into black ---------- */
+.fade-y { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%); }
+.fade-y-soft { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%); }
+.fade-top { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%); mask-image: linear-gradient(to bottom, transparent 0%, #000 35%); }
+.fade-radial { -webkit-mask-image: radial-gradient(60% 55% at 50% 50%, #000 35%, transparent 100%); mask-image: radial-gradient(60% 55% at 50% 50%, #000 35%, transparent 100%); }
+/* hairline that fades out at both ends instead of a hard rule */
+.hairline { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.09) 20%, rgba(255,255,255,.09) 80%, transparent); }
+
+/* ---------- New background keyframes (transform / opacity only) ---------- */
+@keyframes topo-drift { 0% { transform: translate3d(-2%, -1%, 0) scale(1.04); } 100% { transform: translate3d(2%, 1.5%, 0) scale(1.08); } }
+@keyframes wave-x { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes nebula-a { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(3%,-2%,0) scale(1.06); } }
+@keyframes nebula-b { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(-4%,3%,0) scale(1.05); } }
+@keyframes portal-ring { 0% { transform: translate(-50%,-50%) scale(.12); opacity: 0; } 15% { opacity: .55; } 100% { transform: translate(-50%,-50%) scale(1.5); opacity: 0; } }
+@keyframes path-flow { 0% { stroke-dashoffset: 1; opacity: .25; } 50% { opacity: .8; } 100% { stroke-dashoffset: -1; opacity: .25; } }
+
+/* ---------- Halftone heading hover (overlay copy, clipped to the glyphs) ---------- */
+.ht { position: relative; }
+.ht-layer {
+  position: absolute; inset: 0; pointer-events: none; user-select: none; opacity: 0;
+  transition: opacity .55s cubic-bezier(.16,1,.3,1);
+  background-image:
+    radial-gradient(circle, rgba(0,0,0,.78) 0 30%, transparent 36%),
+    radial-gradient(circle, #FFC204 0 26%, transparent 32%),
+    radial-gradient(circle, rgba(255,255,255,.95) 0 18%, transparent 24%);
+  background-size: 9px 9px, 9px 9px, 18px 18px;
+  background-position: 0 0, 4.5px 4.5px, 2px 11px;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  -webkit-mask-image: radial-gradient(var(--hr, 320px) circle at var(--hx, 50%) var(--hy, 50%), #000 0%, rgba(0,0,0,.75) 40%, transparent 100%);
+  mask-image: radial-gradient(var(--hr, 320px) circle at var(--hx, 50%) var(--hy, 50%), #000 0%, rgba(0,0,0,.75) 40%, transparent 100%);
+  animation: ht-shift 2.4s linear infinite; animation-play-state: paused;
+}
+.ht-layer, .ht-layer * { -webkit-text-fill-color: transparent !important; color: transparent !important; }
+@media (hover: hover) and (pointer: fine) { .ht:hover > .ht-layer { opacity: 1; animation-play-state: running; } }
+@media (hover: none), (prefers-reduced-motion: reduce) { .ht-layer { display: none; } }
+@keyframes ht-shift { to { background-position: 9px 9px, 13.5px 13.5px, 20px 29px; } }

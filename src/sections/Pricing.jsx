@@ -5,6 +5,7 @@ import Reveal from '../components/ui/Reveal.jsx'
 import { GlowingShadow } from '../components/ui/Glow.jsx'
 import { ShinyButton, LiquidGlassButton, GhostButton } from '../components/ui/Buttons.jsx'
 import Icon from '../components/ui/Icon.jsx'
+import HalftoneNebula from '../components/bg/HalftoneNebula.jsx'
 
 const Check = ({ dark }) => <span className={`mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full ${dark ? 'bg-black/15 text-black' : 'bg-gold/15 text-gold'}`}><Icon name="check" className="h-3 w-3" stroke={2.6} /></span>
 
@@ -40,7 +41,8 @@ function Plan({ plan }) {
 export default function Pricing() {
   const terms = retainerTerms.filter((t) => !t.flag || settings[t.flag])
   return (
-    <section id="pricing" className="section">
+    <section id="pricing" className="section isolate overflow-hidden">
+      <HalftoneNebula className="fade-y -z-10 !bottom-auto h-[900px] opacity-90" />
       <div className="shell">
         <SectionHeader align="center" eyebrow="Pricing & engagement" title={['Clear scope.', '*Clear pricing.*']}
           intro="Start with a paid pilot, then move to a monthly production plan with defined deliverables. No hidden extras and no vague “unlimited” promises." />

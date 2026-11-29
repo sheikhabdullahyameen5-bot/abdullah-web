@@ -5,17 +5,19 @@ import Reveal from '../components/ui/Reveal.jsx'
 import { ShinyButton, LiquidGlassButton } from '../components/ui/Buttons.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import AnimatedGradient from '../components/bg/AnimatedGradient.jsx'
+import FloatingPaths from '../components/bg/FloatingPaths.jsx'
 
 export default function Agency() {
   if (!settings.showAgencySection && !settings.showTeardownOffer) return null
   return (
-    <section id="agencies" className="section border-t border-white/[0.06] bg-coal-950">
+    <section id="agencies" className="section isolate overflow-hidden">
+      {settings.showAgencySection && <FloatingPaths className="fade-y -z-10 !bottom-auto h-[880px] opacity-90" />}
       <div className="shell">
         {settings.showAgencySection && (
           <div className="grid gap-14 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <Reveal type="fade"><p className="eyebrow mb-6">{agency.eyebrow}</p></Reveal>
-              <RiseText lines={[agency.title, `*${agency.titleAccent}*`]} className="h-section" />
+              <RiseText halftone lines={[agency.title, `*${agency.titleAccent}*`]} className="h-section" />
               <Reveal delay={0.2}><p className="lede mt-7 max-w-xl">{agency.text}</p></Reveal>
               <Reveal delay={0.3} className="mt-10"><ShinyButton cta={agency.cta} size="lg" /></Reveal>
             </div>

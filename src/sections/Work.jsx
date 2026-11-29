@@ -9,6 +9,7 @@ import LiquidGlassTabBar from '../components/ui/LiquidGlassTabBar.jsx'
 import ArcCarousel from '../components/carousels/ArcCarousel.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import OrbitalSphere from '../components/bg/OrbitalSphere.jsx'
+import WaveBackground from '../components/bg/WaveBackground.jsx'
 
 // Scattered About composition: slot positions (% of the stage) on desktop.
 const slots = [
@@ -28,7 +29,7 @@ function Scattered({ items, onOpen }) {
       <div className="pointer-events-none absolute inset-0 grid place-items-center">
         <div className="text-center">
           <Reveal type="fade"><p className="eyebrow mb-6 justify-center">Selected work</p></Reveal>
-          <RiseText lines={['Product stories', '& *ad creatives.*']} className="h-section text-[clamp(3rem,6.4vw,6rem)]" />
+          <RiseText halftone lines={['Product stories', '& *ad creatives.*']} className="pointer-events-auto h-section text-[clamp(3rem,6.4vw,6rem)]" />
           <Reveal delay={0.3}><p className="mx-auto mt-6 max-w-sm text-white/55">Hover to preview. Click any piece to watch.</p></Reveal>
         </div>
       </div>
@@ -67,14 +68,15 @@ export default function Work() {
   }, [])
 
   return (
-    <section id="work" className="section overflow-hidden">
+    <section id="work" className="section isolate overflow-hidden">
+      <WaveBackground className="fade-top -z-10 opacity-90" />
       <Scattered items={sorted} onOpen={setOpen} />
 
       {/* Mobile / tablet composition */}
       <div className="shell relative isolate lg:hidden">
         <div className="pointer-events-none absolute -right-24 -top-16 -z-10 h-80 w-80 opacity-60 sm:right-0"><OrbitalSphere scale={0.32} /></div>
         <Reveal type="fade"><p className="eyebrow mb-6">Selected work</p></Reveal>
-        <RiseText lines={['Product stories', '& *ad creatives.*']} className="h-section" />
+        <RiseText halftone lines={['Product stories', '& *ad creatives.*']} className="h-section" />
         <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4">
           {sorted.slice(0, 4).map((p, i) => (
             <Reveal key={p.id} type="scale" delay={i * 0.06} className={i % 2 ? 'mt-10' : ''}>

@@ -3,6 +3,7 @@ import SectionHeader from '../components/ui/SectionHeader.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
 import SpotlightCard from '../components/ui/SpotlightCard.jsx'
 import { GhostButton } from '../components/ui/Buttons.jsx'
+import TopologyField from '../components/bg/TopologyField.jsx'
 
 // Varied bento spans so the grid never reads as a row of identical cards.
 const spans = ['lg:col-span-4 lg:row-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-6']
@@ -57,7 +58,9 @@ function Group({ a, flip }) {
 
 export default function Services() {
   return (
-    <section id="services" className="section border-t border-white/[0.06] bg-coal-950">
+    <section id="services" className="section isolate overflow-hidden">
+      <div aria-hidden="true" className="fade-y-soft pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(70%_50%_at_50%_50%,#0a0a0a,transparent)]" />
+      <TopologyField className="fade-y -z-10 opacity-80" />
       <div className="shell">
         <SectionHeader eyebrow="Services" title={['Organised around', 'what your *team needs.*']} intro="Two service groups, one standard of quality. The exact scope always comes from your plan or project agreement." />
         <Group a={audiences.saas} />
