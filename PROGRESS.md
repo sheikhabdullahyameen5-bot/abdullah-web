@@ -9,6 +9,14 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
 3. Opening animation draws "hello" (`brand.introWord`).
 4. Progress may be pushed to `redesign-v2`; `main` untouched.
 
+## Owner content decisions (latest)
+- Form ready; connects via `contact.formEndpoint` (Formspree) or `contact.email` in brand.js.
+- 7 portfolio placeholders kept (shown as "Coming soon").
+- Clients & testimonials hidden live until genuine entries exist.
+- WhatsApp + LinkedIn are priority links (brand.js, marked PRIORITY).
+- Retainer terms + quarterly bonus switched OFF publicly (`settings.showRetainerTerms/showQuarterlyBonus`); FAQ payment answer uses `aBrief` while off.
+- Name/logo/About/tools/portrait editable in brand.js / about.js.
+
 ## Status
 - [x] Data layer split: `src/data/{brand,hero,clients,testimonials,about,process,services,projects,pricing,offers,faq,contactForm}.js`
 - [x] Design system: tailwind tokens (black/#FFC204/white, coal greys), Inter Tight + Instrument Serif, `src/index.css`

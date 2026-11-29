@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { faqs } from '../data/faq.js'
+import { settings } from '../data/brand.js'
+
+const answerOf = (f) => (f.detailFlag && !settings[f.detailFlag] && f.aBrief ? f.aBrief : f.a)
 import SectionHeader from '../components/ui/SectionHeader.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
 
@@ -27,7 +30,7 @@ export default function FAQ() {
                 <AnimatePresence initial={false}>
                   {on && (
                     <motion.div id={`faq-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }} className="overflow-hidden">
-                      <p className="max-w-2xl pb-7 leading-relaxed text-white/60">{f.a}</p>
+                      <p className="max-w-2xl pb-7 leading-relaxed text-white/60">{answerOf(f)}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>

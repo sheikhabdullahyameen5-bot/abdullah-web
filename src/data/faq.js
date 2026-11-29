@@ -6,6 +6,13 @@ export const faqs = [
   { q: 'Are motion graphics included?', a: 'Core and Growth include in-edit titles and graphics. Growth also includes one custom motion graphics piece per month. Other custom After Effects motion pieces are scoped and billed separately.' },
   { q: 'How many revisions are included?', a: 'One revision round on the Paid Pilot, and two revision rounds per video on Core and Growth. Feedback is consolidated per round.' },
   { q: 'Do you guarantee advertising results?', a: 'No. I provide creative production — the edits, variations and motion work. Sales, conversions and ROAS depend on many factors outside the creative, so I don’t promise them.' },
-  { q: 'How does payment work?', a: 'Monthly plans are billed in advance on the 1st, with a three-month initial term and then 30 days’ notice. The Paid Pilot is paid 100% upfront. Custom projects follow the payment terms agreed in the quote.' },
+  {
+    q: 'How does payment work?',
+    // Shown when settings.showRetainerTerms is true:
+    a: 'Monthly plans are billed in advance on the 1st, with a three-month initial term and then 30 days’ notice. The Paid Pilot is paid 100% upfront. Custom projects follow the payment terms agreed in the quote.',
+    // Shown while detailed terms are switched off:
+    aBrief: 'Monthly plans are billed in advance, and the full terms are agreed in writing before work starts. The Paid Pilot is paid 100% upfront. Custom projects follow the payment terms agreed in the quote.',
+    detailFlag: 'showRetainerTerms',
+  },
   { q: 'How quickly can you deliver?', a: 'It depends on scope. A delivery schedule is agreed with you before production begins, and work is delivered to that schedule.' },
 ]

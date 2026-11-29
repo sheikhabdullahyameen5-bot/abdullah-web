@@ -3,6 +3,7 @@
  * ------------------------------------------------------------------
  * Empty values are hidden automatically — never publish fake details.
  */
+// Changing the studio name? Also update `seo.title` below (the browser-tab / Google title).
 export const brand = {
   name: 'Abdullah Sheikh', // EDIT: final brand / studio name
   shortName: 'Abdullah', // used where space is tight (mobile header)
@@ -13,7 +14,9 @@ export const brand = {
 
 export const contact = {
   email: '', // e.g. 'hello@yourstudio.com'
-  whatsapp: '', // digits only, international format, e.g. '923001234567'
+  // PRIORITY — WhatsApp: digits only, international format, no + or spaces, e.g. '923001234567'.
+  // When set, it appears as a contact card and a floating WhatsApp button.
+  whatsapp: '',
   /**
    * Inquiry form destination: create a free form at https://formspree.io and
    * paste its endpoint, e.g. 'https://formspree.io/f/abcdwxyz'. Without it the
@@ -23,8 +26,8 @@ export const contact = {
 }
 
 export const socials = [
-  // Only entries with a url are shown.
-  { label: 'LinkedIn', url: '' },
+  // Only entries with a url are shown (contact section for LinkedIn, footer for all).
+  { label: 'LinkedIn', url: '' }, // PRIORITY — e.g. 'https://www.linkedin.com/in/yourname'
   { label: 'Instagram', url: '' },
   { label: 'YouTube', url: '' },
   { label: 'Behance', url: '' },
@@ -32,8 +35,10 @@ export const socials = [
 ]
 
 export const settings = {
-  showRetainerTerms: true,
-  showQuarterlyBonus: true,
+  // Detailed retainer terms (billing date, 3-month term, notice period) — off until you confirm them publicly.
+  showRetainerTerms: false,
+  // Quarterly prepayment bonus (one extra custom motion piece) — off until confirmed.
+  showQuarterlyBonus: false,
   showTeardownOffer: true,
   showAgencySection: true,
   showPilot: true,
