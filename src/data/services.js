@@ -1,0 +1,68 @@
+// Content from the Business Strategy document — keep prices and terms exactly as approved.
+
+export const audiences = {
+  saas: {
+    id: 'saas',
+    label: 'Path A',
+    shortTitle: 'SaaS & Product',
+    cardTitle: 'For SaaS & product teams',
+    exploreLabel: 'Explore SaaS & product work',
+    cardText: 'Make your product easier to understand — demos, explainers, UI animation and launch videos.',
+    eyebrow: 'SaaS & Product Motion',
+    title: 'Turn product features into',
+    titleAccent: 'clear visual stories.',
+    intro:
+      'For SaaS founders, software companies, product marketing teams and startups that need professional product video — without building an in-house motion team.',
+    forWho: ['SaaS founders', 'Software companies', 'Product marketing teams', 'Technology brands', 'Startup teams'],
+    helps: [
+      'Explain product features visually',
+      'Make complex ideas easier to follow',
+      'Present your software professionally',
+      'Support launches and feature announcements',
+      'Build reusable product marketing assets',
+    ],
+    services: [
+      { title: 'Product Videos', text: 'Video that introduces your software and communicates what it does.' },
+      { title: 'Product Demonstrations', text: 'Show how the product works, step by step, with a clear narrative.' },
+      { title: 'UI & Product Animation', text: 'Motion design that highlights your interface, interactions and key features.' },
+      { title: 'Feature Explainers', text: 'Short, focused videos that make one feature easy to understand.' },
+      { title: 'Launch Videos', text: 'Promotional pieces for product launches, releases and announcements.' },
+      { title: 'Product Storytelling', text: 'Creative video that shows what your product does and why it matters.' },
+    ],
+    pricingNote: 'SaaS motion projects are custom-scoped — typically from $300 to $2,000+ depending on complexity.',
+    primaryCta: { label: 'Discuss your product video', projectType: 'SaaS / Product Video', engagement: 'Custom project' },
+    secondaryCta: { label: 'Request a project quote', projectType: 'Motion Design', engagement: 'Custom project' },
+  },
+  performance: {
+    id: 'performance',
+    label: 'Path B',
+    shortTitle: 'Performance & E-commerce',
+    cardTitle: 'For performance & e‑commerce',
+    exploreLabel: 'Explore performance creative',
+    cardText: 'Turn raw footage into polished ad creatives — UGC, direct-response, hooks and variations every month.',
+    eyebrow: 'Performance Creative & Video Ads',
+    title: 'Keep your creative pipeline',
+    titleAccent: 'moving.',
+    intro:
+      'For performance agencies, UGC agencies, e-commerce brands and ad teams who already have creators, footage or scripts — and need them edited into ad creatives, consistently.',
+    forWho: ['Performance agencies', 'UGC agencies', 'E-commerce brands', 'Direct-response marketers', 'Creative strategists'],
+    helps: [
+      'Turn raw footage into polished ad creatives',
+      'Produce multiple versions from existing content',
+      'Support your ongoing creative testing',
+      'Maintain a consistent production pipeline',
+      'Add editing capacity without hiring full-time',
+    ],
+    services: [
+      { title: 'UGC Ad Editing', text: 'Creator footage edited into structured, platform-native ad creatives.' },
+      { title: 'Direct-Response Ads', text: 'Ads built around a hook, clear messaging, product benefits and a call to action.' },
+      { title: 'E-commerce Video Ads', text: 'Product-focused ads for brands selling physical products online.' },
+      { title: 'Creative Variations', text: 'Alternative versions of existing creatives — different hooks, cuts and pacing.' },
+      { title: 'Creative Refreshes', text: 'New edits from footage you already have, to keep campaigns supplied.' },
+      { title: 'Short-Form Advertising', text: 'Short video creatives sized and paced for social and paid platforms.' },
+    ],
+    pricingNote: 'Most performance teams start with a $500 Paid Pilot, then move to a monthly plan.',
+    primaryCta: { label: 'Start a paid pilot', projectType: 'UGC / Performance Ads', engagement: 'Paid Pilot ($500)' },
+    secondaryCta: { label: 'Discuss monthly production', projectType: 'UGC / Performance Ads', engagement: 'Core ($2,000/mo)' },
+  },
+}
