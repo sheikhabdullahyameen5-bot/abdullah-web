@@ -158,31 +158,57 @@ function createHalftone(el, glyphSelector) {
   let hideTimer = 0
   const loop = (now) => {
     raf = 0
-    if (!visible) return
+    if (!visible) { if (!inside) settle(); return }
     draw(now)
     if (awake) raf = requestAnimationFrame(loop)
     else if (!inside && shown) { show(false); hideTimer = setTimeout(() => { if (!shown) ctx.clearRect(0, 0, w, h) }, FADE_MS + 40) }
   }
   const wake = () => { awake = true; if (!raf && visible) raf = requestAnimationFrame(loop) }
   const toLocal = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top] }
+  // A rise heading is ready once every character has landed (RiseText adds .is-done).
+  const ready = () => !el.classList.contains('rise') || el.classList.contains('is-done')
+  // If scrolling carries the heading out from under a resting cursor, end the hover
+  // right away instead of waiting for the browser's delayed pointerleave.
+  let cx = -1e5, cy = -1e5
+  const onScroll = () => {
+    const b = el.getBoundingClientRect()
+    if (cx < b.left || cx > b.right || cy < b.top || cy > b.bottom) { ctrl.leave(); settle() }
+  }
+  // Snap back to the solid heading at once (the next hover re-samples the glyphs).
+  const settle = () => {
+    cancelAnimationFrame(raf); raf = 0; awake = false
+    if (shown) { show(false); clearTimeout(hideTimer); hideTimer = setTimeout(() => { if (!shown) ctx.clearRect(0, 0, w, h) }, FADE_MS + 40) }
+  }
   const io = new IntersectionObserver(([e]) => { visible = e ? e.isIntersecting : true; if (visible && awake) wake() })
   io.observe(el)
 
-  return {
+  const ctrl = {
     enter(e) {
       inside = true; clearTimeout(hideTimer)
-      if (!shown) { layout(); draw(performance.now()); show(true) }
-      this.move(e)
+      ctrl.move(e)
     },
-    move(e) { const p = toLocal(e); px = p[0]; py = p[1]; wake() },
-    leave() { inside = false; px = -1e5; py = -1e5; wake() },
+    move(e) {
+      cx = e.clientX; cy = e.clientY
+      if (!shown) {
+        // Arm only on a real hover of a fully revealed heading: a snapshot taken while
+        // the rise reveal is still running samples half-faded glyphs (grey/missing
+        // dots), and a heading scrolled under a resting cursor (pinned Process
+        // section) is not a hover - Chrome's post-scroll pointer events carry no movement.
+        if (!inside || !ready() || (e.movementX === 0 && e.movementY === 0)) return
+        layout(); draw(performance.now()); show(true)
+        addEventListener('scroll', onScroll, { passive: true })
+      }
+      const p = toLocal(e); px = p[0]; py = p[1]; wake()
+    },
+    leave() { inside = false; px = -1e5; py = -1e5; removeEventListener('scroll', onScroll); wake() },
     down(e) {
       if (e.target.closest?.('a,button')) return
       const p = toLocal(e); ring = { x: p[0], y: p[1], t: performance.now() }; wake()
     },
     relayout() { if (shown) { layout(); wake() } },
-    destroy() { cancelAnimationFrame(raf); clearTimeout(hideTimer); io.disconnect(); canvas.remove(); el.classList.remove('ht-on') },
+    destroy() { cancelAnimationFrame(raf); clearTimeout(hideTimer); io.disconnect(); removeEventListener('scroll', onScroll); canvas.remove(); el.classList.remove('ht-on') },
   }
+  return ctrl
 }
 
 /** Attach the halftone hover to a heading. Desktop fine pointers only, never with reduced motion. */

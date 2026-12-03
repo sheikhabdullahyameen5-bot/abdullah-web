@@ -1,21 +1,28 @@
 import useInViewPause from '../bg/useInViewPause.js'
 
 /**
- * Glow Effect (ibelick-style) — a soft, slowly rotating blurred light field.
- * Used exactly once on the site (behind the closing CTA). CSS animation on the
- * compositor, paused while off-screen.
+ * Glow Effect — a soft gold light that slowly travels around a panel and breathes.
+ * Used exactly once on the site (around the inquiry form). Place it in a wrapper
+ * that matches the panel's box and radius.
+ *
+ * Each light is a box-shadow on a box the exact shape of the panel, so the halo
+ * hugs every edge at every moment. (The earlier version spun a blurred conic
+ * rectangle: a rotating non-square layer uncovers the panel's sides and corners
+ * for most of the turn, leaving a dark band around the form, worst on tall mobile
+ * forms.) Shadows are rasterised once; only opacity animates, on the compositor,
+ * paused while off-screen.
  */
-export function GlowEffect({ className = '', colors = ['#FFC204', '#C99700', '#3a2a00', '#FFD54A'], blur = 'blur-3xl', scale = 1 }) {
+const ORBIT = [[0, -1], [0.87, 0.5], [-0.87, 0.5]] // three lights 120° apart
+
+export function GlowEffect({ className = '', color = '255,194,4', deep = '201,151,0', spread = 36 }) {
   const [ref, paused] = useInViewPause()
-  const gradient = `conic-gradient(from 0deg at 50% 50%, ${colors.join(', ')}, ${colors[0]})`
   return (
     <div ref={ref} aria-hidden="true" data-paused={paused || undefined} className={`bg-fx pointer-events-none absolute inset-0 rounded-[inherit] [animation:glow-pulse_6s_ease-in-out_infinite] ${className}`}>
-      {/* The blur is painted once onto a static child; only the parent rotates on the
-          compositor. Blur is rotation-invariant, so this looks identical to blurring
-          a rotating layer — without re-running a 90px blur every frame. */}
-      <div className="absolute inset-0 rounded-[inherit] will-change-transform [animation:glow-spin_18s_linear_infinite]">
-        <div className={`absolute inset-0 rounded-[inherit] ${blur}`} style={{ background: gradient, scale }} />
-      </div>
+      <div className="absolute inset-0 rounded-[inherit]" style={{ boxShadow: `0 0 50px 2px rgba(${color},.16), 0 0 130px 12px rgba(${deep},.12)` }} />
+      {ORBIT.map(([x, y], i) => (
+        <div key={i} className="absolute inset-0 rounded-[inherit] [animation:glow-orbit_18s_ease-in-out_infinite]"
+          style={{ boxShadow: `${(x * spread).toFixed(1)}px ${(y * spread).toFixed(1)}px 110px -6px rgba(${color},.34)`, animationDelay: `${-i * 6}s` }} />
+      ))}
     </div>
   )
 }

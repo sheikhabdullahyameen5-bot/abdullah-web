@@ -123,7 +123,7 @@ export default function Contact() {
           </div>
 
           <Reveal type="up" delay={0.1} className="relative lg:col-span-8">
-            <div className="absolute -inset-6 rounded-[44px] opacity-40 sm:-inset-10"><GlowEffect blur="blur-[90px]" /></div>
+            <div className="absolute inset-0 rounded-[32px]"><GlowEffect /></div>
             <form ref={formRef} onSubmit={submit} noValidate
               className={`relative space-y-5 rounded-[32px] border bg-coal-900/95 p-6 transition-all duration-700 sm:p-10 ${flash ? 'border-gold shadow-[0_0_0_1px_#FFC204,0_0_80px_-10px_rgba(255,194,4,.6)]' : 'border-white/10'}`}>
               {state === 'sent' ? (
