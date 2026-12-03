@@ -86,19 +86,19 @@ export default function Contact() {
   )
 
   return (
-    <section id="contact" className="section noise relative overflow-x-clip lg:pb-28">
+    <section id="contact" className="section noise relative overflow-x-clip">
       <div className="shell relative">
         <div className="relative isolate mx-auto max-w-5xl text-center">
           <div className="pointer-events-none absolute -inset-x-[40%] -bottom-32 -top-40 -z-10 opacity-75 sm:-inset-x-[25%]">
             <Accretion size={0.42} />
             <div className="absolute inset-0 bg-[radial-gradient(65%_65%_at_50%_50%,transparent_55%,#000_92%)]" />
           </div>
-          <Reveal type="fade"><p className="eyebrow mb-8 justify-center">Start a conversation</p></Reveal>
+          <Reveal type="fade"><p className="eyebrow mb-6 justify-center">Start a conversation</p></Reveal>
           <RiseText halftone lines={['Have a project', 'in *mind?*']} stagger={0.035} className="h-display text-[clamp(3.2rem,10vw,9rem)]" />
-          <Reveal delay={0.35}><p className="lede mx-auto mt-8 max-w-xl">Tell me about your product, your content and how much you publish. I’ll reply with the engagement that fits — a pilot, a monthly plan or a custom quote.</p></Reveal>
+          <Reveal delay={0.35}><p className="lede mx-auto mt-6 max-w-xl">Tell me about your product, your content and how much you publish. I’ll reply with the engagement that fits — a pilot, a monthly plan or a custom quote.</p></Reveal>
         </div>
 
-        <div className="mt-20 grid gap-12 lg:grid-cols-12">
+        <div className="mt-12 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             {channels.length > 0 ? (
               <div className="space-y-3">

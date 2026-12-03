@@ -21,7 +21,7 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 
 @layer components {
   .shell { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-24 xl:px-28; }
-  .section { @apply relative py-24 sm:py-32 lg:py-40; }
+  .section { @apply relative py-16 sm:py-20 lg:py-20; }
   .eyebrow { @apply inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.28em] text-gold; }
   .eyebrow::before { content: ''; @apply h-px w-8 bg-gold/70; }
   .h-display { @apply font-display font-semibold leading-[0.92] tracking-tightest text-bone; }
@@ -151,6 +151,15 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 /* Glow Effect: CSS-driven (compositor), paused off-screen via .bg-fx[data-paused] */
 @keyframes glow-orbit { 0%,100% { opacity: 1; } 33% { opacity: .12; } 66% { opacity: .12; } }
 @keyframes glow-pulse { 0%,100% { opacity: .55; } 50% { opacity: .85; } }
+
+/* Mobile swipe rail: long card lists become one horizontal row with a peek of the
+   next card (phones only; tablets and up keep their grids). */
+@media (max-width: 639.98px) {
+  .rail { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+          margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > .rail-item { flex: 0 0 84%; scroll-snap-align: start; }
+}
 
 /* Decorative animations pause while their element is off-screen (shared observer). */
 .anim-off, .anim-off * { animation-play-state: paused !important; }

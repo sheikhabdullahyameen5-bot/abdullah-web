@@ -10,7 +10,7 @@ const wordmark = (name) => { const [first, ...rest] = name.trim().split(/\s+/); 
 export default function Footer() {
   const links = socials.filter((s) => s.url)
   return (
-    <footer className="relative overflow-hidden pt-20">
+    <footer className="relative overflow-hidden pt-14">
       <div className="shell">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -36,7 +36,7 @@ export default function Footer() {
         </div>
       </div>
       {/* Meadow-Rise wordmark */}
-      <div className="relative isolate mt-20 select-none overflow-hidden px-4 text-center" aria-hidden="true">
+      <div className="relative isolate mt-12 select-none overflow-hidden px-4 text-center" aria-hidden="true">
         <div className="edge-fade pointer-events-none absolute inset-x-0 -top-10 bottom-0 -z-10 [--edge:35%]">
           <Sparkles density={1.4} maxCount={120} />
         </div>

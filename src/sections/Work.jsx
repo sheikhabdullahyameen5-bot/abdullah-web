@@ -21,7 +21,7 @@ function Scattered({ items, onOpen }) {
   const stage = useRef(null)
   const { scrollYProgress } = useScroll({ target: stage, offset: ['start end', 'end start'] })
   return (
-    <div ref={stage} className="relative mx-auto hidden h-[880px] max-w-[1320px] lg:block">
+    <div ref={stage} className="relative mx-auto hidden h-[820px] max-w-[1320px] lg:block">
       {items.slice(0, slots.length).map((p, i) => <ScatterItem key={p.id} p={p} i={i} slot={slots[i]} progress={scrollYProgress} onOpen={onOpen} />)}
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[760px] w-[760px] -translate-x-1/2 -translate-y-1/2 opacity-70">
         <OrbitalSphere scale={0.34} />
@@ -77,7 +77,7 @@ export default function Work() {
         <div className="pointer-events-none absolute -right-24 -top-16 -z-10 h-80 w-80 opacity-60 sm:right-0"><OrbitalSphere scale={0.32} /></div>
         <Reveal type="fade"><p className="eyebrow mb-6">Selected work</p></Reveal>
         <RiseText halftone lines={['Product stories', '& *ad creatives.*']} className="h-section" />
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4">
           {sorted.slice(0, 4).map((p, i) => (
             <Reveal key={p.id} type="scale" delay={i * 0.06} className={i % 2 ? 'mt-10' : ''}>
               <button onClick={() => setOpen(p)} className="focus-ring group block w-full text-left" aria-label={`Watch ${p.title}`}>
@@ -89,13 +89,13 @@ export default function Work() {
         </div>
       </div>
 
-      <div className="shell mt-24 lg:mt-16">
+      <div className="shell mt-14 lg:mt-8">
         <Reveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <h3 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Browse by type</h3>
           <LiquidGlassTabBar size="sm" label="Filter work by category" value={cat} onChange={setCat} tabs={tabs} />
         </Reveal>
       </div>
-      <div className="mt-10">
+      <div className="mt-8">
         {visible.length ? (
           <ArcCarousel key={cat} items={visible} onOpen={setOpen} label="Portfolio"
             renderItem={(p, isActive, i) => (

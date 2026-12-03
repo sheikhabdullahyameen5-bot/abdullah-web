@@ -17,12 +17,12 @@ function Plan({ plan }) {
         <h3 className="font-display text-2xl font-semibold tracking-tight">{plan.name}</h3>
         <span className={`rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${f ? 'bg-gold text-black' : 'border border-white/15 text-white/55'}`}>{plan.badge}</span>
       </div>
-      <p className="mt-8 flex items-baseline gap-2">
+      <p className="mt-6 flex items-baseline gap-2">
         <span className={`font-display text-6xl font-semibold tracking-tightest ${f ? 'text-gold' : ''}`}>{plan.price}</span>
         <span className="text-white/45">{plan.billing}</span>
       </p>
       <p className="mt-4 min-h-[3rem] text-sm leading-relaxed text-white/60">{plan.description}</p>
-      <div className="mt-7 border-t border-white/10 pt-7">
+      <div className="mt-6 border-t border-white/10 pt-6">
         <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.2em] text-white/40">Included</p>
         <ul className="space-y-3 text-[15px]">
           {plan.includesPrevious && <li className="flex gap-3 font-semibold text-gold"><Check />{plan.includesPrevious}</li>}
@@ -30,7 +30,7 @@ function Plan({ plan }) {
         </ul>
         {plan.notes?.length > 0 && <ul className="mt-5 space-y-1.5 text-xs text-white/45">{plan.notes.map((n) => <li key={n}>— {n}</li>)}</ul>}
       </div>
-      <div className="mt-auto pt-9">
+      <div className="mt-auto pt-7">
         {f ? <ShinyButton cta={plan.cta} className="w-full" size="lg" /> : <LiquidGlassButton cta={plan.cta} className="w-full" size="lg" />}
       </div>
     </article>
@@ -49,7 +49,7 @@ export default function Pricing() {
 
         {settings.showPilot && pilot && (
           <Reveal type="scale">
-            <article className="glass glass-flat relative grid gap-10 overflow-hidden rounded-[32px] p-7 sm:p-10 lg:grid-cols-12 lg:p-12">
+            <article className="glass glass-flat relative grid gap-8 overflow-hidden rounded-[32px] p-6 sm:p-9 lg:grid-cols-12 lg:p-10">
               <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-gold/10 blur-[90px]" />
               <div className="relative lg:col-span-5">
                 <span className="rounded-full border border-gold/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">{pilot.badge}</span>
@@ -78,7 +78,7 @@ export default function Pricing() {
           </Reveal>
         )}
 
-        <Reveal className="mb-8 mt-24 flex items-end justify-between gap-6">
+        <Reveal className="mb-6 mt-14 flex items-end justify-between gap-6 lg:mt-16">
           <h3 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Monthly production</h3>
           <p className="hidden text-sm text-white/40 sm:block">Billed monthly in advance</p>
         </Reveal>
@@ -87,10 +87,10 @@ export default function Pricing() {
         </div>
 
         {growthDifference?.items?.length > 0 && (
-          <Reveal className="mt-12">
+          <Reveal className="mt-8">
             <div className="rounded-[30px] border border-white/10 p-7 sm:p-10">
-              <p className="mb-8 text-[11px] font-medium uppercase tracking-[0.22em] text-white/45">{growthDifference.title}</p>
-              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.22em] text-white/45">{growthDifference.title}</p>
+              <div className="grid grid-cols-2 gap-x-5 gap-y-6 lg:grid-cols-4 lg:gap-8">
                 {growthDifference.items.map((it, i) => (
                   <div key={it.title}><span className="font-mono text-xs text-gold">+0{i + 1}</span><h4 className="mt-2 font-semibold">{it.title}</h4><p className="mt-1.5 text-sm leading-relaxed text-white/55">{it.text}</p></div>
                 ))}
@@ -114,9 +114,9 @@ export default function Pricing() {
         )}
 
         {settings.showRetainerTerms && (
-          <div className="mt-20">
+          <div className="mt-14">
             <Reveal><p className="mb-8 text-[11px] font-medium uppercase tracking-[0.22em] text-white/45">How monthly plans work</p></Reveal>
-            <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
               {terms.map((t, i) => (
                 <Reveal key={t.title} delay={(i % 3) * 0.06} className="border-t border-white/10 pt-5">
                   <dt className="font-semibold">{t.title}</dt><dd className="mt-1.5 text-sm leading-relaxed text-white/55">{t.text}</dd>

@@ -14,12 +14,12 @@ export default function Agency() {
       {settings.showAgencySection && <FloatingPaths edge={0.2} className="-z-10 !bottom-auto h-[900px] opacity-90" />}
       <div className="shell">
         {settings.showAgencySection && (
-          <div className="grid gap-14 lg:grid-cols-12">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
               <Reveal type="fade"><p className="eyebrow mb-6">{agency.eyebrow}</p></Reveal>
               <RiseText halftone lines={[agency.title, `*${agency.titleAccent}*`]} className="h-section" />
-              <Reveal delay={0.2}><p className="lede mt-7 max-w-xl">{agency.text}</p></Reveal>
-              <Reveal delay={0.3} className="mt-10"><ShinyButton cta={agency.cta} size="lg" /></Reveal>
+              <Reveal delay={0.2}><p className="lede mt-6 max-w-xl">{agency.text}</p></Reveal>
+              <Reveal delay={0.3} className="mt-8"><ShinyButton cta={agency.cta} size="lg" /></Reveal>
             </div>
             <div className="space-y-6 lg:col-span-5 lg:pt-16">
               <Reveal type="right">
@@ -36,8 +36,8 @@ export default function Agency() {
         )}
 
         {settings.showTeardownOffer && (
-          <Reveal type="clip" duration={1.2} className={settings.showAgencySection ? 'mt-28' : ''}>
-            <div className="noise relative isolate overflow-hidden rounded-[32px] border border-gold/25 bg-[linear-gradient(120deg,rgba(255,194,4,.14),#0a0a0a_45%,#0a0a0a)] p-8 sm:p-14">
+          <Reveal type="clip" duration={1.2} className={settings.showAgencySection ? 'mt-16' : ''}>
+            <div className="noise relative isolate overflow-hidden rounded-[32px] border border-gold/25 bg-[linear-gradient(120deg,rgba(255,194,4,.14),#0a0a0a_45%,#0a0a0a)] p-8 sm:p-12">
               <AnimatedGradient className="-z-10 mix-blend-screen" strength={0.9} speed={22} />
               <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
                 <div>

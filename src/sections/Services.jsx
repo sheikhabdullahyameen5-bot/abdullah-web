@@ -6,7 +6,7 @@ import { GhostButton } from '../components/ui/Buttons.jsx'
 import TopologyField from '../components/bg/TopologyField.jsx'
 
 // Varied bento spans so the grid never reads as a row of identical cards.
-const spans = ['lg:col-span-4 lg:row-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-6']
+const spans = ['lg:col-span-4 lg:row-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2']
 
 /** Decorative edit timeline in the glassy-dashboard language (no data, purely visual). */
 function Timeline() {
@@ -28,23 +28,24 @@ function Timeline() {
 
 function Group({ a, flip }) {
   return (
-    <div className="mt-20 first:mt-0">
-      <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div className="mt-14 first:mt-0 lg:mt-16">
+      <Reveal className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-gold">{a.label}</p>
           <h3 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">{a.eyebrow}</h3>
+          <p className="mt-2 text-xs text-white/40 sm:hidden">Swipe to see all {a.services.length} →</p>
         </div>
         <GhostButton cta={a.primaryCta} />
       </Reveal>
-      <div className={`grid gap-4 sm:grid-cols-2 lg:auto-rows-[minmax(190px,auto)] lg:grid-cols-6 ${flip ? '[direction:rtl]' : ''}`}>
+      <div className={`rail sm:grid sm:grid-cols-2 sm:gap-4 lg:auto-rows-[minmax(170px,auto)] lg:grid-cols-6 ${flip ? 'lg:[direction:rtl]' : ''}`}>
         {a.services.map((s, i) => (
-          <Reveal key={s.title} type={i === 0 ? 'scale' : 'up'} delay={(i % 3) * 0.07} className={`${spans[i] || ''} [direction:ltr]`}>
-            <SpotlightCard className={`flex h-full flex-col justify-between p-7 ${i === 0 ? 'lg:p-10' : ''}`}>
+          <Reveal key={s.title} type={i === 0 ? 'scale' : 'up'} delay={(i % 3) * 0.07} className={`rail-item ${spans[i] || ''} [direction:ltr]`}>
+            <SpotlightCard className={`flex h-full flex-col justify-between p-6 sm:p-7 ${i === 0 ? 'lg:p-9' : ''}`}>
               <div className="flex items-start justify-between gap-4">
                 <span className="font-mono text-xs text-white/35">{String(i + 1).padStart(2, '0')}</span>
               </div>
               {i === 0 && <Timeline />}
-              <div className={i === 0 ? 'mt-10' : 'mt-10'}>
+              <div className="mt-6 sm:mt-8">
                 <h4 className={`font-display font-semibold tracking-tight ${i === 0 ? 'text-4xl sm:text-5xl' : 'text-2xl'}`}>{s.title}</h4>
                 <p className={`mt-3 leading-relaxed text-white/55 ${i === 0 ? 'max-w-md text-lg' : 'text-sm'}`}>{s.text}</p>
               </div>

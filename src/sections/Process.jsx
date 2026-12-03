@@ -15,7 +15,7 @@ function StageCard({ s, i, total, active = true }) {
         <span className="rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-gold">{s.tag}</span>
         <span className="font-mono text-xs text-white/40">Stage {i + 1}/{total}</span>
       </div>
-      <p className="relative mt-auto pt-16 font-display text-[5.5rem] font-semibold leading-none tracking-tightest text-stroke">{String(i + 1).padStart(2, '0')}</p>
+      <p className="relative mt-auto pt-10 font-display sm:pt-14 text-[5.5rem] font-semibold leading-none tracking-tightest text-stroke">{String(i + 1).padStart(2, '0')}</p>
       <h3 className="relative mt-4 font-display text-3xl font-semibold tracking-tight">{s.title}</h3>
       <p className="relative mt-3 leading-relaxed text-white/60">{s.text}</p>
       <div className="relative mt-8 flex gap-1.5" aria-hidden="true">
@@ -36,21 +36,21 @@ export default function Process() {
 
   if (desktop && !reduce) {
     return (
-      <section id="process" ref={ref} className="relative" style={{ height: `${process.length * 70}vh` }}>
+      <section id="process" ref={ref} className="relative" style={{ height: `${process.length * 40}vh` }}>
         <div className="sticky top-0 isolate flex h-screen flex-col justify-center overflow-hidden">
           <div className="edge-fade pointer-events-none absolute inset-0 -z-10 overflow-hidden [--edge:22%]">
             <AnimatedGradient speed={34} />
             <DataRain className="opacity-60" />
           </div>
           <div className="shell">
-            <SectionHeader eyebrow="How it works" title={['Organised,', '*not complicated.*']} className="!mb-12" />
+            <SectionHeader eyebrow="How it works" title={['Organised,', '*not complicated.*']} className="!mb-10" />
           </div>
           <div className="pl-[max(6rem,calc((100vw-1320px)/2+7rem))]">
             <motion.div style={{ x, width: `${process.length * 30}vw` }} className="flex gap-6">
-              {process.map((s, i) => <div key={s.title} className="h-[440px] flex-1"><StageCard s={s} i={i} total={process.length} /></div>)}
+              {process.map((s, i) => <div key={s.title} className="h-[420px] flex-1"><StageCard s={s} i={i} total={process.length} /></div>)}
             </motion.div>
           </div>
-          <div className="shell mt-12">
+          <div className="shell mt-10">
             <div className="h-px w-full bg-white/10"><motion.div style={{ width: bar }} className="h-px bg-gold" /></div>
           </div>
         </div>
@@ -66,8 +66,9 @@ export default function Process() {
       </div>
       <div className="shell">
         <SectionHeader eyebrow="How it works" title={['Organised,', '*not complicated.*']} />
-        <div className="grid gap-4 sm:grid-cols-2">
-          {process.map((s, i) => <Reveal key={s.title} type="up" delay={(i % 2) * 0.08} className={i === process.length - 1 ? 'sm:col-span-2' : ''}><StageCard s={s} i={i} total={process.length} /></Reveal>)}
+        <p className="-mt-6 mb-5 text-xs text-white/40 sm:hidden">Swipe through all {process.length} stages →</p>
+        <div className="rail sm:grid sm:grid-cols-2 sm:gap-4">
+          {process.map((s, i) => <Reveal key={s.title} type="up" delay={(i % 2) * 0.08} className={`rail-item ${i === process.length - 1 ? 'sm:col-span-2' : ''}`}><StageCard s={s} i={i} total={process.length} /></Reveal>)}
         </div>
       </div>
     </section>

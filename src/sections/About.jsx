@@ -45,7 +45,7 @@ export default function About() {
           ))}
         </p>
 
-        <div className="mt-24 grid gap-14 lg:grid-cols-12">
+        <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="space-y-6 lg:col-span-5">
             {about.portrait && (
               <Reveal type="clip"><img src={about.portrait} alt={`Portrait of ${about.statement ? 'the founder' : ''}`} loading="lazy" className="mb-4 aspect-[4/5] w-full max-w-sm rounded-[28px] object-cover" /></Reveal>
@@ -60,7 +60,7 @@ export default function About() {
               <Reveal key={p.title} type="scale" delay={i * 0.08} className={i % 2 ? 'sm:translate-y-10' : ''}>
                 <SpotlightCard className="h-full p-7">
                   <span className="font-mono text-xs text-gold">0{i + 1}</span>
-                  <h3 className="mt-8 font-display text-2xl font-semibold tracking-tight">{p.title}</h3>
+                  <h3 className="mt-6 font-display text-2xl font-semibold tracking-tight">{p.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-white/55">{p.text}</p>
                 </SpotlightCard>
               </Reveal>
