@@ -59,6 +59,27 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
 - redesign-v2 approved and fast-forward merged into main; GitHub Pages deploys main automatically (.github/workflows/deploy.yml).
 - Live: https://sheikhabdullahyameen5-bot.github.io/abdullah-web/
 
+## Refinement v3 (branch refine-v3) — complete
+- Inquiry form dark band: root cause was GlowEffect spinning a blurred conic *rectangle*;
+  a rotating non-square layer uncovers the form's sides/corners for most of the turn
+  (measured edge luminance 1–5/255 at many angles, worst on tall mobile forms), plus a
+  near-black conic stop. Now: blurred copies of the form's own shape (base + two
+  corner lights trading places by opacity). Focus ring unchanged.
+- "Organised, not complicated." fading: the halftone hover armed while the rise reveal
+  was still running (snapshot of half-faded glyphs → grey/missing dots while the real
+  text was hidden), triggered by the pinned heading sliding under a resting cursor.
+  Now arms only after `.is-done` and on real pointer movement; scrolling the heading
+  away ends the hover at once (src/lib/halftone.js).
+- Compaction: section padding 160→80 (lg) / 96→64 (mobile), tighter headers and inner
+  gaps, Services bento 4→3 rows per group, Process pin 70vh→40vh per stage, mobile
+  swipe rails for Services groups and Process stages (.rail). Desktop 19143→15565px
+  (−18.7%), mobile 22875→17666px (−22.8%). No content removed, no fonts reduced.
+- Hero 3D: src/components/fx/LiquidOrb.jsx + liquidOrbShader.js — raymarched liquid-glass
+  orb (WebGL1, no dependencies). Placement solved from measured text boxes
+  (`data-orb-avoid`, h1 words), may tuck behind `data-orb-behind` (showreel). Renders
+  only while moving; sleeps when idle, off-screen or hidden; reduced motion = one still
+  frame; CSS fallback without WebGL.
+
 ## Workflow for future changes
 1. Branch from main (e.g. `feature/<name>`), never commit straight to main.
 2. Build a review preview (`VITE_SHOW_PLACEHOLDERS=true npm run build`) and test at 1920/1440/1024/768/390/375.

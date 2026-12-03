@@ -149,7 +149,7 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 .cursor-root.is-down .cursor-ring { transform: translate(-50%, -50%) scale(.85); }
 
 /* Glow Effect: CSS-driven (compositor), paused off-screen via .bg-fx[data-paused] */
-@keyframes glow-orbit { 0%,100% { opacity: 1; } 33% { opacity: .12; } 66% { opacity: .12; } }
+@keyframes glow-orbit { 0%,100% { opacity: 1; } 50% { opacity: .1; } }
 @keyframes glow-pulse { 0%,100% { opacity: .55; } 50% { opacity: .85; } }
 
 /* Mobile swipe rail: long card lists become one horizontal row with a peek of the

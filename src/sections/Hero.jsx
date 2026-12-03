@@ -5,6 +5,7 @@ import { hero, marquee } from '../data/hero.js'
 import { audiences } from '../data/services.js'
 import { openContact, scrollToId } from '../lib/scroll.js'
 import ChromeArcs from '../components/fx/ChromeArcs.jsx'
+import LiquidOrb from '../components/fx/LiquidOrb.jsx'
 import RiseText from '../components/ui/RiseText.jsx'
 import { LiquidGlassButton, ShinyButton } from '../components/ui/Buttons.jsx'
 import MediaFrame from '../components/ui/MediaFrame.jsx'
@@ -18,6 +19,7 @@ export default function Hero({ ready }) {
   const [open, setOpen] = useState(false)
   const [marqueeRef, marqueePaused] = useInViewPause()
   const pingRef = useRef(null)
+  const heroRef = useRef(null)
   useEffect(() => pauseWhenHidden(pingRef.current), [])
   const { scrollY } = useScroll()
   const frameY = useTransform(scrollY, [0, 800], [0, -80])
@@ -25,27 +27,28 @@ export default function Hero({ ready }) {
   const reel = { title: 'Showreel', category: 'Showreel', aspect: 'wide', video: hero.showreel.video, poster: hero.showreel.poster, placeholder: !hero.showreel.video && !hero.showreel.poster }
 
   return (
-    <section id="top" className="noise relative flex min-h-[100svh] flex-col overflow-hidden pt-28 sm:pt-32">
+    <section id="top" ref={heroRef} className="noise relative flex min-h-[100svh] flex-col overflow-hidden pt-28 sm:pt-32">
       <ChromeArcs />
+      <LiquidOrb containerRef={heroRef} ready={ready} />
       <motion.div style={{ opacity: fadeOut }} className="shell relative z-10 flex flex-1 flex-col">
         {hero.availability && (
-          <motion.div ref={pingRef} {...fade(ready, 0.05)} className="glass mb-8 inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-2">
+          <motion.div ref={pingRef} data-orb-avoid {...fade(ready, 0.05)} className="glass mb-8 inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-2">
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold/70" /><span className="relative h-2 w-2 rounded-full bg-gold" /></span>
             <span className="text-xs text-white/75">{hero.availability}</span>
           </motion.div>
         )}
-        <motion.p {...fade(ready, 0.1)} className="eyebrow mb-7">{hero.eyebrow}</motion.p>
+        <motion.p data-orb-avoid {...fade(ready, 0.1)} className="eyebrow mb-7">{hero.eyebrow}</motion.p>
         <RiseText as="h1" halftone lines={hero.lines} play={ready} delay={0.12} stagger={0.017}
           className="h-display text-[clamp(3rem,8.2vw,8.25rem)]" />
 
         <div className="mt-10 grid flex-1 items-end gap-12 pb-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <motion.p {...fade(ready, 0.55)} className="lede max-w-md">{hero.description}</motion.p>
-            <motion.div {...fade(ready, 0.65)} className="mt-9 flex flex-wrap gap-3">
+            <motion.p data-orb-avoid {...fade(ready, 0.55)} className="lede max-w-md">{hero.description}</motion.p>
+            <motion.div data-orb-avoid {...fade(ready, 0.65)} className="mt-9 flex flex-wrap gap-3">
               <ShinyButton onClick={() => openContact({})} size="lg">{hero.primaryCta.label}</ShinyButton>
               <LiquidGlassButton cta={hero.secondaryCta} size="lg" />
             </motion.div>
-            <motion.div {...fade(ready, 0.75)} className="mt-9 flex flex-col gap-3 text-sm">
+            <motion.div data-orb-avoid {...fade(ready, 0.75)} className="mt-9 flex flex-col gap-3 text-sm">
               {[audiences.saas, audiences.performance].map((a) => (
                 <a key={a.id} href="#paths" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('paths:select', { detail: a.id })); scrollToId('paths') }}
                   className="group -my-2 inline-flex items-center gap-3 py-2 text-white/55 transition hover:text-bone">
@@ -55,7 +58,7 @@ export default function Hero({ ready }) {
             </motion.div>
           </div>
 
-          <motion.div style={{ y: frameY }} className="lg:col-span-6 lg:col-start-7">
+          <motion.div data-orb-behind style={{ y: frameY }} className="lg:col-span-6 lg:col-start-7">
             <motion.button initial={{ opacity: 0, scale: 0.94, rotate: -2 }} animate={ready ? { opacity: 1, scale: 1, rotate: -1.5 } : {}}
               transition={{ duration: 1.2, delay: 0.45, ease: [0.16, 1, 0.3, 1] }} whileHover={{ rotate: 0, scale: 1.015 }}
               onClick={() => setOpen(true)} aria-label="Play showreel" data-magnetic
