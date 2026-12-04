@@ -80,6 +80,17 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
   only while moving; sleeps when idle, off-screen or hidden; reduced motion = one still
   frame; CSS fallback without WebGL.
 
+## AI assistant + copy updates (branch feature/chatbot) — built, awaiting backend + approval
+- Chat widget (src/components/chat/ChatWidget.jsx, src/lib/chat.js): bottom-right launcher,
+  panel on desktop/tablet, full-screen sheet on phones; streaming replies, suggestions,
+  contact hand-off button that pre-fills the form, retry, new chat, session persistence.
+- Backend: chat-worker/ (Cloudflare Worker, Claude via the official SDK). Knowledge is built
+  from src/data/*. Setup steps: chat-worker/README.md. Owner settings: src/data/assistant.js.
+- Hidden on the live site until assistant.endpoint is set; review builds show "not connected".
+- Contact form: "Company or Brand (Optional)", "Custom" added to monthly needs and budget.
+- Hero headline: "Built to Capture Attention. Designed to Drive Results." (two lines on
+  desktop, h1 clamp 3rem–6.5rem so the CTAs stay above the fold).
+
 ## Workflow for future changes
 1. Branch from main (e.g. `feature/<name>`), never commit straight to main.
 2. Build a review preview (`VITE_SHOW_PLACEHOLDERS=true npm run build`) and test at 1920/1440/1024/768/390/375.

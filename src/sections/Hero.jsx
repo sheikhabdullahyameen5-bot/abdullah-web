@@ -39,7 +39,7 @@ export default function Hero({ ready }) {
         )}
         <motion.p data-orb-avoid {...fade(ready, 0.1)} className="eyebrow mb-7">{hero.eyebrow}</motion.p>
         <RiseText as="h1" halftone lines={hero.lines} play={ready} delay={0.12} stagger={0.017}
-          className="h-display text-[clamp(3rem,8.2vw,8.25rem)]" />
+          className="h-display text-[clamp(3rem,7.2vw,6.5rem)]" />
 
         <div className="mt-10 grid flex-1 items-end gap-12 pb-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">

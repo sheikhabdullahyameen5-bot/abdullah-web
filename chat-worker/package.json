@@ -1,0 +1,16 @@
+{
+  "name": "abdullah-chat-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "prompt": "node -e \"import('./src/knowledge.js').then(m => console.log(m.buildSystemPrompt()))\""
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}
