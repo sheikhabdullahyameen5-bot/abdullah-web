@@ -1,23 +1,25 @@
 /**
- * Chat backend for the website's AI assistant (Cloudflare Worker).
+ * Chat backend for the website's AI assistant (Cloudflare Worker, Google Gemini).
  *
  * POST /chat   { messages: [{ role: 'user' | 'assistant', content: string }, ...] }
  *   -> text/event-stream of JSON lines: {t:'delta',text} … then {t:'done'} | {t:'refusal'} | {t:'error',message}
- * GET  /health -> { ok, configured }
+ * GET  /health -> { ok, configured, model }
  *
- * The Anthropic API key lives only here, as a Worker secret (ANTHROPIC_API_KEY).
+ * The Gemini API key lives only here, as an encrypted Worker secret (GEMINI_API_KEY).
  * Requests are accepted only from ALLOWED_ORIGINS, size-limited, and rate-limited
- * per visitor IP when the CHAT_LIMITER binding is configured (see wrangler.toml).
+ * per visitor IP (CHAT_LIMITER binding, see wrangler.toml).
+ *
+ * Free tier only: both models below are free-tier models. If the main model's free
+ * daily quota is used up (HTTP 429) before any text was sent, the reply is retried
+ * once on the fallback model — also a free-tier model. There is no paid fallback.
  */
-import Anthropic from '@anthropic-ai/sdk'
+import { ApiError, GoogleGenAI, ThinkingLevel } from '@google/genai'
 import { buildSystemPrompt } from './knowledge.js'
 
 const SYSTEM = buildSystemPrompt()
 const MAX_MESSAGES = 24
 const MAX_CHARS_PER_MESSAGE = 2000
 const MAX_TOTAL_CHARS = 16000
-// Models that accept server-side refusal fallbacks (`fallbacks: "default"`).
-const FALLBACK_MODELS = new Set(['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-fable-5-2', 'claude-fable-5-1'])
 
 const json = (body, status, headers) => new Response(JSON.stringify(body), { status, headers: { ...headers, 'Content-Type': 'application/json' } })
 
@@ -48,16 +50,20 @@ function validate(body) {
   return null
 }
 
+const LEVELS = { minimal: ThinkingLevel.MINIMAL, low: ThinkingLevel.LOW, medium: ThinkingLevel.MEDIUM, high: ThinkingLevel.HIGH }
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url)
     const cors = corsHeaders(request, env)
+    const model = env.GEMINI_MODEL || 'gemini-3.8-flash'
+    const fallbackModel = env.GEMINI_FALLBACK_MODEL || ''
 
     if (request.method === 'OPTIONS') return new Response(null, { status: cors.ok ? 204 : 403, headers: cors.headers })
-    if (url.pathname === '/health') return json({ ok: true, configured: !!env.ANTHROPIC_API_KEY }, 200, cors.headers)
+    if (url.pathname === '/health') return json({ ok: true, configured: !!env.GEMINI_API_KEY, model }, 200, cors.headers)
     if (url.pathname !== '/chat' || request.method !== 'POST') return json({ error: 'Not found' }, 404, cors.headers)
     if (!cors.ok) return json({ error: 'Origin not allowed' }, 403, cors.headers)
-    if (!env.ANTHROPIC_API_KEY) return json({ error: 'The assistant is not configured yet.' }, 503, cors.headers)
+    if (!env.GEMINI_API_KEY) return json({ error: 'The assistant is not configured yet.' }, 503, cors.headers)
 
     if (env.CHAT_LIMITER) {
       const ip = request.headers.get('CF-Connecting-IP') || 'unknown'
@@ -70,17 +76,13 @@ export default {
     const problem = validate(body)
     if (problem) return json({ error: problem }, 400, cors.headers)
 
-    const model = env.CHAT_MODEL || 'claude-opus-5-5'
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) })
-    const params = {
-      model,
-      max_tokens: 2048,
-      output_config: { effort: env.CHAT_EFFORT || 'low' }, // conversational answers; raise if replies feel shallow
-      system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
-      messages: body.messages.map((m) => ({ role: m.role, content: m.content.trim() })),
+    const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY, ...(env.GEMINI_BASE_URL ? { httpOptions: { baseUrl: env.GEMINI_BASE_URL } } : {}) })
+    const contents = body.messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content.trim() }] }))
+    const config = {
+      systemInstruction: SYSTEM,
+      maxOutputTokens: 2048,
+      thinkingConfig: { thinkingLevel: LEVELS[env.GEMINI_THINKING] || ThinkingLevel.LOW }, // quick, conversational replies
     }
-    // Opt into server-side refusal fallbacks where the model supports them.
-    if (FALLBACK_MODELS.has(model)) Object.assign(params, { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' })
 
     const { readable, writable } = new TransformStream()
     const writer = writable.getWriter()
@@ -88,20 +90,35 @@ export default {
     const send = (obj) => writer.write(enc.encode(`data: ${JSON.stringify(obj)}\n\n`))
 
     const run = (async () => {
-      try {
-        const stream = client.beta.messages.stream(params)
-        for await (const event of stream) {
-          // A mid-stream fallback continues the same answer on the fallback model, so text simply keeps flowing.
-          if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') await send({ t: 'delta', text: event.delta.text })
+      let sentText = false
+      const attempt = async (name) => {
+        const stream = await ai.models.generateContentStream({ model: name, contents, config })
+        let blocked = false
+        for await (const chunk of stream) {
+          if (chunk.promptFeedback?.blockReason) blocked = true
+          const cand = chunk.candidates?.[0]
+          if (cand?.finishReason === 'SAFETY' || cand?.finishReason === 'PROHIBITED_CONTENT' || cand?.finishReason === 'BLOCKLIST') blocked = true
+          const text = (cand?.content?.parts || []).filter((p) => p.text && !p.thought).map((p) => p.text).join('')
+          if (text) { sentText = true; await send({ t: 'delta', text }) }
         }
-        const final = await stream.finalMessage()
-        await send({ t: final.stop_reason === 'refusal' ? 'refusal' : 'done' })
+        return blocked
+      }
+      try {
+        let blocked
+        try {
+          blocked = await attempt(model)
+        } catch (err) {
+          // Free daily quota of the main model used up: retry once on the free fallback model.
+          if (fallbackModel && !sentText && err instanceof ApiError && err.status === 429) blocked = await attempt(fallbackModel)
+          else throw err
+        }
+        await send({ t: blocked ? 'refusal' : sentText ? 'done' : 'error', ...(sentText || blocked ? {} : { message: 'The assistant didn’t return an answer. Please try again.' }) })
       } catch (err) {
         let message = 'The assistant is unavailable right now. Please use the inquiry form instead.'
-        if (err instanceof Anthropic.RateLimitError) message = 'The assistant is busy right now — please try again in a minute.'
-        else if (err instanceof Anthropic.AuthenticationError) console.error('Anthropic authentication failed — check the ANTHROPIC_API_KEY secret')
-        else if (err instanceof Anthropic.APIError) console.error(`Anthropic API error ${err.status}: ${err.message}`)
-        else console.error('Chat stream failed:', err)
+        if (err instanceof ApiError) {
+          if (err.status === 429) message = 'The assistant is busy right now — please try again in a minute.'
+          console.error(`Gemini API error ${err.status}`) // status only: never log request bodies or keys
+        } else console.error('Chat stream failed:', err?.name || 'unknown error')
         await send({ t: 'error', message }).catch(() => {})
       } finally {
         await writer.close().catch(() => {})

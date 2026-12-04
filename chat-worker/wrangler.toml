@@ -7,9 +7,12 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 # Sites allowed to call this backend (comma-separated, no trailing slash).
 ALLOWED_ORIGINS = "https://sheikhabdullahyameen5-bot.github.io,http://localhost:5173,http://localhost:4173"
-# Claude model and effort. Low effort keeps chat replies fast; raise to "medium" if answers feel thin.
-CHAT_MODEL = "claude-opus-5-5"
-CHAT_EFFORT = "low"
+# Gemini models — both are on Google's free tier (no billing needed). The fallback is used
+# only when the main model's free daily quota is used up.
+GEMINI_MODEL = "gemini-3.8-flash"
+GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite"
+# Thinking depth: low keeps replies fast (minimal | low | medium | high).
+GEMINI_THINKING = "low"
 
 # Per-visitor rate limit: 12 messages per minute per IP.
 [[ratelimits]]
