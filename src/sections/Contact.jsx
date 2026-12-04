@@ -143,7 +143,7 @@ export default function Contact() {
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field id="f-name" label="Name" required error={errors.name}><input {...aria('name')} className={fieldCls('name')} value={form.name} onChange={set('name')} placeholder="Your name" autoComplete="name" /></Field>
                     <Field id="f-email" label="Work email" required error={errors.email}><input {...aria('email')} type="email" className={fieldCls('email')} value={form.email} onChange={set('email')} placeholder="you@company.com" autoComplete="email" /></Field>
-                    <Field id="f-company" label="Company or brand"><input {...aria('company')} className="field" value={form.company} onChange={set('company')} placeholder="Company name" autoComplete="organization" /></Field>
+                    <Field id="f-company" label="Company or Brand (Optional)"><input {...aria('company')} className="field" value={form.company} onChange={set('company')} placeholder="Company name" autoComplete="organization" /></Field>
                     <Field id="f-website" label="Website or social profile"><input {...aria('website')} className="field" value={form.website} onChange={set('website')} placeholder="https://" inputMode="url" /></Field>
                     <Field id="f-projectType" label="Type of project" required error={errors.projectType}><Select k="projectType" options={contactForm.projectTypes} placeholder="Choose one…" /></Field>
                     <Field id="f-engagement" label="Interested in"><Select k="engagement" options={contactForm.engagements} /></Field>

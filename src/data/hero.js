@@ -1,7 +1,7 @@
 export const hero = {
   eyebrow: 'Video & motion design studio',
   // Each line animates in. Words wrapped in *asterisks* render in the accent serif.
-  lines: ['Creative production', 'for *products*', '& *performance.*'],
+  lines: ['Built to Capture *Attention.*', 'Designed to Drive *Results.*'],
   description:
     'Product videos and motion design for SaaS teams. Ad creatives for performance agencies and e-commerce brands — produced every month on a clear scope and an agreed schedule.',
   primaryCta: { label: 'Discuss your project' },
