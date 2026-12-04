@@ -13,7 +13,7 @@ export const brand = {
 }
 
 export const contact = {
-  // PLACEHOLDER — add your professional Gmail here, e.g. 'abdullah.sheikh.video@gmail.com'.
+  // PLACEHOLDER — add your professional Gmail here, e.g. 'sheikhabdullahyameen5@gmail.com'.
   // While empty, the email card is hidden and the form stays disabled (it never sends to a fake address).
   // When set, the form opens the visitor's email app addressed to you (mailto), unless formEndpoint is set.
   email: '',

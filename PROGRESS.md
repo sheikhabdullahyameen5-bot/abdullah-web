@@ -91,7 +91,11 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
 - Hero headline: "Built to Capture Attention. Designed to Drive Results." (two lines on
   desktop, h1 clamp 3rem–6.5rem so the CTAs stay above the fold).
 
-## Final completion (branch final-completion) — built and tested, awaiting deploy approval
+## Final completion (branch final-completion, PR #2) — reviewed, NOT merged or deployed yet
+Status: draft PR #2 into main. Visual review and final code review approved; waiting for the owner's
+explicit approval to mark it ready and merge (merging to main publishes the site via GitHub Pages).
+The chat Worker is deployed separately and has NOT been redeployed with the new services / payment facts.
+The contact email in src/data/brand.js is still empty, so the inquiry form shows "Inquiries opening soon".
 - Portfolio: 7 categories in order (SaaS, Talking-Head, Documentary, Long-Form, Reels, Intros / Outros,
   Music & Social); category grid with footage-shaped cards (16:9 / 9:16 / 1:1), hover previews, video modal.
   17 replaceable placeholders — guide at top of src/data/projects.js and in public/media/README.md.
@@ -100,6 +104,11 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
 - Payment: Payoneer / bank transfer note in FAQ and chatbot facts; no payment gateway.
 - SEO: new title/description, OG + Twitter image (public/media/brand/og.jpg), PNG + Apple icons, manifest,
   sitemap, JSON-LD with sameAs profiles, alt text fixes. Heading structure verified (one h1).
+- Mobile polish (85f567d): single-line "Coming soon" badge on small thumbnails, two-line titles in
+  "Who it's for", category tabs auto-scroll the selected tab into view with a subtle right-edge fade.
+- Work section fix (7b5547b): the bottom-pinned wave background is excluded from Chrome scroll anchoring,
+  so the tab bar no longer jumps when switching categories.
+- Still needed from the owner: real portfolio media (replace placeholders) and the Gmail address.
 
 ## Workflow for future changes
 1. Branch from main (e.g. `feature/<name>`), never commit straight to main.
