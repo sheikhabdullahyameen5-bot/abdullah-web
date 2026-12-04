@@ -95,7 +95,9 @@ export default function Work() {
 
   return (
     <section id="work" className="section isolate overflow-hidden">
-      <WaveBackground className="edge-fade-top -z-10 opacity-90" />
+      {/* overflow-anchor: none — this layer is pinned to the section's bottom, so Chrome must not use it
+          as the scroll anchor, or the page jumps when the category grid changes height. */}
+      <WaveBackground className="edge-fade-top -z-10 opacity-90 [overflow-anchor:none]" />
       <Scattered items={sorted} onOpen={setOpen} />
 
       {/* Mobile / tablet composition */}
