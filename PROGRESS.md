@@ -57,7 +57,8 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
 
 ## Published
 - redesign-v2 approved and fast-forward merged into main; GitHub Pages deploys main automatically (.github/workflows/deploy.yml).
-- Live: https://sheikhabdullahyameen5-bot.github.io/abdullah-web/
+- Live (primary, Cloudflare Pages): https://sheikhcreative.pages.dev/
+- Mirror (GitHub Pages, still deployed from main): https://sheikhabdullahyameen5-bot.github.io/abdullah-web/
 
 ## Refinement v3 (branch refine-v3) — complete
 - Inquiry form dark band: root cause was GlowEffect spinning a blurred conic *rectangle*;
