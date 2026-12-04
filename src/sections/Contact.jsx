@@ -104,7 +104,7 @@ export default function Contact() {
         </div>
 
         <div className="mt-12 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
+          <div className="min-w-0 lg:col-span-4">
             <Reveal type="left" className="space-y-5 text-white/55">
               <p className="text-lg leading-relaxed">Use the form to share your project. Every inquiry is read personally.</p>
               <ul className="space-y-3 text-sm">
@@ -117,7 +117,7 @@ export default function Contact() {
                   <Reveal key={c.label} type="left" delay={i * 0.08}>
                     <a href={c.href} target={c.label === 'Email' ? undefined : '_blank'} rel={c.label === 'Email' ? undefined : 'noopener noreferrer'} data-magnetic className="focus-ring glass group flex items-center gap-4 rounded-2xl p-4 transition hover:border-gold/50">
                       <span className="grid h-11 w-11 flex-none place-items-center rounded-xl bg-gold/10 text-gold transition group-hover:bg-gold group-hover:text-black"><Icon name={c.icon} /></span>
-                      <span className="min-w-0"><span className="block text-xs text-white/45">{c.label}</span><span className="block truncate text-sm">{c.value}</span></span>
+                      <span className="min-w-0"><span className="block text-xs text-white/45">{c.label}</span><span className={`block text-sm ${c.label === 'Email' ? '[overflow-wrap:anywhere]' : 'truncate'}`}>{c.label === 'Email' ? <>{c.value.split('@')[0]}<wbr />@{c.value.split('@')[1]}</> : c.value}</span></span>
                       <Icon name="arrowUpRight" className="ml-auto h-4 w-4 flex-none text-white/30 transition group-hover:text-gold" />
                     </a>
                   </Reveal>
