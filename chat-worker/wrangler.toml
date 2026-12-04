@@ -6,9 +6,9 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 # Sites allowed to call this backend (comma-separated, no trailing slash).
-# Only the live website. For local testing, add your localhost origin in chat-worker/.dev.vars
+# Only the live websites (Cloudflare Pages is primary; GitHub Pages is kept as a mirror). For local testing, add your localhost origin in chat-worker/.dev.vars
 # (ALLOWED_ORIGINS=...), never here.
-ALLOWED_ORIGINS = "https://sheikhabdullahyameen5-bot.github.io"
+ALLOWED_ORIGINS = "https://sheikhcreative.pages.dev,https://sheikhabdullahyameen5-bot.github.io"
 # Gemini models — both are on Google's free tier (no billing needed). The fallback answers
 # when the main model is over its free quota (429), overloaded (5xx) or too slow.
 # (gemini-3.8-flash / 3.6-flash returned 503 on this free key on 2026-12-04, so the

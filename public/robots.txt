@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sheikhabdullahyameen5-bot.github.io/abdullah-web/sitemap.xml
+Sitemap: https://sheikhcreative.pages.dev/sitemap.xml
