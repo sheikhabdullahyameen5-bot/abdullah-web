@@ -11,7 +11,7 @@
 export const assistant = {
   // Public URL of your deployed chat backend (not a secret), e.g.
   // 'https://abdullah-chat.your-account.workers.dev/chat'
-  endpoint: '',
+  endpoint: 'https://abdullah-chat.abdullah-studio.workers.dev/chat',
 
   name: 'Studio assistant',
   greeting:

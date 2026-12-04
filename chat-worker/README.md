@@ -1,4 +1,9 @@
-# AI assistant backend (Cloudflare Worker)
+# AI assistant backend (Cloudflare Worker + Google Gemini)
+
+Deployed: https://abdullah-chat.abdullah-studio.workers.dev (Worker `abdullah-chat`).
+Model: `gemini-3.8-flash`, free-tier fallback `gemini-3.5-flash-lite`. Key: Worker secret `GEMINI_API_KEY`
+(Cloudflare dashboard → Workers & Pages → abdullah-chat → Settings → Variables and Secrets).
+The Anthropic notes below are historical; settings now live in wrangler.toml (`GEMINI_*`).
 
 The chat widget on the website talks to this small backend. It exists so your
 Anthropic API key never appears in the website's code: the key is stored as an
