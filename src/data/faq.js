@@ -9,9 +9,9 @@ export const faqs = [
   {
     q: 'How does payment work?',
     // Shown when settings.showRetainerTerms is true:
-    a: 'Monthly plans are billed in advance on the 1st, with a three-month initial term and then 30 days’ notice. The Paid Pilot is paid 100% upfront. Custom projects follow the payment terms agreed in the quote.',
+    a: 'Monthly plans are billed in advance on the 1st, with a three-month initial term and then 30 days’ notice. The Paid Pilot is paid 100% upfront. Custom projects follow the payment terms agreed in the quote. Payments are made via Payoneer or direct bank transfer — payment details are shared privately once a project is confirmed.',
     // Shown while detailed terms are switched off:
-    aBrief: 'Monthly plans are billed in advance, and the full terms are agreed in writing before work starts. The Paid Pilot is paid 100% upfront. Custom projects follow the payment terms agreed in the quote.',
+    aBrief: 'Monthly plans are billed in advance, and the full terms are agreed in writing before work starts. The Paid Pilot is paid 100% upfront. Custom projects follow the payment terms agreed in the quote. Payments are made via Payoneer or direct bank transfer — payment details are shared privately once a project is confirmed.',
     detailFlag: 'showRetainerTerms',
   },
   { q: 'How quickly can you deliver?', a: 'It depends on scope. A delivery schedule is agreed with you before production begins, and work is delivered to that schedule.' },

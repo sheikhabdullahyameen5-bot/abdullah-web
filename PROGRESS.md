@@ -91,6 +91,16 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
 - Hero headline: "Built to Capture Attention. Designed to Drive Results." (two lines on
   desktop, h1 clamp 3rem–6.5rem so the CTAs stay above the fold).
 
+## Final completion (branch final-completion) — built and tested, awaiting deploy approval
+- Portfolio: 7 categories in order (SaaS, Talking-Head, Documentary, Long-Form, Reels, Intros / Outros,
+  Music & Social); category grid with footage-shaped cards (16:9 / 9:16 / 1:1), hover previews, video modal.
+  17 replaceable placeholders — guide at top of src/data/projects.js and in public/media/README.md.
+- Contact: 5 fields (Name, Email, Project type, Budget, Project details); plan from Pricing/chat shown as a tag;
+  LinkedIn, Behance, X cards; Gmail placeholder in src/data/brand.js (mailto fallback verified with a test build).
+- Payment: Payoneer / bank transfer note in FAQ and chatbot facts; no payment gateway.
+- SEO: new title/description, OG + Twitter image (public/media/brand/og.jpg), PNG + Apple icons, manifest,
+  sitemap, JSON-LD with sameAs profiles, alt text fixes. Heading structure verified (one h1).
+
 ## Workflow for future changes
 1. Branch from main (e.g. `feature/<name>`), never commit straight to main.
 2. Build a review preview (`VITE_SHOW_PLACEHOLDERS=true npm run build`) and test at 1920/1440/1024/768/390/375.

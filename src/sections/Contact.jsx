@@ -8,7 +8,7 @@ import { ShinyButton } from '../components/ui/Buttons.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import Accretion from '../components/bg/Accretion.jsx'
 
-const EMPTY = { name: '', email: '', company: '', website: '', projectType: '', engagement: 'Not sure yet', volume: '', budget: '', details: '' }
+const EMPTY = { name: '', email: '', projectType: '', budget: '', details: '' }
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
 
 function Field({ id, label, required, error, children }) {
@@ -24,6 +24,8 @@ function Field({ id, label, required, error, children }) {
 /** Final CTA + qualified inquiry form. Never claims "sent" without a real submission. */
 export default function Contact() {
   const [form, setForm] = useState(EMPTY)
+  // Plan chosen in Pricing / the chatbot — shown as a tag and sent with the inquiry.
+  const [plan, setPlan] = useState('')
   const [errors, setErrors] = useState({})
   const [state, setState] = useState('idle') // idle | sending | sent | mailto | error
   const [flash, setFlash] = useState(false)
@@ -35,7 +37,8 @@ export default function Contact() {
   useEffect(() => {
     const on = (e) => {
       const d = e.detail || {}
-      setForm((f) => ({ ...f, ...(d.projectType ? { projectType: d.projectType } : {}), ...(d.engagement ? { engagement: d.engagement } : {}) }))
+      if (d.projectType) setForm((f) => ({ ...f, projectType: d.projectType }))
+      if (d.engagement) setPlan(d.engagement === 'Not sure yet' ? '' : d.engagement)
       setState('idle'); setFlash(true); setTimeout(() => setFlash(false), 1800)
     }
     window.addEventListener('contact:prefill', on)
@@ -59,22 +62,24 @@ export default function Contact() {
     e.preventDefault()
     if (!validate() || !configured) return
     if (mailto) {
-      const lines = { Name: form.name, Email: form.email, Company: form.company, Website: form.website, 'Project type': form.projectType, 'Interested in': form.engagement, 'Monthly volume': form.volume, Budget: form.budget }
+      const lines = { Name: form.name, Email: form.email, 'Project type': form.projectType, Budget: form.budget, ...(plan ? { 'Selected plan': plan } : {}) }
       const body = Object.entries(lines).map(([k, v]) => `${k}: ${v || '—'}`).join('\n') + `\n\n${form.details}`
-      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`Project inquiry — ${form.company || form.name}`)}&body=${encodeURIComponent(body)}`
+      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`Project inquiry — ${form.name}`)}&body=${encodeURIComponent(body)}`
       setState('mailto'); return
     }
     setState('sending')
     try {
-      const r = await fetch(contact.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...form, _subject: `Project inquiry — ${form.company || form.name}` }) })
-      if (r.ok) { setState('sent'); setForm(EMPTY) } else setState('error')
+      const r = await fetch(contact.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...form, ...(plan ? { plan } : {}), _subject: `Project inquiry — ${form.name}` }) })
+      if (r.ok) { setState('sent'); setForm(EMPTY); setPlan('') } else setState('error')
     } catch { setState('error') }
   }
 
+  const socialIcon = { LinkedIn: 'linkedin', Behance: 'behance', X: 'x' }
+  const socialValue = { LinkedIn: 'Connect on LinkedIn', Behance: 'See projects on Behance', X: 'Follow on X' }
   const channels = [
     contact.email && { label: 'Email', value: contact.email, href: `mailto:${contact.email}`, icon: 'mail' },
     contact.whatsapp && { label: 'WhatsApp', value: `+${contact.whatsapp}`, href: `https://wa.me/${contact.whatsapp}`, icon: 'whatsapp' },
-    ...socials.filter((s) => s.url && s.label === 'LinkedIn').map((s) => ({ label: s.label, value: 'Connect on LinkedIn', href: s.url, icon: 'linkedin' })),
+    ...socials.filter((s) => s.url && socialIcon[s.label]).map((s) => ({ label: s.label, value: socialValue[s.label], href: s.url, icon: socialIcon[s.label] })),
   ].filter(Boolean)
   const fieldCls = (k) => `field ${errors[k] ? '!border-red-400/70' : ''}`
   const aria = (k) => ({ id: `f-${k}`, name: k, 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `f-${k}-err` : undefined })
@@ -100,25 +105,24 @@ export default function Contact() {
 
         <div className="mt-12 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            {channels.length > 0 ? (
-              <div className="space-y-3">
+            <Reveal type="left" className="space-y-5 text-white/55">
+              <p className="text-lg leading-relaxed">Use the form to share your project. Every inquiry is read personally.</p>
+              <ul className="space-y-3 text-sm">
+                {['Monthly production plans', 'A $500 paid pilot', 'Custom SaaS & motion projects', 'Agency partnerships'].map((x) => <li key={x} className="flex gap-3"><Icon name="check" className="h-4 w-4 text-gold" stroke={2.4} />{x}</li>)}
+              </ul>
+            </Reveal>
+            {channels.length > 0 && (
+              <div className="mt-8 space-y-3">
                 {channels.map((c, i) => (
                   <Reveal key={c.label} type="left" delay={i * 0.08}>
-                    <a href={c.href} target={c.label === 'Email' ? undefined : '_blank'} rel="noreferrer" data-magnetic className="focus-ring glass group flex items-center gap-4 rounded-2xl p-4 transition hover:border-gold/50">
-                      <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold/10 text-gold transition group-hover:bg-gold group-hover:text-black"><Icon name={c.icon} /></span>
-                      <span><span className="block text-xs text-white/45">{c.label}</span><span className="block text-sm">{c.value}</span></span>
-                      <Icon name="arrow" className="ml-auto h-4 w-4 text-white/30 transition group-hover:translate-x-1 group-hover:text-gold" />
+                    <a href={c.href} target={c.label === 'Email' ? undefined : '_blank'} rel={c.label === 'Email' ? undefined : 'noopener noreferrer'} data-magnetic className="focus-ring glass group flex items-center gap-4 rounded-2xl p-4 transition hover:border-gold/50">
+                      <span className="grid h-11 w-11 flex-none place-items-center rounded-xl bg-gold/10 text-gold transition group-hover:bg-gold group-hover:text-black"><Icon name={c.icon} /></span>
+                      <span className="min-w-0"><span className="block text-xs text-white/45">{c.label}</span><span className="block truncate text-sm">{c.value}</span></span>
+                      <Icon name="arrowUpRight" className="ml-auto h-4 w-4 flex-none text-white/30 transition group-hover:text-gold" />
                     </a>
                   </Reveal>
                 ))}
               </div>
-            ) : (
-              <Reveal type="left" className="space-y-5 text-white/55">
-                <p className="text-lg leading-relaxed">Use the form to share your project. Every inquiry is read personally.</p>
-                <ul className="space-y-3 text-sm">
-                  {['Monthly production plans', 'A $500 paid pilot', 'Custom SaaS & motion projects', 'Agency partnerships'].map((x) => <li key={x} className="flex gap-3"><Icon name="check" className="h-4 w-4 text-gold" stroke={2.4} />{x}</li>)}
-                </ul>
-              </Reveal>
             )}
           </div>
 
@@ -136,19 +140,25 @@ export default function Contact() {
                 <>
                   {!configured && (
                     <div role="note" className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/55">
-                      Online inquiries are being connected and will open shortly.
+                      Online inquiries are being connected and will open shortly.{channels.length > 0 && ' In the meantime, reach me through the links on this page.'}
                       {import.meta.env.DEV && <span className="mt-1 block text-gold">Dev note: set <code>formEndpoint</code> (Formspree) or <code>email</code> in src/data/brand.js.</span>}
+                    </div>
+                  )}
+                  {mailto && (
+                    <p className="text-xs text-white/40">Sending opens your email app with your inquiry ready to send to {contact.email}.</p>
+                  )}
+                  {plan && (
+                    <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-gold/30 bg-gold/[0.06] px-4 py-3 text-sm">
+                      <span className="text-white/55">Selected plan</span>
+                      <span className="font-semibold text-gold">{plan}</span>
+                      <button type="button" onClick={() => setPlan('')} className="focus-ring ml-auto text-xs text-white/50 underline-offset-4 hover:text-white hover:underline">Remove</button>
                     </div>
                   )}
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field id="f-name" label="Name" required error={errors.name}><input {...aria('name')} className={fieldCls('name')} value={form.name} onChange={set('name')} placeholder="Your name" autoComplete="name" /></Field>
-                    <Field id="f-email" label="Work email" required error={errors.email}><input {...aria('email')} type="email" className={fieldCls('email')} value={form.email} onChange={set('email')} placeholder="you@company.com" autoComplete="email" /></Field>
-                    <Field id="f-company" label="Company or Brand (Optional)"><input {...aria('company')} className="field" value={form.company} onChange={set('company')} placeholder="Company name" autoComplete="organization" /></Field>
-                    <Field id="f-website" label="Website or social profile"><input {...aria('website')} className="field" value={form.website} onChange={set('website')} placeholder="https://" inputMode="url" /></Field>
-                    <Field id="f-projectType" label="Type of project" required error={errors.projectType}><Select k="projectType" options={contactForm.projectTypes} placeholder="Choose one…" /></Field>
-                    <Field id="f-engagement" label="Interested in"><Select k="engagement" options={contactForm.engagements} /></Field>
-                    <Field id="f-volume" label="Monthly content needs"><Select k="volume" options={contactForm.volumes} placeholder="Select…" /></Field>
-                    <Field id="f-budget" label="Estimated budget"><Select k="budget" options={contactForm.budgets} placeholder="Select…" /></Field>
+                    <Field id="f-email" label="Email" required error={errors.email}><input {...aria('email')} type="email" className={fieldCls('email')} value={form.email} onChange={set('email')} placeholder="you@company.com" autoComplete="email" /></Field>
+                    <Field id="f-projectType" label="Project type" required error={errors.projectType}><Select k="projectType" options={contactForm.projectTypes} placeholder="Choose one…" /></Field>
+                    <Field id="f-budget" label="Budget"><Select k="budget" options={contactForm.budgets} placeholder="Select…" /></Field>
                   </div>
                   <Field id="f-details" label="Project details" required error={errors.details}>
                     <textarea {...aria('details')} rows={5} className={`${fieldCls('details')} resize-none`} value={form.details} onChange={set('details')} placeholder="What do you need, which platforms, links to your current videos…" />

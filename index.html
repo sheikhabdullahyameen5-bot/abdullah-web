@@ -8,6 +8,9 @@
     <link rel="canonical" href="%SEO_URL%" />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="%SEO_TITLE%" />
     <meta property="og:url" content="%SEO_URL%" />
@@ -15,6 +18,9 @@
     <meta property="og:description" content="%SEO_DESCRIPTION%" />
     <!--%OG_IMAGE%-->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%SEO_TITLE%" />
+    <meta name="twitter:description" content="%SEO_DESCRIPTION%" />
+    <meta name="twitter:site" content="@abduledith9h" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..800;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -23,8 +29,11 @@
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
         "name": "%SITE_NAME%",
-        "description": "Video production and motion design for SaaS and product companies, performance agencies and e-commerce brands.",
-        "serviceType": ["SaaS product videos", "Product animation", "UI motion design", "Software explainer videos", "UGC ad editing", "E-commerce video ads", "Direct-response video editing", "Short-form video production"],
+        "url": "%SEO_URL%",
+        "image": "%SEO_URL%media/brand/og.jpg",
+        "sameAs": "%SAME_AS%",
+        "description": "Video editing and motion design for brands, creators and SaaS teams: SaaS product videos, talking-head content, documentaries, long-form YouTube, Reels, intros/outros and music & social edits.",
+        "serviceType": ["SaaS product videos", "Talking-head video editing", "Documentary editing", "Long-form YouTube editing", "Reels and short-form video", "Intros and outros", "Music and social video editing", "Motion design", "UGC ad editing"],
         "areaServed": "Worldwide",
         "makesOffer": [
           { "@type": "Offer", "name": "Paid Pilot", "price": "500", "priceCurrency": "USD" },
