@@ -67,7 +67,7 @@ export default function Paths() {
                   {related.map((p, i) => (
                     <a key={p.id} href="#work" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('work:open', { detail: p.id })) }} className="group block">
                       <MediaFrame project={p} seed={i + (path === 'saas' ? 1 : 5)} aspect="square" compact hoverPlay rounded="rounded-2xl" />
-                      <p className="mt-2 truncate text-xs text-white/50 transition group-hover:text-gold sm:text-sm">{p.title}</p>
+                      <p className="mt-2 line-clamp-2 text-xs leading-snug text-white/50 transition group-hover:text-gold sm:text-sm">{p.title}</p>
                     </a>
                   ))}
                 </div>

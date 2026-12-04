@@ -18,7 +18,11 @@ export function PlaceholderArt({ seed = 0, label, compact = false }) {
         ))}
       </div>
       {!compact && <span className="absolute left-4 top-4 font-mono text-[10px] tracking-widest text-white/35">{tc}</span>}
-      {label && <span className="absolute right-3 top-3 rounded-full bg-gold px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-widest text-black">{label}</span>}
+      {label && (
+        <span className={`absolute whitespace-nowrap rounded-full bg-gold font-mono font-semibold uppercase text-black ${compact
+          ? 'right-1.5 top-1.5 px-1.5 py-0.5 text-[7px] tracking-wider sm:right-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[9px] sm:tracking-widest'
+          : 'right-3 top-3 px-2.5 py-1 text-[9px] tracking-widest'}`}>{label}</span>
+      )}
     </div>
   )
 }
