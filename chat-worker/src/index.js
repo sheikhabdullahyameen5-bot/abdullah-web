@@ -10,8 +10,8 @@
  * per visitor IP (CHAT_LIMITER binding, see wrangler.toml).
  *
  * Free tier only: both models below are free-tier models. If the main model's free
- * daily quota is used up (HTTP 429) before any text was sent, the reply is retried
- * once on the fallback model — also a free-tier model. There is no paid fallback.
+ * quota is used up (HTTP 429) or it is overloaded (5xx) before any text was sent, the
+ * reply comes from the fallback model — also a free-tier model. There is no paid fallback.
  */
 import { ApiError, GoogleGenAI, ThinkingLevel } from '@google/genai'
 import { buildSystemPrompt } from './knowledge.js'
@@ -56,7 +56,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url)
     const cors = corsHeaders(request, env)
-    const model = env.GEMINI_MODEL || 'gemini-3.8-flash'
+    const model = env.GEMINI_MODEL || 'gemini-3.5-flash-lite'
     const fallbackModel = env.GEMINI_FALLBACK_MODEL || ''
 
     if (request.method === 'OPTIONS') return new Response(null, { status: cors.ok ? 204 : 403, headers: cors.headers })
@@ -76,7 +76,10 @@ export default {
     const problem = validate(body)
     if (problem) return json({ error: problem }, 400, cors.headers)
 
-    const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY, ...(env.GEMINI_BASE_URL ? { httpOptions: { baseUrl: env.GEMINI_BASE_URL } } : {}) })
+    // No same-model retries (the SDK default is five attempts with up to 60 s backoff):
+    // after 12 s or an error, the fallback model answers instead.
+    const httpOptions = { timeout: 12000, retryOptions: { attempts: 1 }, ...(env.GEMINI_BASE_URL ? { baseUrl: env.GEMINI_BASE_URL } : {}) }
+    const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY, httpOptions })
     const contents = body.messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content.trim() }] }))
     const config = {
       systemInstruction: SYSTEM,
@@ -91,6 +94,7 @@ export default {
 
     const run = (async () => {
       let sentText = false
+      let usedModel = model
       const attempt = async (name) => {
         const stream = await ai.models.generateContentStream({ model: name, contents, config })
         let blocked = false
@@ -108,18 +112,22 @@ export default {
         try {
           blocked = await attempt(model)
         } catch (err) {
-          // Free daily quota of the main model used up: retry once on the free fallback model.
-          if (fallbackModel && !sentText && err instanceof ApiError && err.status === 429) blocked = await attempt(fallbackModel)
+          // Main model's free quota used up (429) or overloaded (5xx): answer with the free fallback model.
+          // A timeout (no reply within the limit) counts the same.
+          const retryable = err instanceof ApiError ? [429, 500, 503, 504].includes(err.status) : true
+          if (fallbackModel && !sentText && retryable) { usedModel = fallbackModel; blocked = await attempt(fallbackModel) }
           else throw err
         }
-        await send({ t: blocked ? 'refusal' : sentText ? 'done' : 'error', ...(sentText || blocked ? {} : { message: 'The assistant didn’t return an answer. Please try again.' }) })
+        await send({ t: blocked ? 'refusal' : sentText ? 'done' : 'error', model: usedModel, ...(sentText || blocked ? {} : { message: 'The assistant didn’t return an answer. Please try again.' }) })
       } catch (err) {
         let message = 'The assistant is unavailable right now. Please use the inquiry form instead.'
+        let code = 0
         if (err instanceof ApiError) {
+          code = err.status
           if (err.status === 429) message = 'The assistant is busy right now — please try again in a minute.'
           console.error(`Gemini API error ${err.status}`) // status only: never log request bodies or keys
         } else console.error('Chat stream failed:', err?.name || 'unknown error')
-        await send({ t: 'error', message }).catch(() => {})
+        await send({ t: 'error', message, code }).catch(() => {}) // code: upstream HTTP status only, for diagnostics
       } finally {
         await writer.close().catch(() => {})
       }
