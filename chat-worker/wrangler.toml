@@ -1,0 +1,20 @@
+# Cloudflare Worker that powers the website's AI assistant. See README.md.
+name = "abdullah-chat"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Sites allowed to call this backend (comma-separated, no trailing slash).
+ALLOWED_ORIGINS = "https://sheikhabdullahyameen5-bot.github.io,http://localhost:5173,http://localhost:4173"
+# Claude model and effort. Low effort keeps chat replies fast; raise to "medium" if answers feel thin.
+CHAT_MODEL = "claude-opus-5-5"
+CHAT_EFFORT = "low"
+
+# Per-visitor rate limit: 12 messages per minute per IP.
+[[ratelimits]]
+name = "CHAT_LIMITER"
+namespace_id = "4271"
+  [ratelimits.simple]
+  limit = 12
+  period = 60
