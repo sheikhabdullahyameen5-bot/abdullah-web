@@ -1,32 +1,78 @@
-export const categories = ['All', 'SaaS & Product', 'Performance Ads & UGC', 'Motion Design', 'Short-Form', 'Long-Form']
-
 /**
- * Add your real projects here. Featured projects appear first.
+ * PORTFOLIO
+ * ------------------------------------------------------------------
+ * Categories appear as tabs in this exact order.
  *
+ * HOW TO ADD A REAL VIDEO (replace a placeholder)
+ * 1. Put the files in public/media/portfolio/  (see public/media/README.md):
+ *      my-project.jpg           thumbnail  — 1280×720 (16:9) or 1080×1920 (9:16 Reels), WebP/JPG < 250 KB
+ *      my-project-preview.mp4   optional hover loop — muted, 3–6 s, < 2 MB
+ *      my-project.mp4           full video — or use a YouTube / Vimeo link instead (recommended for long videos)
+ * 2. Edit the matching entry below:
+ *      title, description, poster, preview, video
+ *    and DELETE the line `placeholder: true`.
+ * 3. Keep `client: ''` unless you have permission to name the client.
+ *
+ * Fields
  *  id          unique string
- *  title       project title (use a neutral title if the client is confidential)
- *  category    one of `categories` (not 'All')
- *  paths       ['saas'] and/or ['performance'] — shows the project inside that path section
- *  client      only if you have permission to name them, else ''
+ *  title       project title (neutral wording if the client is confidential)
+ *  category    one of `categories` below
+ *  paths       ['saas'] and/or ['performance'] — also shows it in the "Who it's for" section
+ *  client      only with permission, else ''
  *  year        '2025'
  *  description one or two sentences
- *  objective   optional — what the video needed to do
- *  delivered   optional — ['30s launch video', '3 cutdowns']
- *  poster      thumbnail image, e.g. './media/portfolio/my-project.jpg'
- *  preview     short muted loop that plays on hover, e.g. './media/portfolio/my-project-preview.mp4'
- *  video       full video: './media/portfolio/my-project.mp4' or a YouTube / Vimeo URL
- *  aspect      'wide' | 'tall' | 'square'
- *  featured    true to pin near the top
- *  placeholder true until real media is added (shows settings.placeholderLabel).
- *              Remove it once poster/video are set.
+ *  delivered   optional — ['60s explainer', '3 cutdowns']
+ *  poster      './media/portfolio/my-project.jpg'
+ *  alt         optional thumbnail description for screen readers / SEO (defaults to the title)
+ *  preview     './media/portfolio/my-project-preview.mp4'
+ *  video       './media/portfolio/my-project.mp4'  or  'https://youtu.be/…'  or  'https://vimeo.com/…'
+ *  aspect      'wide' (16:9) | 'tall' (9:16) | 'square' (1:1)
+ *  featured    true → shown in the large scattered showcase at the top of the Work section
+ *  placeholder true until real media is added (shows the "Coming soon" label)
  */
 
+export const categories = ['SaaS', 'Talking-Head', 'Documentary', 'Long-Form', 'Reels', 'Intros / Outros', 'Music & Social']
+
+// Short line shown above each category's grid.
+export const categoryIntros = {
+  SaaS: 'Product demos, feature explainers and launch videos for software teams.',
+  'Talking-Head': 'Founder, expert and creator talking-head videos — clean cuts, captions and pacing that hold attention.',
+  Documentary: 'Story-driven edits built from interviews, b-roll and archive footage.',
+  'Long-Form': 'YouTube videos, webinars and podcasts edited for watch time.',
+  Reels: 'Vertical short-form for Reels, TikTok and Shorts — hooks first, captions on.',
+  'Intros / Outros': 'Branded openers, end cards and channel idents.',
+  'Music & Social': 'Music visuals, lyric edits and social-first creative.',
+}
+
 export const projects = [
-  { id: 'saas-1', title: 'SaaS product demo', category: 'SaaS & Product', paths: ['saas'], client: '', year: '', description: '', delivered: ['Product demo'], aspect: 'wide', featured: true, placeholder: true, hue: 222 },
-  { id: 'perf-1', title: 'UGC ad creative', category: 'Performance Ads & UGC', paths: ['performance'], client: '', year: '', description: '', delivered: ['UGC ad', 'Hook variations'], aspect: 'tall', featured: true, placeholder: true, hue: 14 },
-  { id: 'saas-2', title: 'UI feature animation', category: 'Motion Design', paths: ['saas'], client: '', year: '', description: '', delivered: ['UI animation'], aspect: 'square', featured: true, placeholder: true, hue: 190 },
-  { id: 'perf-2', title: 'E-commerce product ad', category: 'Performance Ads & UGC', paths: ['performance'], client: '', year: '', description: '', delivered: ['Product ad'], aspect: 'tall', featured: true, placeholder: true, hue: 330 },
-  { id: 'saas-3', title: 'Feature launch video', category: 'SaaS & Product', paths: ['saas'], client: '', year: '', description: '', delivered: ['Launch video'], aspect: 'wide', placeholder: true, hue: 262 },
-  { id: 'short-1', title: 'Short-form content', category: 'Short-Form', paths: [], client: '', year: '', description: '', aspect: 'tall', placeholder: true, hue: 40 },
-  { id: 'long-1', title: 'Long-form video', category: 'Long-Form', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true, hue: 150 },
+  // SaaS
+  { id: 'saas-1', title: 'SaaS product demo', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
+  { id: 'saas-2', title: 'Feature explainer', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+  { id: 'saas-3', title: 'Launch video', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+
+  // Talking-Head
+  { id: 'th-1', title: 'Founder talking-head video', category: 'Talking-Head', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
+  { id: 'th-2', title: 'Expert explainer', category: 'Talking-Head', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+
+  // Documentary
+  { id: 'doc-1', title: 'Short documentary', category: 'Documentary', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
+  { id: 'doc-2', title: 'Brand story', category: 'Documentary', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+
+  // Long-Form
+  { id: 'long-1', title: 'YouTube long-form edit', category: 'Long-Form', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
+  { id: 'long-2', title: 'Podcast / webinar edit', category: 'Long-Form', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+
+  // Reels (vertical)
+  { id: 'reel-1', title: 'Instagram Reel', category: 'Reels', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', featured: true, placeholder: true },
+  { id: 'reel-2', title: 'TikTok edit', category: 'Reels', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
+  { id: 'reel-3', title: 'YouTube Short', category: 'Reels', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
+  { id: 'reel-4', title: 'Social ad cut', category: 'Reels', paths: [], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
+
+  // Intros / Outros
+  { id: 'intro-1', title: 'Channel intro', category: 'Intros / Outros', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
+  { id: 'intro-2', title: 'Branded end card', category: 'Intros / Outros', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+
+  // Music & Social
+  { id: 'music-1', title: 'Music visual', category: 'Music & Social', paths: ['performance'], client: '', year: '', description: '', aspect: 'square', featured: true, placeholder: true },
+  { id: 'music-2', title: 'Social-first edit', category: 'Music & Social', paths: [], client: '', year: '', description: '', aspect: 'square', placeholder: true },
 ]

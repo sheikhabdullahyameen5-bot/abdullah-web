@@ -36,7 +36,7 @@ export default function VideoModal({ project, onClose }) {
         </button>
         <div className={`relative overflow-hidden rounded-3xl border border-white/10 bg-coal-900 ${tall ? 'aspect-[9/16] max-h-[70vh]' : 'aspect-video'}`}>
           {embed ? <iframe src={embed} title={project.title} className="absolute inset-0 h-full w-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-            : project.video ? <video src={project.video} controls autoPlay playsInline className="absolute inset-0 h-full w-full bg-black" />
+            : project.video ? <video src={project.video} poster={project.poster || undefined} controls autoPlay playsInline preload="metadata" className="absolute inset-0 h-full w-full bg-black" />
             : (
               <div className="absolute inset-0 grid place-items-center p-8 text-center">
                 <div>

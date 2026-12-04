@@ -13,7 +13,10 @@ export const brand = {
 }
 
 export const contact = {
-  email: '', // e.g. 'hello@yourstudio.com'
+  // PLACEHOLDER — add your professional Gmail here, e.g. 'yourname@gmail.com'.
+  // While empty, the email card is hidden and the form stays disabled (it never sends to a fake address).
+  // When set, the form opens the visitor's email app addressed to you (mailto), unless formEndpoint is set.
+  email: 'sheikhabdullahyameen5@gmail.com',
   // PRIORITY — WhatsApp: digits only, international format, no + or spaces, e.g. '923001234567'.
   // When set, it appears as a contact card and a floating WhatsApp button.
   whatsapp: '',
@@ -27,11 +30,11 @@ export const contact = {
 
 export const socials = [
   // Only entries with a url are shown (contact section for LinkedIn, footer for all).
-  { label: 'LinkedIn', url: '' }, // PRIORITY — e.g. 'https://www.linkedin.com/in/yourname'
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/abdullah-sheikh-video-editor/' },
   { label: 'Instagram', url: '' },
   { label: 'YouTube', url: '' },
-  { label: 'Behance', url: '' },
-  { label: 'X', url: '' },
+  { label: 'Behance', url: 'https://www.behance.net/sheikhabdullahh' },
+  { label: 'X', url: 'https://x.com/abduledith9h' },
 ]
 
 export const settings = {
@@ -51,10 +54,11 @@ export const settings = {
 
 /** Injected into index.html at build time (see vite.config.js). */
 export const seo = {
-  title: 'Abdullah Sheikh — SaaS Product Videos, Motion Design & Performance Ad Creatives',
+  title: 'Abdullah Sheikh — Video Editor & Motion Designer | SaaS, Talking-Head, Documentary & Reels',
   description:
-    'Video and motion design studio for SaaS and product teams, performance agencies and e-commerce brands. Product demos, UI animation, explainers, UGC ad editing and creative variations — on monthly production plans or a $500 paid pilot.',
-  ogImage: '', // optional 1200×630 share image, e.g. './media/brand/og.jpg'
+    'Premium video editing and motion design for brands, creators and SaaS teams worldwide: SaaS product videos, talking-head content, documentaries, long-form YouTube, Reels, intros/outros and music & social edits. Start with a $500 paid pilot or a monthly plan.',
+  ogImage: './media/brand/og.jpg', // 1200×630 social share image (replace the file to update it)
+  ogImageAlt: 'Abdullah Sheikh — Built to Capture Attention. Designed to Drive Results.',
   siteUrl: 'https://sheikhabdullahyameen5-bot.github.io/abdullah-web/',
 }
 

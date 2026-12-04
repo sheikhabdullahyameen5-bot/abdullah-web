@@ -24,8 +24,15 @@ export const assistant = {
    * claim, and will refer to you instead.
    * e.g. 'Talking-head video editing', 'YouTube video editing', 'Podcast editing (video)'
    */
-  extraServices: [],
+  extraServices: [
+    'Talking-head video editing (founders, experts, creators)',
+    'Documentary and brand-story editing',
+    'Long-form editing: YouTube videos, podcasts and webinars',
+    'Reels and short-form vertical video (Instagram Reels, TikTok, YouTube Shorts)',
+    'Intros, outros and branded end cards',
+    'Music visuals and social-first edits',
+  ],
 
   // Other confirmed facts it may share, e.g. 'Typical turnaround for a short ad is 3–5 working days.'
-  extraFacts: [],
+  extraFacts: ['Payments are made via Payoneer or direct bank transfer; payment details are shared privately once a project is confirmed. There is no online card checkout.'],
 }

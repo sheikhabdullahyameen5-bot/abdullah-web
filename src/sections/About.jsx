@@ -48,7 +48,7 @@ export default function About() {
         <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="space-y-6 lg:col-span-5">
             {about.portrait && (
-              <Reveal type="clip"><img src={about.portrait} alt={`Portrait of ${about.statement ? 'the founder' : ''}`} loading="lazy" className="mb-4 aspect-[4/5] w-full max-w-sm rounded-[28px] object-cover" /></Reveal>
+              <Reveal type="clip"><img src={about.portrait} alt="Portrait of Abdullah Sheikh, video editor and motion designer" loading="lazy" className="mb-4 aspect-[4/5] w-full max-w-sm rounded-[28px] object-cover" /></Reveal>
             )}
             {about.paragraphs.map((p, i) => <Reveal key={i} delay={i * 0.1}><p className="text-lg leading-relaxed text-white/60">{p}</p></Reveal>)}
             {about.tools.length > 0 && (

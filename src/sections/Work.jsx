@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
-import { categories, projects } from '../data/projects.js'
+import { categories, categoryIntros, projects } from '../data/projects.js'
 import Reveal from '../components/ui/Reveal.jsx'
 import RiseText from '../components/ui/RiseText.jsx'
 import MediaFrame from '../components/ui/MediaFrame.jsx'
 import VideoModal from '../components/ui/VideoModal.jsx'
 import LiquidGlassTabBar from '../components/ui/LiquidGlassTabBar.jsx'
-import ArcCarousel from '../components/carousels/ArcCarousel.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import OrbitalSphere from '../components/bg/OrbitalSphere.jsx'
 import WaveBackground from '../components/bg/WaveBackground.jsx'
@@ -29,7 +28,7 @@ function Scattered({ items, onOpen }) {
       <div className="pointer-events-none absolute inset-0 grid place-items-center">
         <div className="text-center">
           <Reveal type="fade"><p className="eyebrow mb-6 justify-center">Selected work</p></Reveal>
-          <RiseText halftone lines={['Product stories', '& *ad creatives.*']} className="pointer-events-auto h-section text-[clamp(3rem,6.4vw,6rem)]" />
+          <RiseText halftone lines={['Stories that', '*hold attention.*']} className="pointer-events-auto h-section text-[clamp(3rem,6.4vw,6rem)]" />
           <Reveal delay={0.3}><p className="mx-auto mt-6 max-w-sm text-white/55">Hover to preview. Click any piece to watch.</p></Reveal>
         </div>
       </div>
@@ -52,15 +51,42 @@ function ScatterItem({ p, i, slot, progress, onOpen }) {
   )
 }
 
+const gridCols = { wide: 'sm:grid-cols-2 lg:grid-cols-3', tall: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4', square: 'grid-cols-2 lg:grid-cols-3' }
+
+/** Category grid — card shape follows the footage (16:9, 9:16 Reels, 1:1 social). Hover plays the preview loop. */
+function PortfolioGrid({ items, onOpen }) {
+  const shape = items.every((p) => p.aspect === 'tall') ? 'tall' : items.every((p) => p.aspect === 'square') ? 'square' : 'wide'
+  return (
+    <div className={`grid gap-4 sm:gap-5 ${gridCols[shape]}`}>
+      {items.map((p, i) => (
+        <motion.div key={p.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}>
+          <button type="button" onClick={() => onOpen(p)} aria-label={`Watch ${p.title}`} className="focus-ring group block w-full text-left">
+            <div className="relative rounded-[22px] bg-white/[0.06] p-1.5 transition-colors duration-500 group-hover:bg-gold/90">
+              <MediaFrame project={p} seed={i + 2} rounded="rounded-[17px]" compact={p.aspect !== 'wide'} />
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 grid place-items-center">
+                <span className="grid h-14 w-14 scale-90 place-items-center rounded-full bg-black/55 text-gold opacity-0 ring-1 ring-gold/40 backdrop-blur-sm transition-all duration-500 group-hover:scale-100 group-hover:opacity-100">
+                  <Icon name="play" fill className="ml-0.5 h-5 w-5" />
+                </span>
+              </span>
+            </div>
+            <div className="mt-3 px-1">
+              <p className="truncate font-semibold tracking-tight transition-colors group-hover:text-gold">{p.title}</p>
+              {p.delivered?.length > 0 && <p className="mt-0.5 truncate text-xs text-white/45">{p.delivered.join(' · ')}</p>}
+            </div>
+          </button>
+        </motion.div>
+      ))}
+    </div>
+  )
+}
+
 export default function Work() {
-  const [cat, setCat] = useState('All')
+  const [cat, setCat] = useState(categories[0])
   const [open, setOpen] = useState(null)
   const sorted = useMemo(() => [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured)), [])
-  const tabs = useMemo(() => {
-    const used = new Set(projects.map((p) => p.category))
-    return ['All', ...categories.filter((c) => c !== 'All' && used.has(c)), ...[...used].filter((c) => !categories.includes(c))]
-  }, [])
-  const visible = cat === 'All' ? sorted : sorted.filter((p) => p.category === cat)
+  // Tabs in the fixed category order; categories without projects are skipped.
+  const tabs = useMemo(() => categories.filter((c) => projects.some((p) => p.category === c)), [])
+  const visible = projects.filter((p) => p.category === cat)
   useEffect(() => {
     const on = (e) => { const p = projects.find((x) => x.id === e.detail); if (p) setOpen(p) }
     window.addEventListener('work:open', on)
@@ -69,14 +95,16 @@ export default function Work() {
 
   return (
     <section id="work" className="section isolate overflow-hidden">
-      <WaveBackground className="edge-fade-top -z-10 opacity-90" />
+      {/* overflow-anchor: none — this layer is pinned to the section's bottom, so Chrome must not use it
+          as the scroll anchor, or the page jumps when the category grid changes height. */}
+      <WaveBackground className="edge-fade-top -z-10 opacity-90 [overflow-anchor:none]" />
       <Scattered items={sorted} onOpen={setOpen} />
 
       {/* Mobile / tablet composition */}
       <div className="shell relative isolate lg:hidden">
         <div className="pointer-events-none absolute -right-24 -top-16 -z-10 h-80 w-80 opacity-60 sm:right-0"><OrbitalSphere scale={0.32} /></div>
         <Reveal type="fade"><p className="eyebrow mb-6">Selected work</p></Reveal>
-        <RiseText halftone lines={['Product stories', '& *ad creatives.*']} className="h-section" />
+        <RiseText halftone lines={['Stories that', '*hold attention.*']} className="h-section" />
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4">
           {sorted.slice(0, 4).map((p, i) => (
             <Reveal key={p.id} type="scale" delay={i * 0.06} className={i % 2 ? 'mt-10' : ''}>
@@ -95,21 +123,9 @@ export default function Work() {
           <LiquidGlassTabBar size="sm" label="Filter work by category" value={cat} onChange={setCat} tabs={tabs} />
         </Reveal>
       </div>
-      <div className="mt-8">
-        {visible.length ? (
-          <ArcCarousel key={cat} items={visible} onOpen={setOpen} label="Portfolio"
-            renderItem={(p, isActive, i) => (
-              <div className={`group transition-all duration-500 ${isActive ? '' : 'brightness-[.6]'}`}>
-                <div className={`rounded-[24px] p-1.5 transition-all duration-500 ${isActive ? 'bg-gold/90 shadow-[0_20px_60px_-15px_rgba(255,194,4,.5)]' : 'bg-white/10'}`}>
-                  <MediaFrame project={p} seed={i + 1} aspect="portrait" rounded="rounded-[19px]" hoverPlay={isActive} />
-                </div>
-                <div className="mt-4 px-1">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-gold/80">{p.category}</p>
-                  <p className="mt-1 truncate text-lg font-semibold">{p.title}</p>
-                </div>
-              </div>
-            )} />
-        ) : <p className="shell text-white/50">No projects in this category yet.</p>}
+      <div className="shell mt-8">
+        {categoryIntros[cat] && <p key={`intro-${cat}`} className="mb-6 max-w-2xl text-white/55">{categoryIntros[cat]}</p>}
+        {visible.length ? <PortfolioGrid key={`grid-${cat}`} items={visible} onOpen={setOpen} /> : <p className="text-white/50">No projects in this category yet.</p>}
       </div>
       <AnimatePresence>{open && <VideoModal project={open} onClose={() => setOpen(null)} />}</AnimatePresence>
     </section>

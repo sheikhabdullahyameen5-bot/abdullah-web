@@ -91,6 +91,28 @@ Sources of truth: Document 1 (Master Design Prompt) for visuals/tech, Document 2
 - Hero headline: "Built to Capture Attention. Designed to Drive Results." (two lines on
   desktop, h1 clamp 3rem–6.5rem so the CTAs stay above the fold).
 
+## Final completion (branch final-completion, PR #2) — reviewed, NOT merged or deployed yet
+Status: draft PR #2 into main. Visual review and final code review approved; waiting for the owner's
+explicit approval to mark it ready and merge (merging to main publishes the site via GitHub Pages).
+The chat Worker is deployed separately and has NOT been redeployed with the new services / payment facts.
+The contact email is configured in src/data/brand.js: the form opens the visitor's email app addressed to it
+(mailto fallback, verified), and an Email card is shown with LinkedIn, Behance and X.
+- Portfolio: 7 categories in order (SaaS, Talking-Head, Documentary, Long-Form, Reels, Intros / Outros,
+  Music & Social); category grid with footage-shaped cards (16:9 / 9:16 / 1:1), hover previews, video modal.
+  17 replaceable placeholders — guide at top of src/data/projects.js and in public/media/README.md.
+- Contact: 5 fields (Name, Email, Project type, Budget, Project details); plan from Pricing/chat shown as a tag;
+  LinkedIn, Behance, X cards; Gmail placeholder in src/data/brand.js (mailto fallback verified with a test build).
+- Payment: Payoneer / bank transfer note in FAQ and chatbot facts; no payment gateway.
+- SEO: new title/description, OG + Twitter image (public/media/brand/og.jpg), PNG + Apple icons, manifest,
+  sitemap, JSON-LD with sameAs profiles, alt text fixes. Heading structure verified (one h1).
+- Mobile polish (85f567d): single-line "Coming soon" badge on small thumbnails, two-line titles in
+  "Who it's for", category tabs auto-scroll the selected tab into view with a subtle right-edge fade.
+- Work section fix (7b5547b): the bottom-pinned wave background is excluded from Chrome scroll anchoring,
+  so the tab bar no longer jumps when switching categories.
+- Still needed from the owner: real portfolio media (replace placeholders).
+- Contact (e6d4031 + follow-up): Gmail configured; contact column gets min-w-0 and the email wraps instead of
+  truncating, so nothing is clipped on 320px phones.
+
 ## Workflow for future changes
 1. Branch from main (e.g. `feature/<name>`), never commit straight to main.
 2. Build a review preview (`VITE_SHOW_PLACEHOLDERS=true npm run build`) and test at 1920/1440/1024/768/390/375.
