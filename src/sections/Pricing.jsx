@@ -1,4 +1,5 @@
 import { pilot, plans, growthDifference, customProject, retainerTerms } from '../data/pricing.js'
+import { openProjectBuilder } from '../lib/builder.js'
 import { settings } from '../data/brand.js'
 import SectionHeader from '../components/ui/SectionHeader.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
@@ -108,7 +109,11 @@ export default function Pricing() {
                 <p className="mt-3 text-sm leading-relaxed text-white/60">{customProject.description} Price depends on:</p>
                 <div className="mt-4 flex flex-wrap gap-2">{customProject.factors.map((f) => <span key={f} className="chip">{f}</span>)}</div>
               </div>
-              <GhostButton cta={customProject.cta} />
+              <div className="flex flex-col items-start gap-3 lg:items-end">
+                <ShinyButton type="button" onClick={openProjectBuilder}>Build your custom project</ShinyButton>
+                <GhostButton cta={customProject.cta} />
+                <p className="text-xs text-white/40 lg:text-right">Set your own budget — Abdullah reviews every proposal.</p>
+              </div>
             </article>
           </Reveal>
         )}

@@ -7,6 +7,7 @@ import { openContact, scrollToId } from '../lib/scroll.js'
 import ChromeArcs from '../components/fx/ChromeArcs.jsx'
 import RiseText from '../components/ui/RiseText.jsx'
 import { LiquidGlassButton, ShinyButton } from '../components/ui/Buttons.jsx'
+import { openProjectBuilder } from '../lib/builder.js'
 import MediaFrame from '../components/ui/MediaFrame.jsx'
 import VideoModal from '../components/ui/VideoModal.jsx'
 import Icon from '../components/ui/Icon.jsx'
@@ -44,6 +45,14 @@ export default function Hero({ ready }) {
             <motion.div {...fade(ready, 0.65)} className="mt-9 flex flex-wrap gap-3">
               <ShinyButton onClick={() => openContact({})} size="lg">{hero.primaryCta.label}</ShinyButton>
               <LiquidGlassButton cta={hero.secondaryCta} size="lg" />
+            </motion.div>
+            <motion.div {...fade(ready, 0.7)} className="mt-4">
+              <button type="button" onClick={openProjectBuilder}
+                className="focus-ring group inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/[0.06] py-2 pl-2.5 pr-4 text-[13px] text-white/75 transition hover:border-gold/70 hover:text-white">
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-gold text-black"><Icon name="sparkle" className="h-3.5 w-3.5" stroke={2.2} /></span>
+                Custom project? <span className="font-semibold text-gold">Set your own budget</span>
+                <Icon name="arrow" className="h-3.5 w-3.5 text-gold transition-transform group-hover:translate-x-0.5" />
+              </button>
             </motion.div>
             <motion.div {...fade(ready, 0.75)} className="mt-9 flex flex-col gap-3 text-sm">
               {[audiences.saas, audiences.performance].map((a) => (

@@ -10,12 +10,16 @@ export default function ProjectBuilderHost() {
   const [open, setOpen] = useState(false)
   useEffect(() => {
     const on = () => setOpen(true)
+    // Shareable link: https://sheikhcreative.pages.dev/#custom-project opens the builder directly.
+    const fromHash = () => { if (window.location.hash === '#custom-project') setOpen(true) }
+    fromHash()
     window.addEventListener(BUILDER_EVENT, on)
-    return () => window.removeEventListener(BUILDER_EVENT, on)
+    window.addEventListener('hashchange', fromHash)
+    return () => { window.removeEventListener(BUILDER_EVENT, on); window.removeEventListener('hashchange', fromHash) }
   }, [])
   return (
     <Suspense fallback={null}>
-      <AnimatePresence>{open && <ProjectBuilder onClose={() => setOpen(false)} />}</AnimatePresence>
+      <AnimatePresence>{open && <ProjectBuilder onClose={() => { setOpen(false); if (window.location.hash === '#custom-project') history.replaceState(null, '', window.location.pathname + window.location.search) }} />}</AnimatePresence>
     </Suspense>
   )
 }
