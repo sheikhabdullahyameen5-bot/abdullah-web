@@ -206,7 +206,20 @@ async function listAll(env) {
   let cursor
   do {
     const page = await env.INQUIRIES.list({ prefix: 'inq:', cursor, limit: 1000 })
-    out.push(...page.keys.map((k) => ({ key: k.name, ...(k.metadata || {}), status: statusOf(k.metadata) })))
+    for (const k of page.keys) {
+      let meta = k.metadata || {}
+      // Proposals saved before the dashboard existed have a shorter summary: fill it in once
+      // from the full record (the record itself is stored back unchanged).
+      if (meta.videos === undefined || !meta.status) {
+        const record = await env.INQUIRIES.get(k.name, 'json')
+        if (record) {
+          meta = metaFor(record)
+          await env.INQUIRIES.put(k.name, JSON.stringify(record), { metadata: meta })
+          if (record.ref) await env.INQUIRIES.put(`ref:${record.ref}`, k.name)
+        }
+      }
+      out.push({ key: k.name, ...meta, status: statusOf(meta) })
+    }
     cursor = page.list_complete ? undefined : page.cursor
   } while (cursor)
   return out
