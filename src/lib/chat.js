@@ -41,8 +41,13 @@ export async function streamReply(endpoint, messages, { onDelta, signal }) {
   return status ? { status, message } : { status: 'error', message: 'The reply was interrupted. Please try again.' }
 }
 
-/** Split the model's optional "[[contact: Option]]" marker off a reply. */
+/**
+ * Split the model's optional final-line marker off a reply:
+ * "[[builder]]" (open the Custom Project Builder) or "[[contact: Option]]" (open the inquiry form).
+ */
 export function parseReply(text) {
+  const b = text.match(/\[\[\s*builder\s*\]\]\s*$/i)
+  if (b) return { body: text.slice(0, b.index).trimEnd(), contact: null, builder: true }
   const m = text.match(/\[\[\s*contact\s*(?::\s*([^\]]*?))?\s*\]\]\s*$/i)
   if (!m) return { body: text.replace(/\[\[[^\]]*$/, '').trimEnd(), contact: null } // hide a marker still streaming in
   const option = m[1] && CONTACT_OPTIONS.includes(m[1].trim()) ? m[1].trim() : undefined

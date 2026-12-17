@@ -3,7 +3,8 @@
  *
  * POST /chat   { messages: [{ role: 'user' | 'assistant', content: string }, ...] }
  *   -> text/event-stream of JSON lines: {t:'delta',text} … then {t:'done'} | {t:'refusal'} | {t:'error',message}
- * GET  /health -> { ok, configured, model }
+ * GET  /health -> { ok, configured, model, inquiries }
+ * POST /inquiry, GET /admin/inquiries -> Custom Project Builder submissions (see inquiry.js)
  *
  * The Gemini API key lives only here, as an encrypted Worker secret (GEMINI_API_KEY).
  * Requests are accepted only from ALLOWED_ORIGINS, size-limited, and rate-limited
@@ -15,6 +16,7 @@
  */
 import { ApiError, GoogleGenAI, ThinkingLevel } from '@google/genai'
 import { buildSystemPrompt } from './knowledge.js'
+import { handleAdmin, handleInquiry } from './inquiry.js'
 
 const SYSTEM = buildSystemPrompt()
 const MAX_MESSAGES = 24
@@ -60,7 +62,9 @@ export default {
     const fallbackModel = env.GEMINI_FALLBACK_MODEL || ''
 
     if (request.method === 'OPTIONS') return new Response(null, { status: cors.ok ? 204 : 403, headers: cors.headers })
-    if (url.pathname === '/health') return json({ ok: true, configured: !!env.GEMINI_API_KEY, model }, 200, cors.headers)
+    if (url.pathname === '/health') return json({ ok: true, configured: !!env.GEMINI_API_KEY, model, inquiries: !!env.INQUIRIES }, 200, cors.headers)
+    if (url.pathname === '/inquiry' && request.method === 'POST') return handleInquiry(request, env, ctx, cors)
+    if (url.pathname === '/admin/inquiries' && request.method === 'GET') return handleAdmin(request, env)
     if (url.pathname !== '/chat' || request.method !== 'POST') return json({ error: 'Not found' }, 404, cors.headers)
     if (!cors.ok) return json({ error: 'Origin not allowed' }, 403, cors.headers)
     if (!env.GEMINI_API_KEY) return json({ error: 'The assistant is not configured yet.' }, 503, cors.headers)

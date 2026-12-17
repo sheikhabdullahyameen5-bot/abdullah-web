@@ -25,3 +25,22 @@ namespace_id = "4271"
   [ratelimits.simple]
   limit = 12
   period = 60
+
+# Custom Project Builder: submissions are stored here (Workers KV, free tier).
+# Review them at /admin/inquiries once the ADMIN_PASSWORD secret is set, or in the
+# Cloudflare dashboard → Storage & Databases → KV → abdullah-inquiries.
+[[kv_namespaces]]
+binding = "INQUIRIES"
+id = "97b7f0cb9f024847a877ccdb5f181b6a"
+
+# Per-visitor limit for proposals: 5 per minute per IP.
+[[ratelimits]]
+name = "INQUIRY_LIMITER"
+namespace_id = "4272"
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+# Optional secrets (Cloudflare dashboard → abdullah-chat → Settings → Variables and Secrets):
+#   ADMIN_PASSWORD   password for the /admin/inquiries review page (page is off without it)
+#   RESEND_API_KEY   + NOTIFY_EMAIL (plain variable or secret): email alert for each new proposal

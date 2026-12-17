@@ -176,3 +176,15 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
    already-soft backdrop): same tint, border and highlights, no per-frame
    backdrop re-blur. Approved by the owner; visible glass blur is unchanged. */
 .glass.glass-flat, .glass-flat { --tw-backdrop-blur: ; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* Custom Project Builder — budget slider (gold fill up to the thumb, --p set inline) */
+.pb-range { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; cursor: pointer; }
+.pb-range:focus { outline: none; }
+.pb-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #FFC204 var(--p, 0%), rgba(255,255,255,.12) var(--p, 0%)); }
+.pb-range::-moz-range-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,.12); }
+.pb-range::-moz-range-progress { height: 6px; border-radius: 999px; background: #FFC204; }
+.pb-range::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -9px; height: 24px; width: 24px; border-radius: 999px; background: #FFC204; border: 3px solid #0a0a0a; box-shadow: 0 0 0 1px #FFC204, 0 6px 20px -4px rgba(255,194,4,.8); transition: transform .15s; }
+.pb-range::-moz-range-thumb { height: 18px; width: 18px; border-radius: 999px; background: #FFC204; border: 3px solid #0a0a0a; box-shadow: 0 0 0 1px #FFC204, 0 6px 20px -4px rgba(255,194,4,.8); }
+.pb-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.pb-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #FFC204, 0 0 0 6px rgba(255,194,4,.35); }
+.pb-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #FFC204, 0 0 0 6px rgba(255,194,4,.35); }

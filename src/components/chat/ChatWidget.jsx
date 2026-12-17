@@ -5,6 +5,8 @@ import { contact } from '../../data/brand.js'
 import { showPlaceholders } from '../../lib/flags.js'
 import { openContact } from '../../lib/scroll.js'
 import { parseReply, streamReply } from '../../lib/chat.js'
+import { openProjectBuilder } from '../../lib/builder.js'
+import { projectBuilder } from '../../data/projectBuilder.js'
 import Icon from '../ui/Icon.jsx'
 
 /**
@@ -171,6 +173,20 @@ export default function ChatWidget({ ready = true }) {
             <div ref={listRef} data-lenis-prevent className="relative flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-5 text-[14.5px] leading-relaxed" aria-live="polite" aria-busy={busy}>
               <div className="max-w-[88%] rounded-2xl rounded-tl-md border border-white/[0.07] bg-white/[0.035] px-4 py-3 text-white/80">{assistant.greeting}</div>
 
+              {messages.length === 0 && (
+                <button type="button" onClick={openProjectBuilder}
+                  className="focus-ring group relative block w-full overflow-hidden rounded-2xl border border-gold/35 bg-[linear-gradient(135deg,rgba(255,194,4,.13),rgba(255,194,4,.02)_55%)] p-4 text-left transition hover:border-gold/70 hover:shadow-[0_14px_40px_-18px_rgba(255,194,4,.7)]">
+                  <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gold/15 blur-2xl transition group-hover:bg-gold/25" />
+                  <span className="relative flex items-start gap-3">
+                    <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-gold text-black"><Icon name="sparkle" className="h-4 w-4" stroke={2} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-1.5 font-display text-[15px] font-semibold tracking-tight text-white">{projectBuilder.title} <Icon name="arrow" className="h-3.5 w-3.5 text-gold transition-transform group-hover:translate-x-0.5" /></span>
+                      <span className="mt-1 block text-[13px] leading-snug text-white/60">{projectBuilder.intro}</span>
+                    </span>
+                  </span>
+                </button>
+              )}
+
               {!connected && (
                 <div className="rounded-2xl border border-gold/25 bg-gold/[0.06] px-4 py-3 text-sm text-white/75" role="note">
                   The AI assistant isn’t connected yet, so it can’t answer questions on this build. Please use the inquiry form — it goes straight to Abdullah.
@@ -182,7 +198,7 @@ export default function ChatWidget({ ready = true }) {
                 if (m.role === 'user') return (
                   <div key={i} className="ml-auto max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-tr-md bg-gold px-4 py-2.5 text-black">{m.content}</div>
                 )
-                const { body, contact: cta } = m.error || m.notice ? { body: m.content, contact: m.contact ? {} : null } : parseReply(m.content)
+                const { body, contact: cta, builder } = m.error || m.notice ? { body: m.content, contact: m.contact ? {} : null } : parseReply(m.content)
                 return (
                   <div key={i} className="max-w-[92%]">
                     <div className={`break-words rounded-2xl rounded-tl-md border px-4 py-3 ${m.error ? 'border-red-400/25 bg-red-500/[0.06] text-white/80' : 'border-white/[0.07] bg-white/[0.035] text-white/85'}`}>
@@ -191,6 +207,12 @@ export default function ChatWidget({ ready = true }) {
                         <button type="button" onClick={() => retry(m)} className="focus-ring mt-2 text-sm font-medium text-gold hover:underline">Try again</button>
                       )}
                     </div>
+                    {builder && !m.pending && (
+                      <button type="button" onClick={openProjectBuilder}
+                        className="focus-ring mt-2 inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-black shadow-[0_8px_24px_-10px_rgba(255,194,4,.8)] transition hover:brightness-105">
+                        <Icon name="sparkle" className="h-4 w-4" stroke={2} /> Build your custom project <Icon name="arrow" className="h-4 w-4" />
+                      </button>
+                    )}
                     {cta && !m.pending && (
                       <button type="button" onClick={() => goContact(cta.engagement)}
                         className="focus-ring mt-2 inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-black shadow-[0_8px_24px_-10px_rgba(255,194,4,.8)] transition hover:brightness-105">
@@ -213,6 +235,14 @@ export default function ChatWidget({ ready = true }) {
 
             {/* Composer */}
             <form onSubmit={(e) => { e.preventDefault(); send() }} className="relative border-t border-white/[0.07] px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+              {messages.length > 0 && (
+                <button type="button" onClick={openProjectBuilder}
+                  className="focus-ring mb-2.5 flex w-full items-center gap-2 rounded-xl border border-gold/25 bg-gold/[0.05] px-3 py-2 text-left text-[13px] text-white/75 transition hover:border-gold/60 hover:text-white">
+                  <Icon name="sparkle" className="h-3.5 w-3.5 flex-none text-gold" stroke={2} />
+                  <span className="flex-1 truncate">{projectBuilder.title}</span>
+                  <Icon name="arrow" className="h-3.5 w-3.5 flex-none text-gold" />
+                </button>
+              )}
               <div className="flex items-end gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-1.5 pl-4 transition focus-within:border-gold/60">
                 <label htmlFor="studio-chat-input" className="sr-only">Message</label>
                 <textarea id="studio-chat-input" ref={inputRef} rows={1} value={input} maxLength={1500} disabled={!connected}
