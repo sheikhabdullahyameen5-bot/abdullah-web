@@ -136,13 +136,26 @@ a{color:#FFC204}.tag{display:inline-block;border:1px solid #FFC20466;color:#FFC2
 export async function handleAdmin(request, env) {
   // The page does not exist unless a password has been configured.
   if (!env.ADMIN_PASSWORD || !env.INQUIRIES) return new Response('Not found', { status: 404 })
+  // Never accept the password over plain http.
+  const reqUrl = new URL(request.url)
+  if (reqUrl.protocol === 'http:') { reqUrl.protocol = 'https:'; return Response.redirect(reqUrl.href, 301) }
+  // Slow down password guessing: 20 requests a minute per IP, counted before the password is checked.
+  if (env.ADMIN_LIMITER) {
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown'
+    const { success } = await env.ADMIN_LIMITER.limit({ key: `admin:${ip}` })
+    if (!success) return new Response('Too many attempts. Wait a minute and try again.', { status: 429, headers: { 'Retry-After': '60', 'Cache-Control': 'no-store' } })
+  }
   if (!(await authorised(request, env))) {
-    return new Response('Authentication required', { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="Custom project proposals", charset="UTF-8"', 'Cache-Control': 'no-store' } })
+    return new Response('Authentication required', { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="Custom project proposals", charset="UTF-8"', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } })
   }
   const url = new URL(request.url)
   const list = await env.INQUIRIES.list({ prefix: 'inq:', limit: 50, cursor: url.searchParams.get('cursor') || undefined })
   const records = (await Promise.all(list.keys.map((k) => env.INQUIRIES.get(k.name, 'json')))).filter(Boolean)
-  const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer' }
+  const headers = {
+    'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff', 'Strict-Transport-Security': 'max-age=31536000',
+    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+  }
 
   if (url.searchParams.get('format') === 'json') return new Response(JSON.stringify(records, null, 2), { headers: { ...headers, 'Content-Type': 'application/json' } })
 
