@@ -88,14 +88,19 @@ and a bot honeypot, then stored in Workers KV (`INQUIRIES` → namespace `abdull
 A budget in a proposal is the client's offer — never an accepted price. The chatbot is told
 the same: it never approves budgets, never promises acceptance and never confirms dates.
 
-### Reading proposals
-1. **Review page (recommended):** add a Worker secret named `ADMIN_PASSWORD`
-   (dashboard → Workers & Pages → abdullah-chat → Settings → Variables and Secrets → Add → type
-   *Secret*). Then open `https://abdullah-chat.abdullah-studio.workers.dev/admin/inquiries` and sign
-   in with any username and that password. Newest first, with reply-by-email and WhatsApp links;
-   add `?format=json` for raw data. Without the secret the page does not exist (404).
-2. **Cloudflare dashboard (always available):** Storage & Databases → KV → `abdullah-inquiries`.
-   Keys starting `inq:` are proposals (newest first); `idem:` keys are duplicate protection.
+### Reading proposals — the private dashboard
+`https://abdullah-chat.abdullah-studio.workers.dev/admin/inquiries`
+- Sign in with any username and the `ADMIN_PASSWORD` Worker secret (dashboard → Workers & Pages →
+  abdullah-chat → Settings → Variables and Secrets). Without that secret the dashboard does not exist (404).
+- List: one row per proposal (reference, date, client, project, budget, status), counters and filters for
+  All / Pending / Reviewed / Accepted / Rejected. Newest first.
+- Proposal page (`/admin/inquiries/CP-…`): client name, email, WhatsApp, company, project type, categories,
+  quantities, budget, timeline, description, references, website and requirements; status buttons with a
+  history; Reply by email and WhatsApp buttons.
+- Security: https only, 20 requests a minute per IP, constant-time password check, no caching or indexing,
+  status changes accepted only from the dashboard itself. `?format=json` on the list returns raw data.
+- Raw storage is also visible in Cloudflare → Storage & Databases → KV → `abdullah-inquiries`
+  (`inq:` = proposals, `ref:` = lookups, `idem:` = duplicate protection).
 
 ### Optional email alert
 Free with Resend (https://resend.com): create an API key, then add to the Worker:
