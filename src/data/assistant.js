@@ -16,7 +16,7 @@ export const assistant = {
   name: 'Studio assistant',
   greeting:
     'Hi — I’m Abdullah’s AI assistant. Ask me about services, pricing, the $500 Paid Pilot, or which plan fits your team.',
-  suggestions: ['Which plan fits my team?', 'What does the $500 Paid Pilot include?', 'Do you edit UGC ads?', 'How does a project work?'],
+  suggestions: ['Which plan fits my team?', 'What does the $500 Paid Pilot include?', 'Do you edit UGC ads?', 'How does a project work?', 'Can I propose my own budget?'],
 
   /**
    * Only add things you genuinely offer. The assistant treats these as confirmed

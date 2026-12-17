@@ -77,3 +77,28 @@ Preview what the assistant knows with `npm run prompt`.
 Create `chat-worker/.dev.vars` (git-ignored) with `ANTHROPIC_API_KEY=...`, then
 `npm run dev` and build the site with
 `VITE_CHAT_ENDPOINT=http://127.0.0.1:8787/chat npm run build && npm run preview`.
+
+## Custom Project Builder submissions (`/inquiry`)
+The website's **Build Your Custom Project** form (inside the chat panel) posts proposals to
+`POST /inquiry` on this Worker. Each proposal is validated with the same rules the website
+uses (`src/lib/projectRequest.js`), checked against `ALLOWED_ORIGINS`, rate-limited
+(5 per minute per visitor), protected against double submission (a per-draft request id)
+and a bot honeypot, then stored in Workers KV (`INQUIRIES` → namespace `abdullah-inquiries`).
+
+A budget in a proposal is the client's offer — never an accepted price. The chatbot is told
+the same: it never approves budgets, never promises acceptance and never confirms dates.
+
+### Reading proposals
+1. **Review page (recommended):** add a Worker secret named `ADMIN_PASSWORD`
+   (dashboard → Workers & Pages → abdullah-chat → Settings → Variables and Secrets → Add → type
+   *Secret*). Then open `https://abdullah-chat.abdullah-studio.workers.dev/admin/inquiries` and sign
+   in with any username and that password. Newest first, with reply-by-email and WhatsApp links;
+   add `?format=json` for raw data. Without the secret the page does not exist (404).
+2. **Cloudflare dashboard (always available):** Storage & Databases → KV → `abdullah-inquiries`.
+   Keys starting `inq:` are proposals (newest first); `idem:` keys are duplicate protection.
+
+### Optional email alert
+Free with Resend (https://resend.com): create an API key, then add to the Worker:
+`RESEND_API_KEY` (secret) and `NOTIFY_EMAIL` (your inbox; on Resend's free plan without a
+verified domain this must be the email you signed up with). Each new proposal is then also
+emailed to you with the client's address as reply-to. Storage never depends on the email.

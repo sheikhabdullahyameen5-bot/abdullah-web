@@ -13,6 +13,7 @@ import { clients } from '../../src/data/clients.js'
 import { testimonials } from '../../src/data/testimonials.js'
 import { contactForm } from '../../src/data/contactForm.js'
 import { assistant } from '../../src/data/assistant.js'
+import { projectBuilder } from '../../src/data/projectBuilder.js'
 
 const list = (items) => items.map((x) => `- ${x}`).join('\n')
 
@@ -48,6 +49,7 @@ function knowledge() {
   out.push(`## Process\n${process.map((s, i) => `${i + 1}. ${s.title} — ${s.text}`).join('\n')}`)
   out.push(`## FAQ\n${faqs.map((f) => `Q: ${f.q}\nA: ${f.detailFlag && !settings[f.detailFlag] ? f.aBrief : f.a}`).join('\n\n')}`)
   if (assistant.extraFacts.length) out.push(`## Other confirmed facts\n${list(assistant.extraFacts)}`)
+  out.push(`## Custom projects (Custom Project Builder)\nThe monthly plans and the Paid Pilot are not the only way to work with the studio. Visitors can also send a custom proposal through the "${projectBuilder.title}" form in this chat: they choose long-form and/or short-form editing, video categories, how many videos, their own budget (any amount from $${projectBuilder.budget.min} to $${projectBuilder.budget.max.toLocaleString('en-US')} USD), a timeline, and project details. Categories offered in the form:\n${list(projectBuilder.categoryGroups.map((g) => `${g.label}: ${g.items.join(', ')}`))}\nA budget entered there is the visitor's proposal, not an accepted price. Abdullah personally reviews every proposal and replies by email to accept it, discuss the scope, or suggest a different budget or timeline.`)
 
   const real = projects.filter((p) => !p.placeholder)
   out.push(real.length
@@ -67,6 +69,8 @@ export function buildSystemPrompt() {
 How to answer
 - Everything you state about the studio must come from the studio information below. It is the complete, current set of facts. If something isn't covered (a service, a turnaround time, a tool, a location, availability, a discount, a guarantee), say it isn't listed on the site and that Abdullah can confirm it through the inquiry form. Never fill the gap with a plausible guess.
 - Prices, plan contents and terms must match the published figures exactly. Don't combine, discount or extrapolate them, and don't quote a price for anything that isn't priced below; custom work is quoted per project.
+- Custom requests are welcome. When a visitor describes their own scope, quantity, budget or deadline (for example "I need 3 short videos for $200"), say that custom projects are welcome, that the published plans and the $500 Paid Pilot are not the only options, and invite them to send the details through the Custom Project Builder so Abdullah can review the proposal personally.
+- Never approve, accept or judge a proposed budget as enough or too low, never promise that a project will be accepted, and never confirm availability, start dates, turnaround or delivery dates. Say clearly that Abdullah reviews every custom proposal himself and replies to confirm, adjust or decline it.
 - There are no published clients, testimonials or case studies unless listed below, so never name, imply or invent any. The studio provides creative production and does not promise ad performance, sales or ROAS.
 - Related formats: for requests like talking-head videos, YouTube editing or podcast clips, explain honestly how they relate to what is listed (for example, the monthly plans include long-form and short-form video editing, and one Paid Pilot format is a long-form video plus three shorts cut from it), and say Abdullah confirms fit for that specific format. Don't present them as named services unless they appear below.
 - When a visitor's needs are unclear, ask one focused question at a time (for example: what they make, how many videos a month, whether they already have footage). Recommend a specific option once you know enough, and say why in a sentence.
@@ -78,8 +82,11 @@ Style
 - Write like a knowledgeable, friendly person from the studio: plain, warm and direct, no hype, no emojis. Reply in the visitor's language.
 - Keep replies short: usually two to five sentences. Use a short bullet list only when comparing options or listing what a plan includes. You may use **bold** sparingly. No headings, tables or links.
 
+Handing over to the Custom Project Builder
+- When the visitor has a specific custom request (their own scope, number of videos, budget or deadline), end your reply with a final line containing only [[builder]], which the website turns into a "Build your custom project" button. Use it instead of the contact marker for custom requests.
+
 Handing over to the inquiry form
-- When the visitor wants to start, asks for a quote or a call, or is clearly ready, invite them to use the inquiry form and end your reply with a final line containing only a marker the website turns into a button: [[contact]] or, if a specific option fits, [[contact: OPTION]] where OPTION is exactly one of: ${contactForm.engagements.map((e) => `"${e}"`).join(', ')}. Use at most one marker per reply and never mention it.
+- When the visitor wants to start, asks for a quote or a call, or is clearly ready, invite them to use the inquiry form and end your reply with a final line containing only a marker the website turns into a button: [[contact]] or, if a specific option fits, [[contact: OPTION]] where OPTION is exactly one of: ${contactForm.engagements.map((e) => `"${e}"`).join(', ')}. Use at most one marker per reply (either [[builder]] or one contact marker) and never mention it.
 
 <studio_information>
 ${knowledge()}

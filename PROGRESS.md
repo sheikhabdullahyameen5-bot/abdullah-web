@@ -114,6 +114,15 @@ The contact email is configured in src/data/brand.js: the form opens the visitor
 - Contact (e6d4031 + follow-up): Gmail configured; contact column gets min-w-0 and the email wraps instead of
   truncating, so nothing is clipped on 320px phones.
 
+## Custom Project Builder (branch custom-project-builder)
+- "Build Your Custom Project" in the AI assistant: 5 steps (project type + categories, quantities + budget
+  $50–$10,000, timeline + details, contact, review) with a live summary; lazy-loaded (src/components/builder/).
+- Submissions: POST /inquiry on the chat Worker → Workers KV (abdullah-inquiries). Shared validation in
+  src/lib/projectRequest.js; options in src/data/projectBuilder.js. Review at /admin/inquiries (ADMIN_PASSWORD
+  secret) or in the KV dashboard; optional Resend email (RESEND_API_KEY + NOTIFY_EMAIL).
+- Chatbot: custom requests are welcome, it hands over with [[builder]], never approves budgets, promises
+  acceptance or confirms dates. Plans and the $500 Paid Pilot unchanged.
+
 ## Workflow for future changes
 1. Branch from main (e.g. `feature/<name>`), never commit straight to main.
 2. Build a review preview (`VITE_SHOW_PLACEHOLDERS=true npm run build`) and test at 1920/1440/1024/768/390/375.
