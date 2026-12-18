@@ -98,7 +98,7 @@ explicit approval to mark it ready and merge (merging to main publishes the site
 The chat Worker is deployed separately and has NOT been redeployed with the new services / payment facts.
 The contact email is configured in src/data/brand.js: the form opens the visitor's email app addressed to it
 (mailto fallback, verified), and an Email card is shown with LinkedIn, Behance and X.
-- Portfolio: 7 categories in order (SaaS, Talking-Head, Documentary, Long-Form, Reels, Intros / Outros,
+- Portfolio: 8 categories in order (SaaS, UGC & Ads, Talking-Head, Documentary, Long-Form, Reels, Intros / Outros,
   Music & Social); category grid with footage-shaped cards (16:9 / 9:16 / 1:1), hover previews, video modal.
   17 replaceable placeholders — guide at top of src/data/projects.js and in public/media/README.md.
 - Contact: 5 fields (Name, Email, Project type, Budget, Project details); plan from Pricing/chat shown as a tag;

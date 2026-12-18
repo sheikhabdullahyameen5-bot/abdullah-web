@@ -13,7 +13,7 @@ with a path that starts with `./media/…`.
 ## Replacing a portfolio placeholder (2 minutes)
 
 1. Export a thumbnail: **1280×720** for 16:9 work (SaaS, Talking-Head, Documentary, Long-Form, Intros / Outros),
-   **1080×1920** for Reels, **1080×1080** for Music & Social. Save as WebP or JPG under ~250 KB.
+   **1080×1920** for Reels and UGC & Ads, **1080×1080** for Music & Social. Save as WebP or JPG under ~250 KB.
 2. Optional: a hover preview — muted MP4 loop, 3–6 s, under 2 MB, same shape as the thumbnail.
 3. Full video: an MP4 in this folder, or (better for anything over ~1 minute) a YouTube / Vimeo link.
 4. Drop the files in `public/media/portfolio/`, e.g. `saas-demo.jpg`, `saas-demo-preview.mp4`.
