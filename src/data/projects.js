@@ -31,11 +31,12 @@
  *  placeholder true until real media is added (shows the "Coming soon" label)
  */
 
-export const categories = ['SaaS', 'Talking-Head', 'Documentary', 'Long-Form', 'Reels', 'Intros / Outros', 'Music & Social']
+export const categories = ['SaaS', 'UGC & Ads', 'Talking-Head', 'Documentary', 'Long-Form', 'Reels', 'Intros / Outros', 'Music & Social']
 
 // Short line shown above each category's grid.
 export const categoryIntros = {
   SaaS: 'Product demos, feature explainers and launch videos for software teams.',
+  'UGC & Ads': 'UGC, direct-response and e-commerce ad creatives — hook first, built for testing.',
   'Talking-Head': 'Founder, expert and creator talking-head videos — clean cuts, captions and pacing that hold attention.',
   Documentary: 'Story-driven edits built from interviews, b-roll and archive footage.',
   'Long-Form': 'YouTube videos, webinars and podcasts edited for watch time.',
@@ -49,6 +50,25 @@ export const projects = [
   { id: 'saas-1', title: 'SaaS product demo', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
   { id: 'saas-2', title: 'Feature explainer', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
   { id: 'saas-3', title: 'Launch video', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+
+  // UGC & Ads (vertical)
+  {
+    id: 'ugc-1', title: 'Luxury Real Estate Ad', category: 'UGC & Ads', paths: ['performance'], client: '', year: '',
+    description: 'A talking-head ad for a real estate agent: a price hook in the first second, animated captions, story cutaways and a clear call to action.',
+    delivered: ['37s vertical ad', 'Animated captions'],
+    poster: './media/portfolio/ugc-real-estate-ad.webp', alt: 'Real estate agent speaking to camera with bold yellow captions',
+    preview: './media/portfolio/ugc-real-estate-ad-preview.mp4', video: './media/portfolio/ugc-real-estate-ad.mp4',
+    aspect: 'tall', featured: true,
+  },
+  {
+    id: 'ugc-2', title: 'Smart Home Lighting Ad', category: 'UGC & Ads', paths: ['performance'], client: '', year: '',
+    description: 'A product ad for one-inch recessed lights: a social-post hook, presenter footage and clean motion graphics that explain the product in under 20 seconds.',
+    delivered: ['18s vertical ad', 'Motion graphics'],
+    poster: './media/portfolio/ugc-recessed-lights-ad.webp', alt: 'Presenter in a modern kitchen with a social-post hook about one-inch recessed lights',
+    preview: './media/portfolio/ugc-recessed-lights-ad-preview.mp4', video: './media/portfolio/ugc-recessed-lights-ad.mp4',
+    aspect: 'tall',
+  },
+  { id: 'ugc-3', title: 'Hook variations', category: 'UGC & Ads', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
 
   // Talking-Head
   { id: 'th-1', title: 'Founder talking-head video', category: 'Talking-Head', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
@@ -66,7 +86,6 @@ export const projects = [
   { id: 'reel-1', title: 'Instagram Reel', category: 'Reels', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', featured: true, placeholder: true },
   { id: 'reel-2', title: 'TikTok edit', category: 'Reels', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
   { id: 'reel-3', title: 'YouTube Short', category: 'Reels', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
-  { id: 'reel-4', title: 'Social ad cut', category: 'Reels', paths: [], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
 
   // Intros / Outros
   { id: 'intro-1', title: 'Channel intro', category: 'Intros / Outros', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
