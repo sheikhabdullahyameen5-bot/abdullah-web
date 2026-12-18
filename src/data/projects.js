@@ -69,7 +69,7 @@ export const projects = [
     aspect: 'tall',
   },
   {
-    id: 'ugc-3', title: 'Google Ads Audit Ad', category: 'UGC & Ads', paths: ['performance'], client: '', year: '',
+    id: 'ugc-3', title: 'Google Ads Agency Ad', category: 'UGC & Ads', paths: ['performance'], client: '', year: '',
     description: 'A voiceover ad for a Google Ads audit offer: animated icons, kinetic captions and stage footage that build to a clear free-audit call to action.',
     delivered: ['23s vertical ad', 'Voiceover & motion graphics'],
     poster: './media/portfolio/ugc-google-ads-ad.webp', alt: 'Speaker on stage with the caption "We find the leak live on screen"',
