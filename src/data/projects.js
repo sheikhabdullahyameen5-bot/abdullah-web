@@ -55,7 +55,14 @@ export const projects = [
     preview: './media/portfolio/saas-launch-promo-preview.mp4', video: './media/portfolio/saas-launch-promo.mp4',
     aspect: 'wide', featured: true,
   },
-  { id: 'saas-2', title: 'Feature explainer', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+  {
+    id: 'saas-2', title: 'AI Platform Explainer', category: 'SaaS', paths: ['saas'], client: '', year: '',
+    description: 'A motion-graphics explainer for an AI and blockchain platform: kinetic typography, floating UI cards and a product walkthrough that turn a complex idea into a clear 90-second story.',
+    delivered: ['87s explainer', 'Motion graphics & UI animation'],
+    poster: './media/portfolio/saas-ai-platform-explainer.webp', alt: 'Floating interface cards with the headline "Built for this future"',
+    preview: './media/portfolio/saas-ai-platform-explainer-preview.mp4', video: './media/portfolio/saas-ai-platform-explainer.mp4',
+    aspect: 'wide',
+  },
   { id: 'saas-3', title: 'SaaS product demo', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
 
   // UGC & Ads (vertical)
