@@ -14,6 +14,35 @@ function embedUrl(url = '') {
 
 const ratios = { wide: 16 / 9, tall: 9 / 16, square: 1, portrait: 4 / 5 }
 
+// Plays `hls` (a chunked full-quality stream) when the project has one, falling back to the single
+// `src` file. Safari/iOS play HLS natively; other browsers lazy-load hls.js (light build) only here.
+function StreamVideo({ src, hls, className, ...rest }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    if (!hls) { v.src = src; return }
+    if (v.canPlayType('application/vnd.apple.mpegurl')) {
+      const fallback = () => { v.src = src; v.play().catch(() => {}) }
+      v.addEventListener('error', fallback, { once: true })
+      v.src = hls
+      return () => v.removeEventListener('error', fallback)
+    }
+    let player, gone = false
+    import('hls.js/light').then(({ default: Hls }) => {
+      if (gone) return
+      if (!Hls.isSupported()) { v.src = src; return }
+      player = new Hls({ maxBufferLength: 30 })
+      player.on(Hls.Events.MANIFEST_PARSED, () => v.play().catch(() => {}))
+      player.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) { player.destroy(); player = null; v.src = src; v.play().catch(() => {}) } })
+      player.loadSource(hls)
+      player.attachMedia(v)
+    }).catch(() => { if (!gone) v.src = src })
+    return () => { gone = true; player?.destroy() }
+  }, [src, hls])
+  return <video ref={ref} className={className} {...rest} />
+}
+
 export default function VideoModal({ project, onClose }) {
   const closeRef = useRef(null)
   useEffect(() => {
@@ -47,7 +76,7 @@ export default function VideoModal({ project, onClose }) {
         className="vm-box relative" style={{ '--r': ratio }}>
         <div className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl" style={{ aspectRatio: ratio }}>
           {embed ? <iframe src={embed} title={project.title} className="absolute inset-0 h-full w-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-            : project.video ? <video src={project.video} poster={project.poster || undefined} controls autoPlay playsInline preload="metadata" onLoadedMetadata={onMeta} className="absolute inset-0 h-full w-full bg-black object-contain" />
+            : project.video ? <StreamVideo src={project.video} hls={project.hls} poster={project.poster || undefined} controls autoPlay playsInline preload="metadata" onLoadedMetadata={onMeta} className="absolute inset-0 h-full w-full bg-black object-contain" />
             : (
               <div className="absolute inset-0 grid place-items-center p-8 text-center">
                 <div>
