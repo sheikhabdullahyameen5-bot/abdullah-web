@@ -99,8 +99,22 @@ export const projects = [
   },
 
   // Talking-Head
-  { id: 'th-1', title: 'Founder talking-head video', category: 'Talking-Head', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
-  { id: 'th-2', title: 'Expert explainer', category: 'Talking-Head', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+  {
+    id: 'th-1', title: 'TikTok Shop Creator Video', category: 'Talking-Head', paths: [], client: '', year: '',
+    description: 'A creator talking-head video shot at night: punchy cuts, red kinetic captions, animated icons and a dashboard insert that keep a one-minute pitch moving.',
+    delivered: ['58s talking-head', 'Motion graphics & captions'],
+    poster: './media/portfolio/th-tiktok-shop-creator.webp', alt: 'Creator speaking outdoors at night with the caption "They\'re told to grow an audience"',
+    preview: './media/portfolio/th-tiktok-shop-creator-preview.mp4', video: './media/portfolio/th-tiktok-shop-creator.mp4',
+    aspect: 'wide', featured: true,
+  },
+  {
+    id: 'th-2', title: 'AI Engineering Explainer', category: 'Talking-Head', paths: [], client: '', year: '',
+    description: 'A vertical expert explainer: the presenter on camera with purple motion graphics above, breaking a technical topic into clear, numbered steps.',
+    delivered: ['99s vertical explainer', 'Motion graphics & captions'],
+    poster: './media/portfolio/th-ai-engineering-explainer.webp', alt: 'Presenter below an animated graphic reading "Automating manual work"',
+    preview: './media/portfolio/th-ai-engineering-explainer-preview.mp4', video: './media/portfolio/th-ai-engineering-explainer.mp4',
+    aspect: 'tall',
+  },
 
   // Documentary
   { id: 'doc-1', title: 'Short documentary', category: 'Documentary', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
