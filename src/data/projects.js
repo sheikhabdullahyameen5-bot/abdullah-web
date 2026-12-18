@@ -52,8 +52,22 @@ export const projects = [
   { id: 'saas-3', title: 'Launch video', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
 
   // UGC & Ads (vertical)
-  { id: 'ugc-1', title: 'UGC ad', category: 'UGC & Ads', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', featured: true, placeholder: true },
-  { id: 'ugc-2', title: 'E-commerce direct-response ad', category: 'UGC & Ads', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
+  {
+    id: 'ugc-1', title: 'Real estate agent UGC ad', category: 'UGC & Ads', paths: ['performance'], client: '', year: '',
+    description: 'A talking-head ad for a real estate agent: a price hook in the first second, animated captions, story cutaways and a clear call to action.',
+    delivered: ['37s vertical ad', 'Animated captions'],
+    poster: './media/portfolio/ugc-real-estate-ad.webp', alt: 'Real estate agent speaking to camera with bold yellow captions',
+    preview: './media/portfolio/ugc-real-estate-ad-preview.mp4', video: './media/portfolio/ugc-real-estate-ad.mp4',
+    aspect: 'tall', featured: true,
+  },
+  {
+    id: 'ugc-2', title: 'Recessed lighting product ad', category: 'UGC & Ads', paths: ['performance'], client: '', year: '',
+    description: 'A product ad for one-inch recessed lights: a social-post hook, presenter footage and clean motion graphics that explain the product in under 20 seconds.',
+    delivered: ['18s vertical ad', 'Motion graphics'],
+    poster: './media/portfolio/ugc-recessed-lights-ad.webp', alt: 'Presenter in a modern kitchen with a social-post hook about one-inch recessed lights',
+    preview: './media/portfolio/ugc-recessed-lights-ad-preview.mp4', video: './media/portfolio/ugc-recessed-lights-ad.mp4',
+    aspect: 'tall',
+  },
   { id: 'ugc-3', title: 'Hook variations', category: 'UGC & Ads', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
 
   // Talking-Head
