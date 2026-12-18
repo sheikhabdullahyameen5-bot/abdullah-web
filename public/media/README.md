@@ -12,8 +12,10 @@ with a path that starts with `./media/…`.
 
 ## Replacing a portfolio placeholder (2 minutes)
 
-1. Export a thumbnail: **1280×720** for 16:9 work (SaaS, Talking-Head, Documentary, Long-Form, Intros / Outros),
-   **1080×1920** for Reels and UGC & Ads, **1080×1080** for Music & Social. Save as WebP or JPG under ~250 KB.
+1. Export a thumbnail from a sharp, strong frame of the video itself: **1600×900** for 16:9 work (SaaS, Talking-Head,
+   Documentary, Long-Form, Intros / Outros), **900×1600** for Reels and UGC & Ads, **1080×1080** for Music & Social.
+   Save as WebP or JPG under ~250 KB. Don't bake text into it — the site adds the running-time chip and shading
+   (set `duration` in `projects.js`), and cards crop thumbnails to other shapes (use `posterPos` to keep the subject in view).
 2. Optional: a hover preview — muted MP4 loop, 3–6 s, under 2 MB, same shape as the thumbnail.
 3. Full video: an MP4 in this folder, or (better for anything over ~1 minute) a YouTube / Vimeo link.
 4. Drop the files in `public/media/portfolio/`, e.g. `saas-demo.jpg`, `saas-demo-preview.mp4`.
