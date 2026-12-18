@@ -117,6 +117,14 @@ export const projects = [
     preview: './media/portfolio/th-ai-engineering-explainer-preview.mp4', video: './media/portfolio/th-ai-engineering-explainer.mp4',
     duration: '1:39', aspect: 'tall',
   },
+  {
+    id: 'th-3', title: 'Entrepreneur Mindset Talk', category: 'Talking-Head', paths: [], client: '', year: '',
+    description: 'A vertical creator talk on investing in experiences: teal kinetic captions, icon animations, lifestyle b-roll and graphic cards that keep a one-minute story moving.',
+    delivered: ['58s vertical talking-head', 'Kinetic captions & b-roll'],
+    poster: './media/portfolio/th-entrepreneur-mindset-talk.webp', alt: 'Creator on a terrace with the teal caption "You probably think" and an animated lightbulb',
+    preview: './media/portfolio/th-entrepreneur-mindset-talk-preview.mp4', video: './media/portfolio/th-entrepreneur-mindset-talk.mp4',
+    duration: '0:58', aspect: 'tall',
+  },
 
   // Documentary
   { id: 'doc-1', title: 'Short documentary', category: 'Documentary', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
