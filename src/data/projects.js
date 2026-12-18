@@ -56,7 +56,7 @@ export const projects = [
     id: 'ugc-1', title: 'Luxury Real Estate Ad', category: 'UGC & Ads', paths: ['performance'], client: '', year: '',
     description: 'A talking-head ad for a real estate agent: a price hook in the first second, animated captions, story cutaways and a clear call to action.',
     delivered: ['37s vertical ad', 'Animated captions'],
-    poster: './media/portfolio/ugc-real-estate-ad.webp', alt: 'Real estate agent speaking to camera with bold yellow captions',
+    poster: './media/portfolio/ugc-real-estate-ad.webp', alt: 'Real estate agent speaking to camera with the yellow caption "How we could trust you"',
     preview: './media/portfolio/ugc-real-estate-ad-preview.mp4', video: './media/portfolio/ugc-real-estate-ad.mp4',
     aspect: 'tall', featured: true,
   },
@@ -68,7 +68,14 @@ export const projects = [
     preview: './media/portfolio/ugc-recessed-lights-ad-preview.mp4', video: './media/portfolio/ugc-recessed-lights-ad.mp4',
     aspect: 'tall',
   },
-  { id: 'ugc-3', title: 'Hook variations', category: 'UGC & Ads', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
+  {
+    id: 'ugc-3', title: 'Google Ads Agency Ad', category: 'UGC & Ads', paths: ['performance'], client: '', year: '',
+    description: 'A voiceover ad for a Google Ads audit offer: animated icons, kinetic captions and stage footage that build to a clear free-audit call to action.',
+    delivered: ['23s vertical ad', 'Voiceover & motion graphics'],
+    poster: './media/portfolio/ugc-google-ads-ad.webp', alt: 'Speaker on stage with the caption "We find the leak live on screen"',
+    preview: './media/portfolio/ugc-google-ads-ad-preview.mp4', video: './media/portfolio/ugc-google-ads-ad.mp4',
+    aspect: 'tall',
+  },
 
   // Talking-Head
   { id: 'th-1', title: 'Founder talking-head video', category: 'Talking-Head', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
