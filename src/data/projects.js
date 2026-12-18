@@ -47,9 +47,16 @@ export const categoryIntros = {
 
 export const projects = [
   // SaaS
-  { id: 'saas-1', title: 'SaaS product demo', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
+  {
+    id: 'saas-1', title: 'SaaS Launch Promo', category: 'SaaS', paths: ['saas'], client: '', year: '',
+    description: 'A motion-graphics launch promo for a content growth platform: a search-bar hook, animated dashboard UI, live view counters and kinetic typography into a logo reveal.',
+    delivered: ['25s launch video', 'UI animation'],
+    poster: './media/portfolio/saas-launch-promo.webp', alt: 'Glowing video card beside an animated chart climbing to 9,762 views',
+    preview: './media/portfolio/saas-launch-promo-preview.mp4', video: './media/portfolio/saas-launch-promo.mp4',
+    aspect: 'wide', featured: true,
+  },
   { id: 'saas-2', title: 'Feature explainer', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
-  { id: 'saas-3', title: 'Launch video', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+  { id: 'saas-3', title: 'SaaS product demo', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
 
   // UGC & Ads (vertical)
   {
