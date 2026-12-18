@@ -63,7 +63,14 @@ export const projects = [
     preview: './media/portfolio/saas-ai-platform-explainer-preview.mp4', video: './media/portfolio/saas-ai-platform-explainer.mp4',
     aspect: 'wide',
   },
-  { id: 'saas-3', title: 'SaaS product demo', category: 'SaaS', paths: ['saas'], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+  {
+    id: 'saas-3', title: 'SaaS Motion Showreel', category: 'SaaS', paths: ['saas'], client: '', year: '',
+    description: 'Four SaaS and AI product videos in one fast-paced collage: interface animation, product walkthroughs, data visuals and brand reveals.',
+    delivered: ['15s showreel', 'UI & product animation'],
+    poster: './media/portfolio/saas-motion-showreel.webp', alt: 'Four-panel collage of SaaS motion graphics: a countdown timer, integration cards, a search bar and the words "Creativity meets"',
+    preview: './media/portfolio/saas-motion-showreel-preview.mp4', video: './media/portfolio/saas-motion-showreel.mp4',
+    aspect: 'wide',
+  },
 
   // UGC & Ads (vertical)
   {
