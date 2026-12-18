@@ -36,4 +36,5 @@ Example:
 Tips
 - Thumbnails: 1200 px on the long edge, WebP or JPG, under ~250 KB.
 - Large full-length videos are better hosted on YouTube/Vimeo — paste the link as `video`.
+- Long videos at full quality: encode an HLS stream (fMP4, ~6 s segments, each file ≤ 25 MB for Cloudflare Pages) into `media/stream/<name>/` and set `hls` to its `index.m3u8`; keep a ≤ 25 MB MP4 as `video` for fallback.
 - Only add work you're allowed to show. Leave `client: ''` for confidential projects.

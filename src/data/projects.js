@@ -26,6 +26,8 @@
  *  alt         optional thumbnail description for screen readers / SEO (defaults to the title)
  *  preview     './media/portfolio/my-project-preview.mp4'
  *  video       './media/portfolio/my-project.mp4'  or  'https://youtu.be/…'  or  'https://vimeo.com/…'
+ *  hls         optional full-quality stream for long videos — './media/stream/my-project/index.m3u8' (HLS, ≤25 MB
+ *              segments); `video` stays as the single-file fallback
  *  aspect      'wide' (16:9) | 'tall' (9:16) | 'square' (1:1)
  *  duration    optional running time shown on the thumbnail — '0:58'
  *  posterPos   optional crop focus when a card crops the thumbnail — '70% 50%' (CSS object-position)
@@ -133,6 +135,7 @@ export const projects = [
     delivered: ['4:16 documentary explainer', 'Cinematic b-roll & title design'],
     poster: './media/portfolio/doc-ai-documentary.webp', alt: 'Glowing blue android beside the neon title "A.I is not a brain"',
     preview: './media/portfolio/doc-ai-documentary-preview.mp4', video: './media/portfolio/doc-ai-documentary.mp4',
+    hls: './media/stream/doc-ai-documentary/index.m3u8',
     duration: '4:16', aspect: 'wide', featured: true, posterPos: '100% 50%',
   },
   { id: 'doc-2', title: 'Brand story', category: 'Documentary', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
