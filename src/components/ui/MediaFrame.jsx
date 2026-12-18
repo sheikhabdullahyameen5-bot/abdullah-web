@@ -27,6 +27,25 @@ export function PlaceholderArt({ seed = 0, label, compact = false }) {
   )
 }
 
+/** Shared finish on every real thumbnail: soft cinematic shading, a hairline edge and a running-time chip. */
+function ThumbFinish({ duration, compact }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div className="absolute inset-0 bg-[radial-gradient(130%_95%_at_50%_45%,transparent_58%,rgba(0,0,0,.42))]" />
+      <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-black/35 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
+      <div className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/10" />
+      {duration && (
+        <span className={`absolute inline-flex items-center rounded-full bg-black/55 font-mono tabular-nums text-white/90 ring-1 ring-white/15 backdrop-blur-md ${compact
+          ? 'bottom-2 right-2 gap-1 px-1.5 py-0.5 text-[9px] sm:bottom-2.5 sm:right-2.5 sm:text-[10px]'
+          : 'bottom-3 right-3 gap-1.5 px-2.5 py-1 text-[11px]'}`}>
+          <svg viewBox="0 0 10 10" className={compact ? 'h-1.5 w-1.5 sm:h-2 sm:w-2' : 'h-2 w-2'} fill="#FFC204"><path d="M2 1l7 4-7 4z" /></svg>{duration}
+        </span>
+      )}
+    </div>
+  )
+}
+
 /**
  * Shows a project's poster, plays its preview loop on hover, or falls back to
  * placeholder art. `fill` makes it cover its parent instead of using an aspect ratio.
@@ -36,13 +55,17 @@ export default function MediaFrame({ project, seed = 0, aspect, fill = false, cl
   const [hover, setHover] = useState(false)
   const label = project.placeholder ? (import.meta.env.DEV ? 'Placeholder' : settings.placeholderLabel) : null
   const on = () => { if (!hoverPlay) return; setHover(true); vid.current?.play().catch(() => {}) }
+  const real = !!project.poster && !project.placeholder
+  // Crop focus for the poster/preview when the card shape differs from the footage (e.g. 16:9 in a 4:5 slot).
+  const pos = project.posterPos ? { objectPosition: project.posterPos } : undefined
   const off = () => { setHover(false); if (vid.current) { vid.current.pause(); vid.current.currentTime = 0 } }
   return (
     <div onMouseEnter={on} onMouseLeave={off} className={`relative overflow-hidden ${rounded} ${fill ? 'h-full w-full' : ratios[aspect || project.aspect] || ratios.wide} ${className}`}>
       {project.poster
-        ? <img src={project.poster} alt={project.alt || project.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]" />
+        ? <img src={project.poster} alt={project.alt || project.title} loading="lazy" decoding="async" style={pos} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]" />
         : <PlaceholderArt seed={seed} label={label} compact={compact} />}
-      {project.preview && <video ref={vid} src={project.preview} muted loop playsInline preload="none" aria-hidden="true" className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${hover ? 'opacity-100' : 'opacity-0'}`} />}
+      {project.preview && <video ref={vid} src={project.preview} muted loop playsInline preload="none" aria-hidden="true" style={pos} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${hover ? 'opacity-100' : 'opacity-0'}`} />}
+      {real && <ThumbFinish duration={project.duration} compact={compact} />}
     </div>
   )
 }

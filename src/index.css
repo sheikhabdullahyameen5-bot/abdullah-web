@@ -188,3 +188,15 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 .pb-range:active::-webkit-slider-thumb { transform: scale(1.12); }
 .pb-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #FFC204, 0 0 0 6px rgba(255,194,4,.35); }
 .pb-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #FFC204, 0 0 0 6px rgba(255,194,4,.35); }
+
+/* Video lightbox: the player takes the largest size that keeps the whole frame on screen.
+   --r is the footage's width ÷ height; --vm-reserve is the room kept for the close button
+   (top) and the title row (bottom). dvh tracks the visible area on iOS Safari; vh is the fallback. */
+.vm-stage { --vm-reserve: 8.5rem; padding-top: 4rem; padding-bottom: 1.5rem; }
+.vm-box {
+  width: min(100%, 72rem, calc((100vh - var(--vm-reserve)) * var(--r)));
+  width: min(100%, 72rem, calc((100dvh - var(--vm-reserve)) * var(--r)));
+}
+@media (max-height: 520px) {
+  .vm-stage { --vm-reserve: 4.5rem; padding-top: 3.5rem; padding-bottom: 1rem; }
+}

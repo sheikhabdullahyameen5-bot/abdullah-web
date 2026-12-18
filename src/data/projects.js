@@ -5,7 +5,7 @@
  *
  * HOW TO ADD A REAL VIDEO (replace a placeholder)
  * 1. Put the files in public/media/portfolio/  (see public/media/README.md):
- *      my-project.jpg           thumbnail  — 1280×720 (16:9) or 1080×1920 (9:16 Reels), WebP/JPG < 250 KB
+ *      my-project.jpg           thumbnail  — 1600×900 (16:9) or 900×1600 (9:16 Reels), WebP/JPG < 250 KB, a sharp frame from the video itself
  *      my-project-preview.mp4   optional hover loop — muted, 3–6 s, < 2 MB
  *      my-project.mp4           full video — or use a YouTube / Vimeo link instead (recommended for long videos)
  * 2. Edit the matching entry below:
@@ -27,6 +27,8 @@
  *  preview     './media/portfolio/my-project-preview.mp4'
  *  video       './media/portfolio/my-project.mp4'  or  'https://youtu.be/…'  or  'https://vimeo.com/…'
  *  aspect      'wide' (16:9) | 'tall' (9:16) | 'square' (1:1)
+ *  duration    optional running time shown on the thumbnail — '0:58'
+ *  posterPos   optional crop focus when a card crops the thumbnail — '70% 50%' (CSS object-position)
  *  featured    true → shown in the large scattered showcase at the top of the Work section
  *  placeholder true until real media is added (shows the "Coming soon" label)
  */
@@ -51,25 +53,25 @@ export const projects = [
     id: 'saas-1', title: 'SaaS Launch Promo', category: 'SaaS', paths: ['saas'], client: '', year: '',
     description: 'A motion-graphics launch promo for a content growth platform: a search-bar hook, animated dashboard UI, live view counters and kinetic typography into a logo reveal.',
     delivered: ['25s launch video', 'UI animation'],
-    poster: './media/portfolio/saas-launch-promo.webp', alt: 'Glowing video card beside an animated chart climbing to 9,762 views',
+    poster: './media/portfolio/saas-launch-promo.webp', alt: 'Glowing video card beside an animated chart climbing past 8,000 views',
     preview: './media/portfolio/saas-launch-promo-preview.mp4', video: './media/portfolio/saas-launch-promo.mp4',
-    aspect: 'wide', featured: true,
+    duration: '0:25', posterPos: '72% 50%', aspect: 'wide', featured: true,
   },
   {
     id: 'saas-2', title: 'AI Platform Explainer', category: 'SaaS', paths: ['saas'], client: '', year: '',
     description: 'A motion-graphics explainer for an AI and blockchain platform: kinetic typography, floating UI cards and a product walkthrough that turn a complex idea into a clear 90-second story.',
     delivered: ['87s explainer', 'Motion graphics & UI animation'],
-    poster: './media/portfolio/saas-ai-platform-explainer.webp', alt: 'Floating interface cards with the headline "Built for this future"',
+    poster: './media/portfolio/saas-ai-platform-explainer.webp', alt: 'Sculpted 3D brain beside the word "Computation"',
     preview: './media/portfolio/saas-ai-platform-explainer-preview.mp4', video: './media/portfolio/saas-ai-platform-explainer.mp4',
-    aspect: 'wide',
+    duration: '1:27', posterPos: '80% 50%', aspect: 'wide',
   },
   {
     id: 'saas-3', title: 'SaaS Motion Showreel', category: 'SaaS', paths: ['saas'], client: '', year: '',
     description: 'Four SaaS and AI product videos in one fast-paced collage: interface animation, product walkthroughs, data visuals and brand reveals.',
     delivered: ['15s showreel', 'UI & product animation'],
-    poster: './media/portfolio/saas-motion-showreel.webp', alt: 'Four-panel collage of SaaS motion graphics: a countdown timer, integration cards, a search bar and the words "Creativity meets"',
+    poster: './media/portfolio/saas-motion-showreel.webp', alt: 'Four-panel collage of SaaS motion graphics: floating documents, a drag-and-drop interface, glowing rings and a light trail',
     preview: './media/portfolio/saas-motion-showreel-preview.mp4', video: './media/portfolio/saas-motion-showreel.mp4',
-    aspect: 'wide',
+    duration: '0:15', aspect: 'wide',
   },
 
   // UGC & Ads (vertical)
@@ -77,17 +79,17 @@ export const projects = [
     id: 'ugc-1', title: 'Luxury Real Estate Ad', category: 'UGC & Ads', paths: ['performance'], client: '', year: '',
     description: 'A talking-head ad for a real estate agent: a price hook in the first second, animated captions, story cutaways and a clear call to action.',
     delivered: ['37s vertical ad', 'Animated captions'],
-    poster: './media/portfolio/ugc-real-estate-ad.webp', alt: 'Real estate agent speaking to camera with the yellow caption "How we could trust you"',
+    poster: './media/portfolio/ugc-real-estate-ad.webp', alt: 'Luxury kitchen with the caption "He wanted me to list his place"',
     preview: './media/portfolio/ugc-real-estate-ad-preview.mp4', video: './media/portfolio/ugc-real-estate-ad.mp4',
-    aspect: 'tall', featured: true,
+    duration: '0:37', aspect: 'tall', featured: true,
   },
   {
     id: 'ugc-2', title: 'Smart Home Lighting Ad', category: 'UGC & Ads', paths: ['performance'], client: '', year: '',
     description: 'A product ad for one-inch recessed lights: a social-post hook, presenter footage and clean motion graphics that explain the product in under 20 seconds.',
     delivered: ['18s vertical ad', 'Motion graphics'],
-    poster: './media/portfolio/ugc-recessed-lights-ad.webp', alt: 'Presenter in a modern kitchen with a social-post hook about one-inch recessed lights',
+    poster: './media/portfolio/ugc-recessed-lights-ad.webp', alt: 'Presenter smiling at the camera in front of a lit bar shelf',
     preview: './media/portfolio/ugc-recessed-lights-ad-preview.mp4', video: './media/portfolio/ugc-recessed-lights-ad.mp4',
-    aspect: 'tall',
+    duration: '0:18', posterPos: '50% 30%', aspect: 'tall',
   },
   {
     id: 'ugc-3', title: 'Google Ads Agency Ad', category: 'UGC & Ads', paths: ['performance'], client: '', year: '',
@@ -95,7 +97,7 @@ export const projects = [
     delivered: ['23s vertical ad', 'Voiceover & motion graphics'],
     poster: './media/portfolio/ugc-google-ads-ad.webp', alt: 'Speaker on stage with the caption "We find the leak live on screen"',
     preview: './media/portfolio/ugc-google-ads-ad-preview.mp4', video: './media/portfolio/ugc-google-ads-ad.mp4',
-    aspect: 'tall',
+    duration: '0:23', posterPos: '50% 30%', aspect: 'tall',
   },
 
   // Talking-Head
@@ -103,17 +105,17 @@ export const projects = [
     id: 'th-1', title: 'TikTok Shop Creator Video', category: 'Talking-Head', paths: [], client: '', year: '',
     description: 'A creator talking-head video shot at night: punchy cuts, red kinetic captions, animated icons and a dashboard insert that keep a one-minute pitch moving.',
     delivered: ['58s talking-head', 'Motion graphics & captions'],
-    poster: './media/portfolio/th-tiktok-shop-creator.webp', alt: 'Creator speaking outdoors at night with the caption "They\'re told to grow an audience"',
+    poster: './media/portfolio/th-tiktok-shop-creator.webp', alt: 'Creator at night in front of a lit skyline with the red caption "What I see every day is?"',
     preview: './media/portfolio/th-tiktok-shop-creator-preview.mp4', video: './media/portfolio/th-tiktok-shop-creator.mp4',
-    aspect: 'wide', featured: true,
+    duration: '0:58', posterPos: '40% 50%', aspect: 'wide', featured: true,
   },
   {
     id: 'th-2', title: 'AI Engineering Explainer', category: 'Talking-Head', paths: [], client: '', year: '',
     description: 'A vertical expert explainer: the presenter on camera with purple motion graphics above, breaking a technical topic into clear, numbered steps.',
     delivered: ['99s vertical explainer', 'Motion graphics & captions'],
-    poster: './media/portfolio/th-ai-engineering-explainer.webp', alt: 'Presenter below an animated graphic reading "Automating manual work"',
+    poster: './media/portfolio/th-ai-engineering-explainer.webp', alt: 'Animated $150,000 salary chart under "Companies pay big money", above the presenter',
     preview: './media/portfolio/th-ai-engineering-explainer-preview.mp4', video: './media/portfolio/th-ai-engineering-explainer.mp4',
-    aspect: 'tall',
+    duration: '1:39', aspect: 'tall',
   },
 
   // Documentary

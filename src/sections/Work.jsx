@@ -51,15 +51,17 @@ function ScatterItem({ p, i, slot, progress, onOpen }) {
   )
 }
 
-const gridCols = { wide: 'sm:grid-cols-2 lg:grid-cols-3', tall: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4', square: 'grid-cols-2 lg:grid-cols-3' }
+const gridCols = { wide: 'sm:grid-cols-2 lg:grid-cols-3', tall: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4', square: 'grid-cols-2 lg:grid-cols-3', mixed: 'grid-cols-2 lg:grid-cols-4' }
 
 /** Category grid — card shape follows the footage (16:9, 9:16 Reels, 1:1 social). Hover plays the preview loop. */
 function PortfolioGrid({ items, onOpen }) {
-  const shape = items.every((p) => p.aspect === 'tall') ? 'tall' : items.every((p) => p.aspect === 'square') ? 'square' : 'wide'
+  const shape = items.every((p) => p.aspect === 'tall') ? 'tall' : items.every((p) => p.aspect === 'square') ? 'square' : items.every((p) => p.aspect === 'wide') ? 'wide' : 'mixed'
+  // Mixed categories: 16:9 cards span two columns and 9:16 cards one, so a vertical video sits beside
+  // a landscape one at a balanced size instead of towering over it.
   return (
-    <div className={`grid gap-4 sm:gap-5 ${gridCols[shape]}`}>
+    <div className={`grid items-start gap-4 sm:gap-5 ${gridCols[shape]}`}>
       {items.map((p, i) => (
-        <motion.div key={p.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.div key={p.id} className={shape === 'mixed' && p.aspect === 'wide' ? 'col-span-2' : undefined} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}>
           <button type="button" onClick={() => onOpen(p)} aria-label={`Watch ${p.title}`} className="focus-ring group block w-full text-left">
             <div className="relative rounded-[22px] bg-white/[0.06] p-1.5 transition-colors duration-500 group-hover:bg-gold/90">
               <MediaFrame project={p} seed={i + 2} rounded="rounded-[17px]" compact={p.aspect !== 'wide'} />
