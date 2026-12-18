@@ -131,9 +131,9 @@ export const projects = [
     id: 'doc-1', title: 'What Is AI, Really?', category: 'Documentary', paths: [], client: '', year: '',
     description: 'A four-minute documentary-style explainer on how AI actually works: cinematic b-roll, glowing title cards and sound design woven around a direct-to-camera host.',
     delivered: ['4:16 documentary explainer', 'Cinematic b-roll & title design'],
-    poster: './media/portfolio/doc-ai-documentary.webp', alt: 'Silhouette of a man standing before a giant glowing blue digital brain',
+    poster: './media/portfolio/doc-ai-documentary.webp', alt: 'Glowing blue android beside the neon title "A.I is not a brain"',
     preview: './media/portfolio/doc-ai-documentary-preview.mp4', video: './media/portfolio/doc-ai-documentary.mp4',
-    duration: '4:16', aspect: 'wide', featured: true,
+    duration: '4:16', aspect: 'wide', featured: true, posterPos: '100% 50%',
   },
   { id: 'doc-2', title: 'Brand story', category: 'Documentary', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
 
