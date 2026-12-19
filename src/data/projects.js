@@ -157,7 +157,15 @@ export const projects = [
     preview: './media/portfolio/long-creator-drama-breakdown-preview.mp4', video: './media/portfolio/long-creator-drama-breakdown.mp4',
     duration: '0:43', aspect: 'wide', featured: true, posterPos: '75% 50%',
   },
-  { id: 'long-2', title: 'Podcast / webinar edit', category: 'Long-Form', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+  {
+    id: 'long-2', title: 'The Psychology of Trading', category: 'Long-Form', paths: [], client: '', year: '',
+    description: 'An 11-minute YouTube talking-head edit on trading psychology: kinetic captions, animated title cards, chart b-roll and sound design that keep a direct-to-camera talk moving.',
+    delivered: ['11-min YouTube talking-head edit', 'Kinetic captions & motion titles'],
+    poster: './media/portfolio/long-psychology-of-trading.webp', alt: 'Trader seen from behind facing glowing price charts, a lit-up brain showing through his head',
+    preview: './media/portfolio/long-psychology-of-trading-preview.mp4', video: './media/portfolio/long-psychology-of-trading.mp4',
+    hls: './media/stream/long-psychology-of-trading/index.m3u8',
+    duration: '11:01', aspect: 'wide',
+  },
 
   // Reels (vertical)
   { id: 'reel-1', title: 'Instagram Reel', category: 'Reels', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', featured: true, placeholder: true },
