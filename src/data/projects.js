@@ -172,11 +172,18 @@ export const projects = [
     id: 'reel-1', title: 'Cinematic Showreel', category: 'Reels', paths: ['performance'], client: '', year: '',
     description: 'A 30-second vertical showreel: character portraits, street scenes and night shots cut to the beat, with neon frame tracking, kinetic type and a branded end card.',
     delivered: ['30s vertical showreel', 'Beat-synced cuts & kinetic type'],
-    poster: './media/portfolio/reel-cinematic-showreel.webp', alt: 'Close portrait of an elderly man with a red turban and long white beard',
+    poster: './media/portfolio/reel-cinematic-showreel.webp', alt: 'Glowing "Showreel 2026" title between two red stars on black',
     preview: './media/portfolio/reel-cinematic-showreel-preview.mp4', video: './media/portfolio/reel-cinematic-showreel.mp4',
     duration: '0:30', aspect: 'tall', featured: true,
   },
-  { id: 'reel-2', title: 'TikTok edit', category: 'Reels', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
+  {
+    id: 'reel-2', title: 'Going Viral Podcast Clip', category: 'Reels', paths: ['performance'], client: '', year: '',
+    description: 'A podcast clip cut for Reels and TikTok: word-by-word captions, cut-out host on bold colour, silhouette animations and serif kinetic titles on what going viral really brings a business.',
+    delivered: ['28s vertical podcast clip', 'Word-by-word captions & cut-outs'],
+    poster: './media/portfolio/reel-going-viral-podcast.webp', alt: 'Podcast host cut out against an orange background under the caption "THAT happened"',
+    preview: './media/portfolio/reel-going-viral-podcast-preview.mp4', video: './media/portfolio/reel-going-viral-podcast.mp4',
+    duration: '0:28', aspect: 'tall',
+  },
   { id: 'reel-3', title: 'YouTube Short', category: 'Reels', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
 
   // Intros / Outros
