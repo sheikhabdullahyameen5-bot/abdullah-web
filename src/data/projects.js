@@ -149,7 +149,14 @@ export const projects = [
   },
 
   // Long-Form
-  { id: 'long-1', title: 'YouTube long-form edit', category: 'Long-Form', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
+  {
+    id: 'long-1', title: 'Creator Drama Breakdown', category: 'Long-Form', paths: [], client: '', year: '',
+    description: 'A YouTube commentary-style sample edit unpacking creator-economy drama: stream and podcast clips, animated subscriber counters, split-screen reactions and punchy kinetic captions.',
+    delivered: ['YouTube commentary sample', 'Motion graphics & split-screens'],
+    poster: './media/portfolio/long-creator-drama-breakdown.webp', alt: 'Glowing red follower counter reading 800,000 over dark footage with flying sparks',
+    preview: './media/portfolio/long-creator-drama-breakdown-preview.mp4', video: './media/portfolio/long-creator-drama-breakdown.mp4',
+    duration: '0:43', aspect: 'wide', featured: true, posterPos: '75% 50%',
+  },
   { id: 'long-2', title: 'Podcast / webinar edit', category: 'Long-Form', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
 
   // Reels (vertical)
