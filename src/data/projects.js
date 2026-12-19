@@ -180,7 +180,7 @@ export const projects = [
     id: 'reel-2', title: 'Going Viral Podcast Clip', category: 'Reels', paths: ['performance'], client: '', year: '',
     description: 'A podcast clip cut for Reels and TikTok: word-by-word captions, cut-out host on bold colour, silhouette animations and serif kinetic titles on what going viral really brings a business.',
     delivered: ['28s vertical podcast clip', 'Word-by-word captions & cut-outs'],
-    poster: './media/portfolio/reel-going-viral-podcast.webp', alt: 'Podcast host cut out against an orange background under the caption "THAT happened"',
+    poster: './media/portfolio/reel-going-viral-podcast.webp', alt: 'Podcast host on orange beside a phone-call cut-out and a fan of dollar bills, under the title "to your BUSINESS"',
     preview: './media/portfolio/reel-going-viral-podcast-preview.mp4', video: './media/portfolio/reel-going-viral-podcast.mp4',
     duration: '0:28', aspect: 'tall',
   },
