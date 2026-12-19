@@ -26,7 +26,7 @@
  *  alt         optional thumbnail description for screen readers / SEO (defaults to the title)
  *  preview     './media/portfolio/my-project-preview.mp4'
  *  video       './media/portfolio/my-project.mp4'  or  'https://youtu.be/…'  or  'https://vimeo.com/…'
- *  hls         optional full-quality stream for long videos — './media/stream/my-project/index.m3u8' (HLS, ≤25 MB
+ *  hls         optional full-quality stream — './media/stream/my-project/index.m3u8' or a multi-resolution master.m3u8 (HLS, ≤25 MB
  *              segments); `video` stays as the single-file fallback
  *  aspect      'wide' (16:9) | 'tall' (9:16) | 'square' (1:1)
  *  duration    optional running time shown on the thumbnail — '0:58'
@@ -138,7 +138,15 @@ export const projects = [
     hls: './media/stream/doc-ai-documentary/index.m3u8',
     duration: '4:16', aspect: 'wide', featured: true, posterPos: '100% 50%',
   },
-  { id: 'doc-2', title: 'Brand story', category: 'Documentary', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+  {
+    id: 'doc-2', title: 'Building a 3D Empire', category: 'Documentary', paths: [], client: '', year: '',
+    description: 'A fast-paced mini documentary on how a gym creator grew a multi-million-dollar energy drink brand: kinetic titles, 3D product shots and archive footage cut into a 20-second story.',
+    delivered: ['20s brand-story documentary', 'Kinetic titles & 3D product shots'],
+    poster: './media/portfolio/doc-building-a-3d-empire.webp', alt: 'Creator holding a teal energy drink can up to his face against a dark backdrop',
+    preview: './media/portfolio/doc-building-a-3d-empire-preview.mp4', video: './media/portfolio/doc-building-a-3d-empire.mp4',
+    hls: './media/stream/doc-building-a-3d-empire/master.m3u8',
+    duration: '0:20', aspect: 'wide',
+  },
 
   // Long-Form
   { id: 'long-1', title: 'YouTube long-form edit', category: 'Long-Form', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
