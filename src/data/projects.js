@@ -168,7 +168,14 @@ export const projects = [
   },
 
   // Reels (vertical)
-  { id: 'reel-1', title: 'Instagram Reel', category: 'Reels', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', featured: true, placeholder: true },
+  {
+    id: 'reel-1', title: 'Cinematic Showreel', category: 'Reels', paths: ['performance'], client: '', year: '',
+    description: 'A 30-second vertical showreel: character portraits, street scenes and night shots cut to the beat, with neon frame tracking, kinetic type and a branded end card.',
+    delivered: ['30s vertical showreel', 'Beat-synced cuts & kinetic type'],
+    poster: './media/portfolio/reel-cinematic-showreel.webp', alt: 'Close portrait of an elderly man with a red turban and long white beard',
+    preview: './media/portfolio/reel-cinematic-showreel-preview.mp4', video: './media/portfolio/reel-cinematic-showreel.mp4',
+    duration: '0:30', aspect: 'tall', featured: true,
+  },
   { id: 'reel-2', title: 'TikTok edit', category: 'Reels', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
   { id: 'reel-3', title: 'YouTube Short', category: 'Reels', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
 
