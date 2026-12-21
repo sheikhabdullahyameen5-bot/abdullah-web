@@ -133,7 +133,6 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 .ht-on > .ht-canvas { opacity: 1; }
 .ht [data-ht-text] { transition: opacity .22s ease; }
 .ht-on [data-ht-text] { opacity: 0; }
-.ht-on .about-word { opacity: 0 !important; }
 @media (hover: none), (prefers-reduced-motion: reduce) { .ht-canvas { display: none; } }
 
 /* ---------- Magnetic cursor (state via classes, no React re-renders) ---------- */
