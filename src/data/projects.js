@@ -194,8 +194,22 @@ export const projects = [
   },
 
   // Intros / Outros
-  { id: 'intro-1', title: 'Channel intro', category: 'Intros / Outros', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
-  { id: 'intro-2', title: 'Branded end card', category: 'Intros / Outros', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+  {
+    id: 'intro-1', title: 'AutoGenCRM Brand Intro', category: 'Intros / Outros', paths: [], client: 'AutoGenCRM', year: '',
+    description: 'A 12-second brand intro for AutoGenCRM: kinetic typography, echo-type and swoosh transitions in the brand blue, landing on a reveal of their product site.',
+    delivered: ['12s brand intro', 'Kinetic typography & site reveal'],
+    poster: './media/portfolio/intro-autogencrm-brand.webp', alt: 'AutoGenCRM website mockup floating on bright blue under the AutoGenCRM wordmark',
+    preview: './media/portfolio/intro-autogencrm-brand-preview.mp4', video: './media/portfolio/intro-autogencrm-brand.mp4',
+    duration: '0:12', aspect: 'wide', featured: true,
+  },
+  {
+    id: 'intro-2', title: 'CrystalJ Beauty Vlog Intro', category: 'Intros / Outros', paths: [], client: 'CrystalJ', year: '',
+    description: 'A 16-second channel intro and end card for CrystalJ’s beauty and lifestyle vlogs: liquid aqua and pink transitions, a script-logo reveal, a portrait wipe and animated social handles with a subscribe button.',
+    delivered: ['16s channel intro & end card', 'Logo reveal & animated socials'],
+    poster: './media/portfolio/intro-crystalj-beauty-vlog.webp', alt: 'Circular portrait of CrystalJ smiling, between the words "Beauty and lifestyle vlogs" on white',
+    preview: './media/portfolio/intro-crystalj-beauty-vlog-preview.mp4', video: './media/portfolio/intro-crystalj-beauty-vlog.mp4',
+    duration: '0:16', aspect: 'wide',
+  },
 
   // Music & Social
   { id: 'music-1', title: 'Music visual', category: 'Music & Social', paths: ['performance'], client: '', year: '', description: '', aspect: 'square', featured: true, placeholder: true },
