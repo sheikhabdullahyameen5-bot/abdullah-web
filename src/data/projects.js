@@ -112,7 +112,14 @@ export const projects = [
     hls: './media/stream/vsl-ai-self-driving-myths/index.m3u8',
     duration: '2:52', aspect: 'wide',
   },
-  { id: 'vsl-2', title: 'Video sales letter', category: 'VSL', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+  {
+    id: 'vsl-2', title: 'Real Estate Agent VSL', category: 'VSL', paths: [], client: '', year: '',
+    description: 'A 36-second video sales letter for a real-estate agent: animated map call-outs, kinetic headline titles and atmospheric transitions that build trust in decades of local experience.',
+    delivered: ['36s real-estate VSL', 'Animated maps & kinetic titles'],
+    poster: './media/portfolio/vsl-real-estate-agent.webp', alt: 'Animated map of Vancouver with the title "For over 41 years"',
+    preview: './media/portfolio/vsl-real-estate-agent-preview.mp4', video: './media/portfolio/vsl-real-estate-agent.mp4',
+    duration: '0:36', aspect: 'wide',
+  },
 
   // Talking-Head
   {
