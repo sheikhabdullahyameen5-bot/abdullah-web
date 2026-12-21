@@ -194,7 +194,14 @@ export const projects = [
   },
 
   // Intros / Outros
-  { id: 'intro-1', title: 'Channel intro', category: 'Intros / Outros', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
+  {
+    id: 'intro-1', title: 'AutoGenCRM Brand Intro', category: 'Intros / Outros', paths: [], client: 'AutoGenCRM', year: '',
+    description: 'A 12-second brand intro for AutoGenCRM: kinetic typography, echo-type and swoosh transitions in the brand blue, landing on a reveal of their product site.',
+    delivered: ['12s brand intro', 'Kinetic typography & site reveal'],
+    poster: './media/portfolio/intro-autogencrm-brand.webp', alt: 'AutoGenCRM website mockup floating on bright blue under the AutoGenCRM wordmark',
+    preview: './media/portfolio/intro-autogencrm-brand-preview.mp4', video: './media/portfolio/intro-autogencrm-brand.mp4',
+    duration: '0:12', aspect: 'wide', featured: true,
+  },
   { id: 'intro-2', title: 'Branded end card', category: 'Intros / Outros', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
 
   // Music & Social
