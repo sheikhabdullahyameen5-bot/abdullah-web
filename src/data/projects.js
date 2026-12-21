@@ -35,12 +35,13 @@
  *  placeholder true until real media is added (shows the "Coming soon" label)
  */
 
-export const categories = ['SaaS', 'UGC & Ads', 'Talking-Head', 'Documentary', 'Long-Form', 'Reels', 'Intros / Outros']
+export const categories = ['SaaS', 'UGC & Ads', 'VSL', 'Talking-Head', 'Documentary', 'Long-Form', 'Reels', 'Intros / Outros']
 
 // Short line shown above each category's grid.
 export const categoryIntros = {
   SaaS: 'Product demos, feature explainers and launch videos for software teams.',
   'UGC & Ads': 'UGC, direct-response and e-commerce ad creatives — hook first, built for testing.',
+  VSL: 'Video sales letters — persuasive long-form edits with pacing, captions and on-screen proof that carry viewers to the offer.',
   'Talking-Head': 'Founder, expert and creator talking-head videos — clean cuts, captions and pacing that hold attention.',
   Documentary: 'Story-driven edits built from interviews, b-roll and archive footage.',
   'Long-Form': 'YouTube videos, webinars and podcasts edited for watch time.',
@@ -100,6 +101,10 @@ export const projects = [
     preview: './media/portfolio/ugc-google-ads-ad-preview.mp4', video: './media/portfolio/ugc-google-ads-ad.mp4',
     duration: '0:23', posterPos: '50% 30%', aspect: 'tall',
   },
+
+  // VSL
+  { id: 'vsl-1', title: 'Video sales letter', category: 'VSL', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+  { id: 'vsl-2', title: 'Video sales letter', category: 'VSL', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
 
   // Talking-Head
   {
