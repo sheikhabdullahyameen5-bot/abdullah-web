@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { parseAccents } from '../../lib/hooks.js'
 import { onceInView } from '../../lib/inview.js'
 import { useHalftone } from '../../lib/halftone.js'
@@ -32,6 +32,8 @@ const countChars = (line) => line.replace(/\*/g, '').replace(/\s+/g, '').length
 export default function RiseText({ lines, as: Tag = 'h2', className = '', lineClassName = '', delay = 0, stagger = 0.022, play, amount = 0.4, halftone = false }) {
   const ref = useRef(null)
   const ht = useHalftone(halftone)
+  const htRef = ht.ref
+  const setRef = useCallback((n) => { ref.current = n; htRef(n) }, [htRef])
   const total = lines.reduce((n, l) => n + countChars(l), 0)
 
   useEffect(() => {
@@ -52,7 +54,7 @@ export default function RiseText({ lines, as: Tag = 'h2', className = '', lineCl
   const label = lines.map((l) => l.replace(/\*/g, '')).join(' ')
   let start = 0
   return (
-    <Tag ref={ref} className={`rise ${className} ${ht.active ? 'ht' : ''}`} aria-label={label} {...ht.props}>
+    <Tag ref={setRef} className={`rise ${className} ${ht.active ? 'ht' : ''}`} aria-label={label} {...ht.props}>
       <span className="block" aria-hidden="true" data-ht-text>
         {lines.map((line, li) => {
           const s = start; start += countChars(line)

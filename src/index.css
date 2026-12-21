@@ -129,10 +129,10 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 
 /* ---------- Halftone heading hover (canvas, see src/lib/halftone.js) ---------- */
 .ht { position: relative; }
-.ht-canvas { position: absolute; pointer-events: none; opacity: 0; transition: opacity .22s ease; }
-.ht-on > .ht-canvas { opacity: 1; }
-.ht [data-ht-text] { transition: opacity .22s ease; }
-.ht-on [data-ht-text] { opacity: 0; }
+/* The canvas sits on top of the text; halftone.js morphs between them frame by frame
+   (text opacity and dot weight from one clock), so no CSS transition here. */
+.ht-canvas { position: absolute; pointer-events: none; visibility: hidden; }
+.ht-live > .ht-canvas { visibility: visible; }
 @media (hover: none), (prefers-reduced-motion: reduce) { .ht-canvas { display: none; } }
 
 /* ---------- Magnetic cursor (state via classes, no React re-renders) ---------- */
