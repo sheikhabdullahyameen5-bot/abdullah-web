@@ -35,12 +35,13 @@
  *  placeholder true until real media is added (shows the "Coming soon" label)
  */
 
-export const categories = ['SaaS', 'UGC & Ads', 'Talking-Head', 'Documentary', 'Long-Form', 'Reels', 'Intros / Outros']
+export const categories = ['SaaS', 'UGC & Ads', 'VSL', 'Talking-Head', 'Documentary', 'Long-Form', 'Reels', 'Intros / Outros']
 
 // Short line shown above each category's grid.
 export const categoryIntros = {
   SaaS: 'Product demos, feature explainers and launch videos for software teams.',
   'UGC & Ads': 'UGC, direct-response and e-commerce ad creatives — hook first, built for testing.',
+  VSL: 'Video sales letters — persuasive long-form edits with pacing, captions and on-screen proof that carry viewers to the offer.',
   'Talking-Head': 'Founder, expert and creator talking-head videos — clean cuts, captions and pacing that hold attention.',
   Documentary: 'Story-driven edits built from interviews, b-roll and archive footage.',
   'Long-Form': 'YouTube videos, webinars and podcasts edited for watch time.',
@@ -99,6 +100,25 @@ export const projects = [
     poster: './media/portfolio/ugc-google-ads-ad.webp', alt: 'Speaker on stage with the caption "We find the leak live on screen"',
     preview: './media/portfolio/ugc-google-ads-ad-preview.mp4', video: './media/portfolio/ugc-google-ads-ad.mp4',
     duration: '0:23', posterPos: '50% 30%', aspect: 'tall',
+  },
+
+  // VSL
+  {
+    id: 'vsl-1', title: 'AI vs Self-Driving Myths', category: 'VSL', paths: [], client: '', year: '',
+    description: 'A 3-minute direct-to-camera edit that busts myths about AI and self-driving cars: animated news cutaways, kinetic captions, title cards and motion graphics that keep the argument moving.',
+    delivered: ['3-min talking-head VSL', 'News cutaways & motion graphics'],
+    poster: './media/portfolio/vsl-ai-self-driving-myths.webp', alt: 'Presenter at his desk under the title "Self-driving cars" with a blue script overlay',
+    preview: './media/portfolio/vsl-ai-self-driving-myths-preview.mp4', video: './media/portfolio/vsl-ai-self-driving-myths.mp4',
+    hls: './media/stream/vsl-ai-self-driving-myths/index.m3u8',
+    duration: '2:52', aspect: 'wide',
+  },
+  {
+    id: 'vsl-2', title: 'Real Estate Agent VSL', category: 'VSL', paths: [], client: '', year: '',
+    description: 'A 36-second video sales letter for a real-estate agent: animated map call-outs, kinetic headline titles and atmospheric transitions that build trust in decades of local experience.',
+    delivered: ['36s real-estate VSL', 'Animated maps & kinetic titles'],
+    poster: './media/portfolio/vsl-real-estate-agent.webp', alt: 'Animated map of Vancouver with the title "For over 41 years"',
+    preview: './media/portfolio/vsl-real-estate-agent-preview.mp4', video: './media/portfolio/vsl-real-estate-agent.mp4',
+    duration: '0:36', aspect: 'wide',
   },
 
   // Talking-Head
