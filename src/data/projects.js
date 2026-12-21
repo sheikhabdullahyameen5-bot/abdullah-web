@@ -184,7 +184,14 @@ export const projects = [
     preview: './media/portfolio/reel-going-viral-podcast-preview.mp4', video: './media/portfolio/reel-going-viral-podcast.mp4',
     duration: '0:28', aspect: 'tall',
   },
-  { id: 'reel-3', title: 'YouTube Short', category: 'Reels', paths: ['performance'], client: '', year: '', description: '', aspect: 'tall', placeholder: true },
+  {
+    id: 'reel-3', title: 'Audience Is the Real Money', category: 'Reels', paths: ['performance'], client: '', year: '',
+    description: 'A 16-second motion-graphics reel: kinetic serif type, 3D lightbulb and money props, glowing transitions and a red-and-black palette, making the case that strategy, not effort, grows an audience.',
+    delivered: ['16s vertical motion-graphics reel', 'Kinetic type & 3D prop animation'],
+    poster: './media/portfolio/reel-audience-real-money.webp', alt: 'Fan of dollar bills on black and red under the words "And the AUDIENCE is the real MONEY"',
+    preview: './media/portfolio/reel-audience-real-money-preview.mp4', video: './media/portfolio/reel-audience-real-money.mp4',
+    duration: '0:16', aspect: 'tall',
+  },
 
   // Intros / Outros
   { id: 'intro-1', title: 'Channel intro', category: 'Intros / Outros', paths: [], client: '', year: '', description: '', aspect: 'wide', featured: true, placeholder: true },
