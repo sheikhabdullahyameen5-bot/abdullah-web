@@ -35,7 +35,7 @@
  *  placeholder true until real media is added (shows the "Coming soon" label)
  */
 
-export const categories = ['SaaS', 'UGC & Ads', 'Talking-Head', 'Documentary', 'Long-Form', 'Reels', 'Intros / Outros', 'Music & Social']
+export const categories = ['SaaS', 'UGC & Ads', 'Talking-Head', 'Documentary', 'Long-Form', 'Reels', 'Intros / Outros']
 
 // Short line shown above each category's grid.
 export const categoryIntros = {
@@ -46,7 +46,6 @@ export const categoryIntros = {
   'Long-Form': 'YouTube videos, webinars and podcasts edited for watch time.',
   Reels: 'Vertical short-form for Reels, TikTok and Shorts — hooks first, captions on.',
   'Intros / Outros': 'Branded openers, end cards and channel idents.',
-  'Music & Social': 'Music visuals, lyric edits and social-first creative.',
 }
 
 export const projects = [
@@ -211,7 +210,4 @@ export const projects = [
     duration: '0:16', aspect: 'wide',
   },
 
-  // Music & Social
-  { id: 'music-1', title: 'Music visual', category: 'Music & Social', paths: ['performance'], client: '', year: '', description: '', aspect: 'square', featured: true, placeholder: true },
-  { id: 'music-2', title: 'Social-first edit', category: 'Music & Social', paths: [], client: '', year: '', description: '', aspect: 'square', placeholder: true },
 ]
