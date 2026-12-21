@@ -103,7 +103,15 @@ export const projects = [
   },
 
   // VSL
-  { id: 'vsl-1', title: 'Video sales letter', category: 'VSL', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
+  {
+    id: 'vsl-1', title: 'AI vs Self-Driving Myths', category: 'VSL', paths: [], client: '', year: '',
+    description: 'A 3-minute direct-to-camera edit that busts myths about AI and self-driving cars: animated news cutaways, kinetic captions, title cards and motion graphics that keep the argument moving.',
+    delivered: ['3-min talking-head VSL', 'News cutaways & motion graphics'],
+    poster: './media/portfolio/vsl-ai-self-driving-myths.webp', alt: 'Presenter at his desk under the title "Self-driving cars" with a blue script overlay',
+    preview: './media/portfolio/vsl-ai-self-driving-myths-preview.mp4', video: './media/portfolio/vsl-ai-self-driving-myths.mp4',
+    hls: './media/stream/vsl-ai-self-driving-myths/index.m3u8',
+    duration: '2:52', aspect: 'wide',
+  },
   { id: 'vsl-2', title: 'Video sales letter', category: 'VSL', paths: [], client: '', year: '', description: '', aspect: 'wide', placeholder: true },
 
   // Talking-Head
