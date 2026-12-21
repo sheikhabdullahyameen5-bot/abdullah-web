@@ -30,7 +30,6 @@ export const assistant = {
     'Long-form editing: YouTube videos, podcasts and webinars',
     'Reels and short-form vertical video (Instagram Reels, TikTok, YouTube Shorts)',
     'Intros, outros and branded end cards',
-    'Music visuals and social-first edits',
   ],
 
   // Other confirmed facts it may share, e.g. 'Typical turnaround for a short ad is 3–5 working days.'

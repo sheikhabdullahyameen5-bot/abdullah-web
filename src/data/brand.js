@@ -56,7 +56,7 @@ export const settings = {
 export const seo = {
   title: 'Abdullah Sheikh — Video Editor & Motion Designer | SaaS, Talking-Head, Documentary & Reels',
   description:
-    'Premium video editing and motion design for brands, creators and SaaS teams worldwide: SaaS product videos, talking-head content, documentaries, long-form YouTube, Reels, intros/outros and music & social edits. Start with a $500 paid pilot or a monthly plan.',
+    'Premium video editing and motion design for brands, creators and SaaS teams worldwide: SaaS product videos, talking-head content, documentaries, long-form YouTube, Reels and intros/outros. Start with a $500 paid pilot or a monthly plan.',
   ogImage: './media/brand/og.jpg', // 1200×630 social share image (replace the file to update it)
   ogImageAlt: 'Abdullah Sheikh — Built to Capture Attention. Designed to Drive Results.',
   siteUrl: 'https://sheikhcreative.pages.dev/',
