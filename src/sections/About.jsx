@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { useScroll } from 'framer-motion'
 import { about } from '../data/about.js'
 import { prefersReducedMotion } from '../lib/scroll.js'
 import Reveal from '../components/ui/Reveal.jsx'
 import SpotlightCard from '../components/ui/SpotlightCard.jsx'
 import Aurora from '../components/bg/Aurora.jsx'
+import { useHalftone } from '../lib/halftone.js'
 
 /** About — a statement that lights up word by word as you scroll, then principles. */
 export default function About() {
@@ -29,6 +30,9 @@ export default function About() {
     return scrollYProgress.on('change', paint)
   }, [scrollYProgress])
 
+  const ht = useHalftone(true, '.about-word')
+  const htRef = ht.ref
+  const setStatement = useCallback((n) => { statement.current = n; htRef(n) }, [htRef])
   const words = about.statement.split(' ')
   const accentWords = new Set(about.accent.join(' ').split(' '))
 
@@ -37,10 +41,13 @@ export default function About() {
       <Aurora className="-z-10" />
       <div className="shell">
         <Reveal type="fade"><p className="eyebrow mb-10">{about.eyebrow}</p></Reveal>
-        <p ref={statement} className="about-statement font-display text-[clamp(2rem,4.8vw,4.5rem)] font-medium leading-[1.05] tracking-tight">
-          {words.map((w, i) => (
-            <span key={i} className={`about-word inline-block pr-[0.25em] ${accentWords.has(w) ? 'accent' : ''}`}>{w}</span>
-          ))}
+        <p ref={setStatement} className={`about-statement font-display text-[clamp(2rem,4.8vw,4.5rem)] font-medium leading-[1.05] tracking-tight ${ht.active ? 'ht' : ''}`} {...ht.props}>
+          {/* data-ht-text: the hover fades this wrapper, never the words' own scroll-driven opacity */}
+          <span data-ht-text>
+            {words.map((w, i) => (
+              <span key={i} className={`about-word inline-block pr-[0.25em] ${accentWords.has(w) ? 'accent' : ''}`}>{w}</span>
+            ))}
+          </span>
         </p>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-14">
