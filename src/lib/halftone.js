@@ -217,13 +217,16 @@ function createHalftone(el, glyphSelector) {
   // to the dots. Hide = once the dots are home, morph back and drop the canvas at mix 0.
   const show = (on) => {
     shown = on
-    if (on) el.classList.add('ht-live')
+    // The scroll listener lives exactly as long as the canvas is on screen: scroll-driven
+    // opacity must keep reaching the dots even after a scroll ends the hover.
+    if (on) { el.classList.add('ht-live'); addEventListener('scroll', onScroll, { passive: true }) }
     fadeTo(on ? 1 : 0)
   }
   // Back to the plain DOM heading (only ever called at mix 0, where it looks identical).
   const finish = () => {
     if (textEl) textEl.style.opacity = ''
     el.classList.remove('ht-live')
+    removeEventListener('scroll', onScroll)
     mainCtx.setTransform(1, 0, 0, 1, 0, 0); mainCtx.clearRect(0, 0, canvas.width, canvas.height)
   }
   const loop = (now) => {
@@ -273,6 +276,10 @@ function createHalftone(el, glyphSelector) {
     },
     move(e) {
       cx = e.clientX; cy = e.clientY
+      // A real pointer move on the heading means the pointer is over it, even if a scroll
+      // ended the hover before the browser sent a fresh pointerenter.
+      if (e.movementX || e.movementY) inside = true
+      if (!inside) return
       if (!shown) {
         // Arm only on a real hover of a fully revealed heading: a snapshot taken while
         // the rise reveal is still running samples half-faded glyphs (grey/missing
@@ -281,11 +288,10 @@ function createHalftone(el, glyphSelector) {
         if (!inside || !ready() || (e.movementX === 0 && e.movementY === 0)) return
         if (!laidOut) layout()
         alphaDirty = true; show(true); draw(performance.now())
-        addEventListener('scroll', onScroll, { passive: true })
       }
       const p = toLocal(e); px = p[0]; py = p[1]; wake()
     },
-    leave() { inside = false; px = -1e5; py = -1e5; removeEventListener('scroll', onScroll); wake() },
+    leave() { inside = false; px = -1e5; py = -1e5; wake() },
     down(e) {
       if (e.target.closest?.('a,button')) return
       const p = toLocal(e); ring = { x: p[0], y: p[1], t: performance.now() }; wake()
