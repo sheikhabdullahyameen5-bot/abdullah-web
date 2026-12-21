@@ -20,6 +20,8 @@ export default function Paths() {
   }, [])
   const a = audiences[path]
   const related = projects.filter((p) => (p.paths || []).includes(path)).slice(0, 3)
+  // Show 16:9 work uncropped; square crops cut off the on-screen text in wide footage.
+  const rowAspect = related.every((p) => p.aspect === 'wide') ? 'wide' : 'square'
 
   return (
     <section id="paths" className="section isolate overflow-hidden">
@@ -66,7 +68,7 @@ export default function Paths() {
                 <div className="relative mt-10 grid grid-cols-3 gap-3 sm:gap-4">
                   {related.map((p, i) => (
                     <a key={p.id} href="#work" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('work:open', { detail: p.id })) }} className="group block">
-                      <MediaFrame project={p} seed={i + (path === 'saas' ? 1 : 5)} aspect="square" compact hoverPlay rounded="rounded-2xl" />
+                      <MediaFrame project={p} seed={i + (path === 'saas' ? 1 : 5)} aspect={rowAspect} compact hoverPlay rounded="rounded-2xl" className={rowAspect === 'wide' ? 'max-sm:[&_span]:hidden' : ''} />
                       <p className="mt-2 line-clamp-2 text-xs leading-snug text-white/50 transition group-hover:text-gold sm:text-sm">{p.title}</p>
                     </a>
                   ))}
