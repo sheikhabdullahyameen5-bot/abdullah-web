@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSmoothScroll } from './lib/scroll.js'
+import { useHashLanding, useSmoothScroll } from './lib/scroll.js'
 import { useContentVisibility } from './lib/contentVisibility.js'
 import HelloIntro from './components/fx/HelloIntro.jsx'
 import MagneticCursor from './components/fx/MagneticCursor.jsx'
@@ -25,6 +25,7 @@ export default function App() {
   useSmoothScroll()
   const [ready, setReady] = useState(false)
   useContentVisibility(ready)
+  useHashLanding(ready)
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-black">Skip to content</a>

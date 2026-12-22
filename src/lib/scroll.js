@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import Lenis from 'lenis'
 import { frame, cancelFrame } from 'framer-motion'
 
@@ -39,7 +39,39 @@ export function scrollToId(id, opts = {}) {
   const el = document.getElementById(id.replace(/^#/, ''))
   if (!el) return
   if (window.__lenis) window.__lenis.scrollTo(el, { offset: id === 'top' ? 0 : -24, ...opts })
-  else el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+  else el.scrollIntoView({ behavior: opts.immediate || prefersReducedMotion() ? 'auto' : 'smooth' })
+}
+
+/**
+ * Deep links such as /#testimonials: the sections are rendered by the app, so the
+ * browser's own jump on load finds nothing. Jump to the section once it exists,
+ * then re-align after fonts load and the opening intro ends (layout can still
+ * settle), and stop as soon as the visitor scrolls on their own.
+ */
+export function useHashLanding(ready) {
+  const land = useRef(null)
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (!id || id === 'top' || !document.getElementById(id)) return
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+    let user = false
+    const stop = () => { user = true }
+    const evs = ['wheel', 'touchstart', 'keydown', 'pointerdown']
+    evs.forEach((e) => window.addEventListener(e, stop, { passive: true, capture: true, once: true }))
+    const align = () => { if (!user && window.location.hash.slice(1) === id) scrollToId(id, { immediate: true }) }
+    align()
+    const raf = requestAnimationFrame(align)
+    document.fonts?.ready.then(align)
+    land.current = { align, done: () => evs.forEach((e) => window.removeEventListener(e, stop, { capture: true })) }
+    return () => { cancelAnimationFrame(raf); land.current?.done(); land.current = null }
+  }, [])
+  useEffect(() => {
+    if (!ready || !land.current) return
+    const { align, done } = land.current
+    const ts = [50, 400, 1400].map((ms) => setTimeout(align, ms))
+    const end = setTimeout(done, 1500)
+    return () => { ts.forEach(clearTimeout); clearTimeout(end) }
+  }, [ready])
 }
 
 /** Scroll to the inquiry form and pre-select fields. */
