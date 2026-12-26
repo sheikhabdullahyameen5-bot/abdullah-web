@@ -7,8 +7,13 @@ export const hero = {
   primaryCta: { label: 'Discuss your project' },
   secondaryCta: { label: 'Explore the work', href: '#work' },
   availability: 'Open to new monthly production partners', // '' hides the badge
-  // Optional showreel loop in the hero frame (muted, autoplay). Leave '' for the placeholder.
-  showreel: { video: '', poster: '' }, // e.g. './media/portfolio/showreel.mp4'
+  // Showreel in the hero frame: `loop` plays muted on repeat, `video` opens with sound on click.
+  // aspect: 'wide' (16:9) or 'tall' (9:16). Leave video/poster '' for the placeholder.
+  showreel: {
+    video: './media/showreel/showreel.mp4', loop: './media/showreel/showreel-loop.mp4',
+    poster: './media/showreel/showreel.webp', alt: 'Abdullah Sheikh showreel: "I don’t just edit videos"',
+    duration: '0:17', aspect: 'tall',
+  },
 }
 
 export const marquee = ['Product demos', 'UI animation', 'Feature explainers', 'Launch videos', 'UGC ads', 'Direct-response', 'Creative variations', 'Alternative hooks']

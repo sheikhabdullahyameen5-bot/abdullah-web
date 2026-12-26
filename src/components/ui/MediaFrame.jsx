@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { settings } from '../../data/brand.js'
 
 const ratios = { wide: 'aspect-video', tall: 'aspect-[9/16]', square: 'aspect-square', portrait: 'aspect-[4/5]' }
@@ -50,21 +50,33 @@ function ThumbFinish({ duration, compact }) {
  * Shows a project's poster, plays its preview loop on hover, or falls back to
  * placeholder art. `fill` makes it cover its parent instead of using an aspect ratio.
  */
-export default function MediaFrame({ project, seed = 0, aspect, fill = false, className = '', hoverPlay = true, rounded = 'rounded-[22px]', compact }) {
+/** Muted loops start only when motion and data use are welcome. */
+const canAutoplay = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData
+
+export default function MediaFrame({ project, seed = 0, aspect, fill = false, className = '', hoverPlay = true, rounded = 'rounded-[22px]', compact, autoplay = false }) {
   const vid = useRef(null)
   const [hover, setHover] = useState(false)
+  const [playing, setPlaying] = useState(false)
   const label = project.placeholder ? (import.meta.env.DEV ? 'Placeholder' : settings.placeholderLabel) : null
-  const on = () => { if (!hoverPlay) return; setHover(true); vid.current?.play().catch(() => {}) }
+  // autoplay: loop the preview muted while the frame is on screen, paused when it isn't
+  useEffect(() => {
+    const v = vid.current
+    if (!autoplay || !v || !canAutoplay()) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause() })
+    io.observe(v)
+    return () => { io.disconnect(); v.pause() }
+  }, [autoplay])
+  const on = () => { if (!hoverPlay || autoplay) return; setHover(true); vid.current?.play().catch(() => {}) }
   const real = !!project.poster && !project.placeholder
   // Crop focus for the poster/preview when the card shape differs from the footage (e.g. 16:9 in a 4:5 slot).
   const pos = project.posterPos ? { objectPosition: project.posterPos } : undefined
-  const off = () => { setHover(false); if (vid.current) { vid.current.pause(); vid.current.currentTime = 0 } }
+  const off = () => { if (autoplay) return; setHover(false); if (vid.current) { vid.current.pause(); vid.current.currentTime = 0 } }
   return (
     <div onMouseEnter={on} onMouseLeave={off} className={`relative overflow-hidden ${rounded} ${fill ? 'h-full w-full' : ratios[aspect || project.aspect] || ratios.wide} ${className}`}>
       {project.poster
         ? <img src={project.poster} alt={project.alt || project.title} loading="lazy" decoding="async" style={pos} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]" />
         : <PlaceholderArt seed={seed} label={label} compact={compact} />}
-      {project.preview && <video ref={vid} src={project.preview} muted loop playsInline preload="none" aria-hidden="true" style={pos} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${hover ? 'opacity-100' : 'opacity-0'}`} />}
+      {project.preview && <video ref={vid} src={project.preview} muted loop playsInline preload="none" aria-hidden="true" style={pos} onPlaying={() => setPlaying(true)} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${hover || (autoplay && playing) ? 'opacity-100' : 'opacity-0'}`} />}
       {real && <ThumbFinish duration={project.duration} compact={compact} />}
     </div>
   )
