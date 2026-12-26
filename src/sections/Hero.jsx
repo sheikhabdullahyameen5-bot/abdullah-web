@@ -12,6 +12,7 @@ import MediaFrame from '../components/ui/MediaFrame.jsx'
 import VideoModal from '../components/ui/VideoModal.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import useInViewPause from '../components/bg/useInViewPause.js'
+import { useMedia } from '../lib/hooks.js'
 
 const fade = (play, d) => ({ initial: { opacity: 0, y: 24 }, animate: play ? { opacity: 1, y: 0 } : {}, transition: { duration: 1, delay: d, ease: [0.16, 1, 0.3, 1] } })
 
@@ -22,8 +23,12 @@ export default function Hero({ ready }) {
   useEffect(() => pauseWhenHidden(pingRef.current), [])
   const { scrollY } = useScroll()
   const frameY = useTransform(scrollY, [0, 800], [0, -80])
-  const fadeOut = useTransform(scrollY, [0, 600], [1, 0.25])
-  const reel = { title: 'Showreel', category: 'Showreel', aspect: 'wide', video: hero.showreel.video, poster: hero.showreel.poster, placeholder: !hero.showreel.video && !hero.showreel.poster }
+  const sr = hero.showreel
+  const tall = sr.aspect === 'tall'
+  // stacked layout: a vertical reel sits below the text, so the fade waits until it has scrolled past
+  const stacked = useMedia('(max-width: 1023px)')
+  const fadeOut = useTransform(scrollY, [tall && stacked ? 950 : 0, tall && stacked ? 1650 : 600], [1, 0.25])
+  const reel = { title: 'Showreel', category: 'Showreel', aspect: tall ? 'tall' : 'wide', video: sr.video, poster: sr.poster, preview: sr.loop, alt: sr.alt, duration: sr.duration, placeholder: !sr.video && !sr.poster }
 
   return (
     <section id="top" className="noise relative flex min-h-[100svh] flex-col overflow-hidden pt-28 sm:pt-32">
@@ -64,12 +69,13 @@ export default function Hero({ ready }) {
             </motion.div>
           </div>
 
-          <motion.div style={{ y: frameY }} className="lg:col-span-6 lg:col-start-7">
+          {/* a vertical reel sits in a 9:16 frame sized to the screen height, so it stays in view */}
+          <motion.div style={{ y: frameY }} className={tall ? 'flex justify-center lg:col-span-6 lg:col-start-7' : 'lg:col-span-6 lg:col-start-7'}>
             <motion.button initial={{ opacity: 0, scale: 0.94, rotate: -2 }} animate={ready ? { opacity: 1, scale: 1, rotate: -1.5 } : {}}
               transition={{ duration: 1.2, delay: 0.45, ease: [0.16, 1, 0.3, 1] }} whileHover={{ rotate: 0, scale: 1.015 }}
               onClick={() => setOpen(true)} aria-label="Play showreel" data-magnetic
-              className="focus-ring group relative block w-full rounded-[26px] p-2 glass glass-flat">
-              <MediaFrame project={reel} seed={3} rounded="rounded-[20px]" />
+              className={`focus-ring group relative block rounded-[26px] p-2 glass glass-flat ${tall ? 'w-[min(76vw,330px)] lg:w-[clamp(240px,calc((100svh-490px)*0.5625),330px)]' : 'w-full'}`}>
+              <MediaFrame project={reel} seed={3} rounded="rounded-[20px]" autoplay={ready && !open} />
               <span className="absolute inset-0 grid place-items-center">
                 <span className="grid h-20 w-20 place-items-center rounded-full bg-gold text-black shadow-[0_0_60px_-6px_rgba(255,194,4,.8)] transition-transform duration-500 group-hover:scale-110">
                   <Icon name="play" fill className="ml-1 h-7 w-7" />
