@@ -5,6 +5,7 @@
  *   -> text/event-stream of JSON lines: {t:'delta',text} … then {t:'done'} | {t:'refusal'} | {t:'error',message}
  * GET  /health -> { ok, configured, model, inquiries }
  * POST /inquiry, /admin/inquiries… -> Custom Project Builder submissions and the private dashboard (see inquiry.js)
+ * /pay/*, /admin/payments…        -> online checkout (PayPal) and its private dashboard (see payments/)
  *
  * The Gemini API key lives only here, as an encrypted Worker secret (GEMINI_API_KEY).
  * Requests are accepted only from ALLOWED_ORIGINS, size-limited, and rate-limited
@@ -17,6 +18,9 @@
 import { ApiError, GoogleGenAI, ThinkingLevel } from '@google/genai'
 import { buildSystemPrompt } from './knowledge.js'
 import { handleAdmin, handleInquiry } from './inquiry.js'
+import { handlePayments, paymentsCron } from './payments/index.js'
+import { handlePaymentsAdmin } from './payments/admin.js'
+import { paypal } from './payments/providers/paypal.js'
 
 const SYSTEM = buildSystemPrompt()
 const MAX_MESSAGES = 24
@@ -55,6 +59,11 @@ function validate(body) {
 const LEVELS = { minimal: ThinkingLevel.MINIMAL, low: ThinkingLevel.LOW, medium: ThinkingLevel.MEDIUM, high: ThinkingLevel.HIGH }
 
 export default {
+  // Hourly (wrangler.toml [triggers]): settle unfinished checkouts and retry payment emails.
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(paymentsCron(env, ctx, env.PAY_WORKER_URL || ''))
+  },
+
   async fetch(request, env, ctx) {
     const url = new URL(request.url)
     const cors = corsHeaders(request, env)
@@ -62,8 +71,10 @@ export default {
     const fallbackModel = env.GEMINI_FALLBACK_MODEL || ''
 
     if (request.method === 'OPTIONS') return new Response(null, { status: cors.ok ? 204 : 403, headers: cors.headers })
-    if (url.pathname === '/health') return json({ ok: true, configured: !!env.GEMINI_API_KEY, model, inquiries: !!env.INQUIRIES }, 200, cors.headers)
+    if (url.pathname.startsWith('/pay/')) return handlePayments(request, env, ctx)
+    if (url.pathname === '/health') return json({ ok: true, configured: !!env.GEMINI_API_KEY, model, inquiries: !!env.INQUIRIES, payments: paypal.configured(env) ? paypal.mode(env) : false }, 200, cors.headers)
     if (url.pathname === '/inquiry' && request.method === 'POST') return handleInquiry(request, env, ctx, cors)
+    if (url.pathname === '/admin/payments' || url.pathname.startsWith('/admin/payments/')) return handlePaymentsAdmin(request, env, paypal.mode(env))
     if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return handleAdmin(request, env)
     if (url.pathname !== '/chat' || request.method !== 'POST') return json({ error: 'Not found' }, 404, cors.headers)
     if (!cors.ok) return json({ error: 'Origin not allowed' }, 403, cors.headers)

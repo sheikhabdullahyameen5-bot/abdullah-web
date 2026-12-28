@@ -7,6 +7,8 @@ import { GlowingShadow } from '../components/ui/Glow.jsx'
 import { ShinyButton, LiquidGlassButton, GhostButton } from '../components/ui/Buttons.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import HalftoneNebula from '../components/bg/HalftoneNebula.jsx'
+import PayNow from '../components/checkout/PayNow.jsx'
+import { packageForPlan } from '../data/checkout.js'
 
 const Check = ({ dark }) => <span className={`mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full ${dark ? 'bg-black/15 text-black' : 'bg-gold/15 text-gold'}`}><Icon name="check" className="h-3 w-3" stroke={2.6} /></span>
 
@@ -33,6 +35,7 @@ function Plan({ plan }) {
       </div>
       <div className="mt-auto pt-7">
         {f ? <ShinyButton cta={plan.cta} className="w-full" size="lg" /> : <LiquidGlassButton cta={plan.cta} className="w-full" size="lg" />}
+        {packageForPlan[plan.id] && <div className="mt-3 flex justify-center"><PayNow packageId={packageForPlan[plan.id]} /></div>}
       </div>
     </article>
   )
@@ -57,7 +60,7 @@ export default function Pricing() {
                 <h3 className="mt-6 font-display text-4xl font-semibold tracking-tight">{pilot.name}</h3>
                 <p className="mt-4 flex flex-wrap items-baseline gap-x-3"><span className="font-display text-6xl font-semibold tracking-tightest">{pilot.price}</span><span className="text-white/45">{pilot.billing}</span></p>
                 <p className="mt-4 leading-relaxed text-white/60">{pilot.description}</p>
-                <div className="mt-8"><ShinyButton cta={pilot.cta} size="lg" /></div>
+                <div className="mt-8 flex flex-col items-start gap-3"><ShinyButton cta={pilot.cta} size="lg" /><PayNow packageId={packageForPlan.pilot} /></div>
               </div>
               <div className="relative space-y-6 lg:col-span-7">
                 <div>

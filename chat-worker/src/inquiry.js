@@ -126,9 +126,9 @@ function metaFor(r) {
   }
 }
 
-const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+export const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const money = (n) => `$${Number(n || 0).toLocaleString('en-US')}`
-const when = (iso) => { try { return new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC' } catch { return iso } }
+export const when = (iso) => { try { return new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC' } catch { return iso } }
 
 async function sameSecret(a, b) {
   const enc = new TextEncoder()
@@ -152,9 +152,9 @@ const SECURITY = {
   'X-Content-Type-Options': 'nosniff', 'Strict-Transport-Security': 'max-age=31536000',
   'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
 }
-const html = (body, status = 200) => new Response(body, { status, headers: { ...SECURITY, 'Content-Type': 'text/html; charset=utf-8' } })
+export const html = (body, status = 200) => new Response(body, { status, headers: { ...SECURITY, 'Content-Type': 'text/html; charset=utf-8' } })
 
-const CSS = `
+export const CSS = `
 :root{color-scheme:dark;--gold:#FFC204;--line:#ffffff14;--muted:#ffffff8c;--faint:#ffffff59}
 *{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
@@ -269,12 +269,16 @@ function detailPage(r, flash) {
 </div></div></div>`)
 }
 
-export async function handleAdmin(request, env) {
+/**
+ * Shared gate for every /admin page (proposals and payments): returns a Response to send back
+ * (not found / redirect to https / rate limited / password prompt), or null when the request may continue.
+ */
+export async function adminGate(request, env) {
   // The dashboard does not exist unless a password has been configured.
   if (!env.ADMIN_PASSWORD || !env.INQUIRIES) return new Response('Not found', { status: 404 })
   const url = new URL(request.url)
-  // Never accept the password over plain http.
-  if (url.protocol === 'http:') { url.protocol = 'https:'; return Response.redirect(url.href, 301) }
+  // Never accept the password over plain http (local `wrangler dev` tests may opt out with ADMIN_ALLOW_HTTP).
+  if (url.protocol === 'http:' && !(env.ADMIN_ALLOW_HTTP === '1' && /^(127\.0\.0\.1|localhost)$/.test(url.hostname))) { url.protocol = 'https:'; return Response.redirect(url.href, 301) }
   // Slow down password guessing: 20 requests a minute per IP, counted before the password is checked.
   if (env.ADMIN_LIMITER) {
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown'
@@ -284,6 +288,20 @@ export async function handleAdmin(request, env) {
   if (!(await authorised(request, env))) {
     return new Response('Authentication required', { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="Custom project proposals", charset="UTF-8"', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } })
   }
+  return null
+}
+
+/** Only accept form posts made from the dashboard itself (blocks cross-site submissions). */
+export function sameSitePost(request) {
+  const site = request.headers.get('Sec-Fetch-Site')
+  const origin = request.headers.get('Origin')
+  return site ? site === 'same-origin' : origin === new URL(request.url).origin
+}
+
+export async function handleAdmin(request, env) {
+  const blocked = await adminGate(request, env)
+  if (blocked) return blocked
+  const url = new URL(request.url)
 
   const parts = url.pathname.replace(/\/+$/, '').split('/') // ['', 'admin', 'inquiries', ref?, 'status'?]
   if (parts.length <= 2) return Response.redirect(`${url.origin}/admin/inquiries`, 302)
