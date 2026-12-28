@@ -28,7 +28,14 @@ function seoFromData() {
 
 // base './' keeps asset paths relative so the build works on GitHub Pages
 // (user.github.io/repo-name/) as well as on a custom domain.
+// Checkout test switch: Cloudflare Pages preview builds (any branch except main) and local builds with
+// VITE_PAY_PREVIEW=1 show the pay buttons while PayPal is still in sandbox mode. Production (main) shows
+// them only once the payment backend reports live mode (see src/lib/checkout.js).
+const branch = process.env.CF_PAGES_BRANCH || ''
+const payPreview = process.env.VITE_PAY_PREVIEW === '1' || (!!branch && branch !== 'main')
+
 export default defineConfig({
   base: './',
   plugins: [react(), seoFromData()],
+  define: { 'import.meta.env.VITE_PAY_PREVIEW': JSON.stringify(payPreview ? '1' : '') },
 })

@@ -7,6 +7,7 @@ import GlassSidebar from './components/nav/GlassSidebar.jsx'
 import TopBar from './components/nav/TopBar.jsx'
 import ChatWidget from './components/chat/ChatWidget.jsx'
 import ProjectBuilderHost from './components/builder/ProjectBuilderHost.jsx'
+import CheckoutHost from './components/checkout/CheckoutHost.jsx'
 import Hero from './sections/Hero.jsx'
 import Clients from './sections/Clients.jsx'
 import About from './sections/About.jsx'
@@ -50,6 +51,7 @@ export default function App() {
       <Footer />
       <ChatWidget ready={ready} />
       <ProjectBuilderHost />
+      <CheckoutHost />
     </>
   )
 }

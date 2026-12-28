@@ -17,6 +17,18 @@ GEMINI_MODEL = "gemini-3.5-flash-lite"
 GEMINI_FALLBACK_MODEL = "gemini-3.1-flash-lite"
 # Thinking depth: low keeps replies fast (minimal | low | medium | high).
 GEMINI_THINKING = "low"
+# Online payments (src/payments/). Secrets, set in the Cloudflare dashboard, never here:
+#   PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, PAYPAL_WEBHOOK_ID, PAYPAL_PAYEE_EMAIL (optional), RESEND_API_KEY
+# Stays "sandbox" (test money) until the PayPal business account is verified and live keys are added.
+PAYPAL_ENV = "sandbox"
+PAY_PROVIDER = "paypal"
+PAY_BRAND_NAME = "Sheikh Creative"
+PAY_SITE_URL = "https://sheikhcreative.pages.dev/"
+PAY_WORKER_URL = "https://abdullah-chat.abdullah-studio.workers.dev"
+# Preview deployments of the site may open sandbox checkouts too (for testing before launch).
+PAY_EXTRA_ORIGIN_PATTERN = "^https://[a-z0-9-]+\\.sheikhcreative\\.pages\\.dev$"
+# Where payment and proposal emails go (already shown publicly on the site as the contact email).
+NOTIFY_EMAIL = "sheikhabdullahyameen5@gmail.com"
 
 # Per-visitor rate limit: 12 messages per minute per IP.
 [[ratelimits]]
@@ -52,3 +64,13 @@ namespace_id = "4273"
 # Optional secrets (Cloudflare dashboard → abdullah-chat → Settings → Variables and Secrets):
 #   ADMIN_PASSWORD   password for the /admin/inquiries review page (page is off without it)
 #   RESEND_API_KEY   + NOTIFY_EMAIL (plain variable or secret): email alert for each new proposal
+
+[[ratelimits]]
+name = "PAY_LIMITER"
+namespace_id = "4274"
+  [ratelimits.simple]
+  limit = 6
+  period = 60
+
+[triggers]
+crons = ["17 * * * *"]
